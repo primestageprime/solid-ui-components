@@ -14,6 +14,8 @@
 //   │ alerts (optional; keeps its own height)       │
 //   ├──────────────────────────────────────────────┤
 //   │ children: fills the rest (a RegionGrid)       │
+//   ├──────────────────────────────────────────────┤
+//   │ foot (a ModeLine, optional)                   │
 //   └──────────────────────────────────────────────┘
 //
 // It replaces the five-part nesting every page repeated (AppShell › header ›
@@ -44,6 +46,8 @@ export interface PageShellProps {
   /** Messages about this page, between the controls bar and the body, at the
    *  page's full width. When it draws nothing, it leaves no gap. */
   alerts?: JSX.Element;
+  /** The line at the foot of the window, always there: a `ModeLine`. */
+  foot?: JSX.Element;
   /** The page body; it gets the rest of the window and must fit in it. */
   children: JSX.Element;
   /** Pin the shell to the whole window (default). `false` fills its parent
@@ -71,6 +75,7 @@ const PageShellBase: Component<PageShellProps & PageShellOverrides> = (props) =>
       <AppMain padded belowSubHeader={controls() !== undefined} scrolls={props.scrolls}>
         <ViewportColumn>{props.children}</ViewportColumn>
       </AppMain>
+      {props.foot}
     </AppShell>
   );
 };

@@ -6,8 +6,8 @@
    overridden by these class rules). Padding (8px 10px) and radius (md) sit off
    Surface's scale and are supplied inline at the composition site. */
 .sui-status-card {
-  --surface-bg: var(--sui-bg-secondary, rgba(0, 20, 30, 0.4));
-  --surface-border: var(--sui-border);
+  --surface-bg: var(--sui-item-bg, var(--sui-bg-secondary, rgba(0, 20, 30, 0.4)));
+  --surface-border: var(--sui-item-line, var(--sui-border));
   position: relative;
   color: var(--sui-text-primary);
 }
@@ -21,8 +21,8 @@
 }
 
 .sui-status-card--active {
-  --surface-border: var(--sui-accent, #00d4ff);
-  --surface-bg: color-mix(in srgb, var(--sui-accent, #00d4ff) 12%, transparent);
+  --surface-border: var(--sui-selected-line, var(--sui-accent, #00d4ff));
+  --surface-bg: var(--sui-selected-bg, color-mix(in srgb, var(--sui-accent, #00d4ff) 12%, transparent));
 }
 
 /* Row 1 — name + status. The baseline/space-between arrangement is composed
@@ -35,7 +35,7 @@
   min-width: 0;
   font-size: 13px;
   font-weight: 600;
-  color: var(--sui-text-primary);
+  color: var(--sui-text-heading, var(--sui-text-primary)); /* the card's heading (diddit #4687) */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -113,8 +113,8 @@
   overflow-y: auto;
   padding: 10px 12px;
   border-radius: var(--sui-radius-md, 6px);
-  border: 1px solid var(--sui-border);
-  background: var(--sui-bg-elevated, #1e2a3e);
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated, #1e2a3e));
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
 }
 

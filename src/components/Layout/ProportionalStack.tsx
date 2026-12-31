@@ -65,6 +65,10 @@ export interface ProportionalItemProps
   weight?: number;
   /** Allow internal scroll when this item's share is too small for its content. Default true. */
   scrollWhenSmall?: boolean;
+  /** The least width in px, for an item whose content can fold but not to
+   *  nothing. A row with less room runs past its end; without it, the content
+   *  runs into the next item. Default 0. */
+  minWidthPx?: number;
 }
 
 export const ProportionalItem: Component<ProportionalItemProps> = (
@@ -74,6 +78,7 @@ export const ProportionalItem: Component<ProportionalItemProps> = (
   const [local, others] = splitProps(props, [
     "weight",
     "scrollWhenSmall",
+    "minWidthPx",
     "class",
     "style",
     "children",
@@ -90,14 +95,17 @@ export const ProportionalItem: Component<ProportionalItemProps> = (
   // can pass `weight={0}` for header-style fixed-content items.
   const flex = () =>
     local.weight === 0 ? "0 0 auto" : `${local.weight} 1 0px`;
-  const baseStyle: JSX.CSSProperties = { flex: flex() };
+  const baseStyle = (): JSX.CSSProperties => ({
+    flex: flex(),
+    ...(local.minWidthPx === undefined ? {} : { "min-width": `${local.minWidthPx}px` }),
+  });
   return (
     <div
       class={classes()}
       style={
         typeof local.style === "string"
           ? local.style
-          : { ...baseStyle, ...local.style }
+          : { ...baseStyle(), ...local.style }
       }
       {...others}
     >

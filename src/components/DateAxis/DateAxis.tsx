@@ -71,6 +71,9 @@ export interface DateAxisProps<C extends Cell = Cell> {
    * don't need this can omit it.
    */
   scrollableRef?: (el: HTMLDivElement) => void;
+  /** Which way time runs. Default "right"; "down" stacks the days top to
+   *  bottom in a column as tall as its box. */
+  direction?: "right" | "down";
 }
 
 /** True when `t` falls within `cell`'s [start, end). */
@@ -123,6 +126,16 @@ export const DateAxis = <C extends Cell = Cell>(
   const cellW = () => props.cellWidth ?? 40;
   const clickable = () => props.onCellClick !== undefined;
   let scrollEl: HTMLDivElement | undefined;
+  // The scroll position, content length and viewport ALONG TIME.
+  const down = () => props.direction === "down";
+  const offsetOf = (el: HTMLElement) => (down() ? el.scrollTop : el.scrollLeft);
+  const lengthOf = (el: HTMLElement) => (down() ? el.scrollHeight : el.scrollWidth);
+  const viewportOf = (el: HTMLElement) => (down() ? el.clientHeight : el.clientWidth);
+  const moveTo = (el: HTMLElement, at: number) => {
+    if (down()) el.scrollTop = at;
+    else el.scrollLeft = at;
+  };
+  const along = (e: PointerEvent) => (down() ? e.clientY : e.clientX);
   // Scroll↔index math must use the cells' REAL rendered width, not the
   // `cellWidth` prop. Custom (renderCell) cells are content-sized
   // (`width: auto`), so the prop is only a hint for the default cell chrome —
@@ -132,7 +145,7 @@ export const DateAxis = <C extends Cell = Cell>(
   // before first layout (scrollWidth === 0).
   const measuredCellW = (): number => {
     const n = props.cells.length;
-    const sw = scrollEl ? scrollEl.scrollWidth : 0;
+    const sw = scrollEl ? lengthOf(scrollEl) : 0;
     return n > 0 && sw > 0 ? sw / n : cellW();
   };
   // Tracks the timestamp of the most recent user-initiated scroll so we can
@@ -228,14 +241,14 @@ export const DateAxis = <C extends Cell = Cell>(
     if (Date.now() - lastUserScrollAt < USER_SCROLL_GRACE_MS) return;
     const w = measuredCellW();
     const cellLeft = idx * w;
-    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const maxScroll = Math.max(0, lengthOf(el) - viewportOf(el));
     const target = Math.max(
       0,
-      Math.min(maxScroll, cellLeft + w / 2 - el.clientWidth / 2),
+      Math.min(maxScroll, cellLeft + w / 2 - viewportOf(el) / 2),
     );
     // Already centred (within 1px) — nothing to animate, and arming the flag
     // for a no-op scroll could leave it stuck.
-    if (Math.abs(el.scrollLeft - target) <= 1) return;
+    if (Math.abs(offsetOf(el) - target) <= 1) return;
     // `scrollTo` is unavailable in some test environments (JSDOM); fall back
     // to assigning `scrollLeft` directly. Real browsers always have scrollTo.
     if (typeof el.scrollTo === "function") {
@@ -248,16 +261,16 @@ export const DateAxis = <C extends Cell = Cell>(
         endProgrammaticScroll,
         MAX_PROGRAMMATIC_SCROLL_MS,
       );
-      el.scrollTo({ left: target, behavior: "smooth" });
+      el.scrollTo({ [down() ? "top" : "left"]: target, behavior: "smooth" });
     } else {
-      el.scrollLeft = target;
+      moveTo(el, target);
     }
   });
 
   const onScrollListener = () => {
     const el = scrollEl;
     if (!el) return;
-    setScrollLeft(el.scrollLeft);
+    setScrollLeft(offsetOf(el));
     if (programmaticScrollActive) {
       // Our own smooth-scroll frame — never a user scroll, wherever it is
       // relative to the target. Push the "gone quiet" countdown out; the scroll
@@ -289,15 +302,15 @@ export const DateAxis = <C extends Cell = Cell>(
   const handleAxisPointerDown = (e: PointerEvent) => {
     if (!scrollEl || e.pointerType === "touch" || e.button !== 0) return;
     panState = {
-      startClientX: e.clientX,
-      startScrollLeft: scrollEl.scrollLeft,
+      startClientX: along(e),
+      startScrollLeft: offsetOf(scrollEl),
       pointerId: e.pointerId,
       active: false,
     };
   };
   const handleAxisPointerMove = (e: PointerEvent) => {
     if (!panState || !scrollEl) return;
-    const dx = e.clientX - panState.startClientX;
+    const dx = along(e) - panState.startClientX;
     if (!panState.active) {
       if (Math.abs(dx) < PAN_THRESHOLD_PX) return;
       panState.active = true;
@@ -306,7 +319,7 @@ export const DateAxis = <C extends Cell = Cell>(
       // their drag is treated as a user scroll (and isn't fought by the flag).
       endProgrammaticScroll();
     }
-    scrollEl.scrollLeft = panState.startScrollLeft - dx;
+    moveTo(scrollEl, panState.startScrollLeft - dx);
     lastUserScrollAt = Date.now();
   };
   const handleAxisPointerUp = (e: PointerEvent) => {
@@ -325,7 +338,7 @@ export const DateAxis = <C extends Cell = Cell>(
   };
 
   return (
-    <div class="sui-date-axis-wrapper">
+    <div class={["sui-date-axis-wrapper", { "sui-date-axis-wrapper--down": down() }]}>
       <div
         class="sui-date-axis__sticky-month sui-date-axis__sticky-month--left"
         aria-hidden="true"
@@ -351,8 +364,8 @@ export const DateAxis = <C extends Cell = Cell>(
         aria-label="Date axis"
         ref={ownedRef((el) => {
           scrollEl = el;
-          setScrollLeft(el.scrollLeft);
-          setViewportWidth(el.clientWidth);
+          setScrollLeft(offsetOf(el));
+          setViewportWidth(viewportOf(el));
           el.addEventListener("scroll", onScrollListener, { passive: true });
           el.addEventListener("pointerdown", handleAxisPointerDown);
           el.addEventListener("pointermove", handleAxisPointerMove);
@@ -363,7 +376,7 @@ export const DateAxis = <C extends Cell = Cell>(
           // observer's own dispatch and re-queued it, which is what surfaced as
           // "ResizeObserver loop completed with undelivered notifications".
           // clientWidth is re-read so scrollbar accounting is unchanged.
-          onCleanup(observeSize(el, () => setViewportWidth(el.clientWidth)));
+          onCleanup(observeSize(el, () => setViewportWidth(viewportOf(el))));
           onCleanup(() => {
             el.removeEventListener("scroll", onScrollListener);
             el.removeEventListener("pointerdown", handleAxisPointerDown);

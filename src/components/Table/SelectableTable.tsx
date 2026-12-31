@@ -16,8 +16,7 @@
 // implementation is the bug fixed on 2026-08-04.
 // See `SelectableTableOmitted` in ./types.
 // ============================================
-import { trackedEffect, splitProps, classText } from "../../internal/solid-compat";
-import { ownedRef } from "../../internal/solid-compat";
+import { ownedRef, trackedEffect, attrValue, splitProps, classText } from "../../internal/solid-compat";
 import { For, createMemo, Show } from "solid-js";
 import { Dynamic } from "@solidjs/web";
 import "../../internal/style/checkBox.css";
@@ -30,6 +29,8 @@ import {
 } from "./types";
 import { Button } from "../Button/Button";
 import { map, filter } from "../../fn";
+import { cardLabel, cardRole, stacksToCards, titleColumn } from "./cards";
+import "./cards.css";
 import {
   Column,
   ClusterRow,
@@ -83,6 +84,9 @@ export function SelectableTable<T extends TableRow>(
     if (local.striped) classList.push("hud-table--striped");
     if (local.hoverable) classList.push("hud-table--hoverable");
     if (local.compact) classList.push("hud-table--compact");
+    // the checkbox column counts: it is drawn
+    if (stacksToCards(local.columns.length + 1))
+      classList.push("hud-table--cards");
     if (local.class) classList.push(classText(local.class));
     return classList.join(" ");
   };
@@ -311,6 +315,8 @@ export function SelectableTable<T extends TableRow>(
                         <td
                           class="hud-table__cell"
                           style={{ "text-align": column.align || "left" }}
+                          data-label={attrValue(cardLabel(column))}
+                          data-card={attrValue(cardRole(column, titleColumn(local.columns)))}
                         >
                           {getCellValue(row, column)}
                         </td>

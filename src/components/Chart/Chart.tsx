@@ -5,8 +5,14 @@
 // components (slots arrive as caller children). Owns the single pointer
 // listener on its <svg> (so per-slot listeners would clobber dispatch);
 // slots read scales + pointer state via context.
-import { trackedEffect, attrValue, onMount, splitProps } from "../../internal/solid-compat";
-import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
+import {
+  trackedEffect,
+  attrValue,
+  ownedRef,
+  createSignal,
+  onCleanup,
+  splitProps,
+} from "../../internal/solid-compat";
 import { type Component, Show, createMemo, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { observeSize } from "../../internal/dom/observeSize";
@@ -18,6 +24,11 @@ import {
   type DragRange,
   type Margin,
 } from "./context";
+import {
+  orientedMargin,
+  plotFrame,
+} from "./orientation";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { linearScale, scaleTime, type Scale } from "./scales";
 import { DEFAULT_GLYPH_SIZE } from "./shapes";
 import type { Id } from "./slot-types";
@@ -78,6 +89,13 @@ export interface ChartProps {
   titleAlign?: "center" | "start";
   /** The title's size: `md` (default) heads a chart; `sm` is a muted caption for a chart inside a tile that has its own heading. Additive. */
   titleSize?: "md" | "sm";
+  /**
+   * Which way `x` runs: `right` (default) or `down`, the same drawing turned so
+   * that x runs top to bottom and values run right. `width` and `height` stay
+   * the box on screen. A raw `Chart` never turns by itself; the time views pass
+   * `useTimeDirection` (the layout law).
+   */
+  direction?: TimeDirection;
   class?: string;
   style?: JSX.CSSProperties | string;
   children?: JSX.Element;
@@ -145,6 +163,7 @@ export const Chart: Component<ChartProps> = (props) => {
   const [local, others] = splitProps(props as ChartProps & PointerPassthrough, [
     "width",
     "height",
+    "direction",
     "xDomain",
     "yDomain",
     "margin",
@@ -169,10 +188,11 @@ export const Chart: Component<ChartProps> = (props) => {
   // Title lives in an HTML `<div>` ABOVE the SVG (see render below), so
   // `margin.top` defaults straight to `DEFAULT_MARGIN.top` regardless of
   // whether a title is set.
-  const margin = createMemo<Margin>(() => ({
-    ...DEFAULT_MARGIN,
-    ...(local.margin ?? {}),
-  }));
+  const direction = (): TimeDirection => local.direction ?? "right";
+  const down = () => direction() === "down";
+  const margin = createMemo<Margin>(() =>
+    orientedMargin({ ...DEFAULT_MARGIN, ...(local.margin ?? {}) }, direction()),
+  );
   // Fill: the measured box replaces the stated size once it lands. A zero
   // measurement (display: none, first frame) keeps the stated size, so the
   // scales never divide by nothing.
@@ -183,8 +203,10 @@ export const Chart: Component<ChartProps> = (props) => {
   const [box, setBox] = createSignal<{ width: number; height: number } | null>(
     null,
   );
-  onMount(() => {
-    if (!local.fill || !rootEl) return;
+  // Running down also measures, for the width alone: a scaled-down viewBox
+  // would shrink the text on the very screen the turn is for.
+  trackedEffect(() => {
+    if (!(local.fill || down()) || !rootEl) return;
     onCleanup(
       observeSize(rootEl, (s) =>
         setBox({ width: s.width, height: s.height - (titleEl?.offsetHeight ?? 0) }),
@@ -192,8 +214,13 @@ export const Chart: Component<ChartProps> = (props) => {
     );
   });
   const fillBox = () => (local.fill ? box() : null);
-  const width = createMemo(() => fillBox()?.width || local.width);
-  const height = createMemo(() => fillBox()?.height || local.height);
+  const screenWidth = createMemo(
+    () => (local.fill || down() ? box()?.width : 0) || local.width,
+  );
+  const screenHeight = createMemo(() => fillBox()?.height || local.height);
+  // The plot's own axes: running down, its width lies along the screen's height.
+  const width = () => (down() ? screenHeight() : screenWidth());
+  const height = () => (down() ? screenWidth() : screenHeight());
   const innerWidth = createMemo(
     () => insetSpan(width(), margin().left, margin().right).size,
   );
@@ -202,6 +229,9 @@ export const Chart: Component<ChartProps> = (props) => {
   );
   const annotationLaneHeight = createMemo(() =>
     Math.max(0, local.annotationLaneHeight ?? 0),
+  );
+  const plot = createMemo(() =>
+    plotFrame(direction(), margin(), innerHeight()),
   );
 
   // Whether x is a TIME axis, asked once. `xScale` is number-typed either way
@@ -299,10 +329,15 @@ export const Chart: Component<ChartProps> = (props) => {
 
   // Hover/anchor mapping: null when the pointer is outside the plot area, so
   // the crosshair hides and a drag can't start off-plot.
-  const pointerDataX = (clientX: number): number | null => {
+  // The pointer's distance along the time axis, in plot px.
+  const alongPlot = (e: MouseEvent, svg: SVGSVGElement): number => {
+    const rect = svg.getBoundingClientRect();
+    return plot().toPlot(e.clientX - rect.left, e.clientY - rect.top).x;
+  };
+
+  const pointerDataX = (e: MouseEvent): number | null => {
     if (!svgEl) return null;
-    const rect = svgEl.getBoundingClientRect();
-    const px = clientX - rect.left - margin().left;
+    const px = alongPlot(e, svgEl);
     if (px < 0 || px > innerWidth()) return null;
     return xScale().invert(px);
   };
@@ -310,20 +345,18 @@ export const Chart: Component<ChartProps> = (props) => {
   // Drag-extension mapping: CLAMPS to the plot edges rather than returning
   // null, so dragging past an edge reads as "dragged to the end of the chart"
   // instead of freezing the selection at the last in-bounds pixel.
-  const pointerDataXClamped = (clientX: number): number | null => {
+  const pointerDataXClamped = (e: MouseEvent): number | null => {
     if (!svgEl) return null;
-    const rect = svgEl.getBoundingClientRect();
-    const raw = clientX - rect.left - margin().left;
-    const px = Math.max(0, Math.min(innerWidth(), raw));
+    const px = Math.max(0, Math.min(innerWidth(), alongPlot(e, svgEl)));
     return xScale().invert(px);
   };
 
   const onPointerMove = (e: PointerEvent) => {
     // Crosshair follows the raw (nullable) position.
-    setHoverX(pointerDataX(e.clientX));
+    setHoverX(pointerDataX(e));
     // The active drag follows the clamped position so it can reach the edges.
     if (dragAnchor != null) {
-      const x = pointerDataXClamped(e.clientX);
+      const x = pointerDataXClamped(e);
       if (x != null) {
         setDragRange({
           start: Math.min(dragAnchor, x),
@@ -333,7 +366,7 @@ export const Chart: Component<ChartProps> = (props) => {
     }
   };
   const onPointerDown = (e: PointerEvent) => {
-    const x = pointerDataX(e.clientX);
+    const x = pointerDataX(e);
     if (x == null) return;
     dragAnchor = x;
     setDragRange({ start: x, end: x });
@@ -383,7 +416,7 @@ export const Chart: Component<ChartProps> = (props) => {
   const onClick = (e: MouseEvent) => {
     const pick = local.onPick;
     if (pick === undefined) return;
-    const x = pointerDataX(e.clientX);
+    const x = pointerDataX(e);
     if (x == null) return;
     pick(xIsTime() ? new Date(x) : x, {
       clientX: e.clientX,
@@ -395,6 +428,9 @@ export const Chart: Component<ChartProps> = (props) => {
   const ctx: ChartContextValue = {
     width,
     height,
+    plot,
+    screenWidth,
+    screenHeight,
     margin,
     innerWidth,
     innerHeight,
@@ -429,7 +465,7 @@ export const Chart: Component<ChartProps> = (props) => {
     <ChartContext value={ctx}>
       <div
         ref={rootEl}
-        class={`sui-chart${local.fill ? " sui-chart--fill" : local.responsive ? " sui-chart--responsive" : ""}${local.class ? ` ${local.class}` : ""}`}
+        class={`sui-chart${down() ? " sui-chart--down" : ""}${local.fill ? " sui-chart--fill" : local.responsive ? " sui-chart--responsive" : ""}${local.class ? ` ${local.class}` : ""}`}
         style={local.style as JSX.CSSProperties}
       >
         <Show when={local.title}>
@@ -452,9 +488,9 @@ export const Chart: Component<ChartProps> = (props) => {
         <svg
           ref={svgEl}
           class={`sui-chart__svg${local.fill ? " sui-chart__svg--fill" : local.responsive ? " sui-chart__svg--responsive" : ""}`}
-          width={width()}
-          height={height()}
-          viewBox={`0 0 ${width()} ${height()}`}
+          width={screenWidth()}
+          height={screenHeight()}
+          viewBox={`0 0 ${screenWidth()} ${screenHeight()}`}
           role={local.title ? "img" : undefined}
           aria-label={attrValue(local.title)}
           aria-hidden={attrValue(local.title ? undefined : "true")}
@@ -508,7 +544,7 @@ export const Chart: Component<ChartProps> = (props) => {
               />
             </clipPath>
           </defs>
-          <g transform={`translate(${margin().left}, ${margin().top})`}>
+          <g transform={plot().transform}>
             {/* THE PICK SURFACE — a cursor, and nothing else.
                 A `cursor` on the <svg> would claim the axis gutters too, and
                 only the PLOT is pickable, so the promise is made by a rect of

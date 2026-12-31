@@ -13,6 +13,8 @@ import type { JSX } from "@solidjs/web";
 import { splitProps, classText } from "../../internal/solid-compat";
 import { hoverPanelHeight } from "../../internal/geometry/hoverPanelHeight";
 import { clickableCursor } from "../../internal/style/clickable";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import "./HeatStream.css";
 
 export type HeatStreamStatus =
@@ -30,6 +32,9 @@ export interface HeatStreamItem {
 
 export interface HeatStreamProps extends JSX.HTMLAttributes<HTMLDivElement> {
   items: HeatStreamItem[];
+  /** Which way time (the items) runs. Unset: down on a phone (640px and
+   *  under), right otherwise (the layout law). */
+  direction?: TimeDirection;
   keys?: string[];
   showLegend?: boolean;
   showLabels?: boolean;
@@ -58,11 +63,14 @@ export const HeatStream: Component<HeatStreamProps> = (props) => {
     "previewLabel",
     "onItemClick",
     "maxItems",
+    "direction",
     "class",
     "style",
   ]);
 
   const keys = () => local.keys ?? DEFAULT_KEYS;
+
+  const direction = useTimeDirection(() => local.direction);
 
   const classes = () => {
     const list = ["jtf-heatstream"];
@@ -70,6 +78,7 @@ export const HeatStream: Component<HeatStreamProps> = (props) => {
     if (local.showLabels !== false) list.push("jtf-heatstream--labeled");
     if (local.maxItems != null) list.push("jtf-heatstream--fill");
     if (showPreview()) list.push("jtf-heatstream--preview-open");
+    if (direction() === "down") list.push("jtf-heatstream--down");
     if (local.class) list.push(classText(local.class));
     return list.join(" ");
   };
@@ -108,7 +117,7 @@ export const HeatStream: Component<HeatStreamProps> = (props) => {
     // gets a taller panel rather than thinner rows. Set inline below; the
     // stylesheet deliberately declares no height for this element.
     const ph = hoverPanelHeight({
-      rowCount: keys().length,
+      rowCount: direction() === "down" ? local.items.length : keys().length,
       rowPx: PREVIEW_ROW_PX,
       chromePx: PREVIEW_CHROME_PX,
       minPx: PREVIEW_MIN_PX,

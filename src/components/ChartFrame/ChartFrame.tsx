@@ -277,7 +277,7 @@ const ChartFrameBase: Component<ChartFrameProps> = (props) => {
           <Body>
             <Show when={props.yTitle}>
               {(yTitle) => (
-                <YTitleRail>
+                <YTitleRail data-sui-y-title="">
                   <VerticalAxisTitle>{yTitle()}</VerticalAxisTitle>
                 </YTitleRail>
               )}

@@ -4,12 +4,14 @@ import type { Component } from "solid-js";
 import { UserMenu } from "../../src/components/UserMenu";
 import { EndClusterRow } from "../../src/components/Layout";
 import { CountChip } from "../../src/components/Badge";
+import type { ThemeId } from "../../src/themes/manifest";
 
 const SETTINGS = [{ id: "settings", label: "Settings", icon: "gear" as const }];
 
 export const UserMenuShowcase: Component = () => {
   const [signedIn, setSignedIn] = createSignal(true);
   const [last, setLast] = createSignal("nothing yet");
+  const [theme, setTheme] = createSignal<ThemeId>("hud");
   const user = () =>
     signedIn() ? { name: "Ada Lovelace", email: "ada@example.com" } : undefined;
 
@@ -44,6 +46,21 @@ export const UserMenuShowcase: Component = () => {
           </EndClusterRow>
         </div>
         <p class="text-meta">Last action: {last()}</p>
+      </div>
+
+      <div class="example-group">
+        <h3>With the theme choice</h3>
+        <div class="user-menu-demo" data-case="theme">
+          <EndClusterRow>
+            <UserMenu
+              user={{ name: "Grace Hopper", email: "grace@example.com" }}
+              items={SETTINGS}
+              theme={{ value: theme(), onChange: setTheme }}
+              onSignIn={() => {}}
+              onSignOut={() => {}}
+            />
+          </EndClusterRow>
+        </div>
       </div>
 
       <div class="example-group">

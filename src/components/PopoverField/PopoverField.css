@@ -12,7 +12,7 @@
   height: var(--sui-control-height, 43px);
   padding: 4px 10px;
   border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 6px));
   background: transparent;
   color: var(--sui-text-primary);
   font: inherit;
@@ -48,9 +48,9 @@
   z-index: 1100;
   max-width: calc(100vw - 32px);
   padding: 8px;
-  border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: var(--sui-radius-sm, 6px);
-  background: var(--sui-bg-secondary, hsl(214, 55%, 20%));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border, hsl(240 5% 84%)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 6px));
+  background: var(--sui-overlay-bg, var(--sui-bg-secondary, hsl(214, 55%, 20%)));
   color: var(--sui-text-primary, white);
   box-shadow:
     0 10px 15px -3px rgb(0 0 0 / 0.1),

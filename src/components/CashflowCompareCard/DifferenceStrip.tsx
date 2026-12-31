@@ -9,9 +9,12 @@
 // ============================================
 import { ownedRef, createSignal, onCleanup } from "../../internal/solid-compat";
 import { type Component, createMemo } from "solid-js";
+import { Dynamic } from "@solidjs/web";
 import { map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import { Chart } from "../Chart";
+import { DOWN_MIN_HEIGHT_PX } from "../Chart/orientation";
 import { dayCellDomain, joinLockedAxis } from "../Chart/lockedTimeAxis";
 import type { PlotLock } from "../Chart/plotLock";
 import type { Cell } from "../DateAxis";
@@ -39,6 +42,10 @@ const LEAST_CENTS = 100_000;
 const StripBox = createBox({
   style: { width: "100%", height: `${HEIGHT}px` },
 });
+/** The strip running down: a column as long as a chart's time. */
+const DownStripBox = createBox({
+  style: { width: "100%", height: `${DOWN_MIN_HEIGHT_PX}px` },
+});
 
 export const DifferenceLegend: Component<{
   days: readonly DayDifference[];
@@ -61,15 +68,21 @@ export interface DifferenceStripProps {
 export const DifferenceStrip: Component<DifferenceStripProps> = (props) => {
   let host: HTMLDivElement | undefined;
   const [box, setBox] = createSignal({ width: UNMEASURED });
+  // It shares the chart's time axis, so it turns with it.
+  const direction = useTimeDirection(() => props.lock.asked());
+  const down = () => direction() === "down";
   const watch = (el: HTMLDivElement) => {
     host = el;
-    onCleanup(observeSize(el, ({ width }) => setBox({ width })));
+    onCleanup(
+      observeSize(el, ({ width, height }) => setBox({ width: down() ? height : width })),
+    );
   };
   const insets = joinLockedAxis(
     props.lock,
     () => ({ left: LEFT, right: 0 }),
     box,
     () => host,
+    down,
   );
   const domain = createMemo(() => {
     const last = props.days[props.days.length - 1] ?? props.days[0];
@@ -77,8 +90,10 @@ export const DifferenceStrip: Component<DifferenceStripProps> = (props) => {
   });
   const bars = createMemo(() => barsOf(props.differences));
   return (
-    <StripBox ref={ownedRef(watch)}>
+    <Dynamic component={down() ? DownStripBox : StripBox} ref={ownedRef(watch)}>
       <Chart
+        direction={direction()}
+        fill={down()}
         width={box().width}
         height={HEIGHT}
         xDomain={domain()}
@@ -98,6 +113,6 @@ export const DifferenceStrip: Component<DifferenceStripProps> = (props) => {
           litX={props.lock.hovered()?.at}
         />
       </Chart>
-    </StripBox>
+    </Dynamic>
   );
 };

@@ -31,6 +31,10 @@ export interface CashflowBarsProps {
   yScale: () => ScaleLinear<number, number>;
   /** Reactive accessor for the current viewBox height in px. */
   h: () => number;
+  /** Set when time runs down: the screen width the drawing was turned across. */
+  turnedWidth?: number;
+  /** The inset below the plot that the month labels stand in, px. */
+  monthGutter?: number;
   /** Begin a hover popover for a bar segment. */
   onEnter: (
     bar: WeeklyChartBar,
@@ -61,6 +65,17 @@ export const CashflowBars: Component<CashflowBarsProps> = (props) => (
           -(bar.recurring_expense_cents + bar.onetime_expense_cents),
         );
       const onetimeExpH = () => totalExpBot() - recurExpBot();
+
+      /** Rightward the month is tilted under its week; running down it
+       *  stands level, left of the plot. */
+      const label = () => {
+        const cx = x() + bw() / 2;
+        const cy = props.h() - (props.monthGutter ?? PAD.bottom) + 10;
+        const w = props.turnedWidth;
+        return w === undefined
+          ? { x: cx, y: cy, transform: `rotate(-45, ${cx}, ${cy})` }
+          : { x: w - cy, y: cx + 4, transform: `matrix(0 -1 1 0 0 ${w})` };
+      };
 
       return (
         <>
@@ -128,10 +143,10 @@ export const CashflowBars: Component<CashflowBarsProps> = (props) => (
           {/* X-axis label — only on month boundaries */}
           <Show when={bar.month_label}>
             <text
-              x={x() + bw() / 2}
-              y={props.h() - PAD.bottom + 10}
+              x={label().x}
+              y={label().y}
               text-anchor="end"
-              transform={`rotate(-45, ${x() + bw() / 2}, ${props.h() - PAD.bottom + 10})`}
+              transform={label().transform}
               class="rc-cashflow__label-x"
             >
               {bar.month_label}

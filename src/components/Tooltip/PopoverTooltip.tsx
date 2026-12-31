@@ -25,6 +25,12 @@
 // popover's content (e.g. to scroll a long list) does not immediately close
 // it.
 //
+// FOCUS MOVES ONLY FOR A TAP OR A KEY PRESS. Popover moves focus into its
+// content as it opens, and back to the trigger as it closes. For a popover that
+// hover or focus opened, that is a loop: the focus that comes back opens it
+// again, for ever. So those two leave focus where it is, and the focus that
+// comes back after a tap opens nothing.
+//
 // This is a separate component from Tooltip, not a prop on it: existing
 // Tooltip usages and behaviour are completely unaffected.
 // ============================================
@@ -39,13 +45,17 @@ import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./PopoverTooltip.css";
 import { pipe, filter, join } from "../../fn";
 import { TOOLTIP_ARROW_STYLE } from "./arrowStyle";
+import { WhenFilled } from "../../internal/WhenFilled";
 
 /** Content accepted by `PopoverTooltip.content` — a primitive, JSX, or an accessor of either. */
 export type PopoverTooltipContent = string | JSX.Element;
 
 export interface PopoverTooltipProps
   extends Omit<PopoverRootProps, "children" | "open" | "onOpenChange"> {
-  /** Rendered inside the floating popover body. May be a value or an accessor. */
+  /**
+   * Rendered inside the floating popover body. May be a value or an accessor.
+   * With nothing in it (`undefined`, `null`, `false`, `""`) no popover shows.
+   */
   content: PopoverTooltipContent | Accessor<PopoverTooltipContent>;
   /** Element(s) that hover/focus/tap activates the popover. */
   children: JSX.Element;
@@ -68,13 +78,6 @@ export interface PopoverTooltipProps
 }
 
 const DEFAULT_CLOSE_DELAY = 100;
-
-const resolveContent = (
-  content: PopoverTooltipContent | Accessor<PopoverTooltipContent>,
-): PopoverTooltipContent =>
-  typeof content === "function"
-    ? (content as Accessor<PopoverTooltipContent>)()
-    : content;
 
 export const PopoverTooltip: Component<PopoverTooltipProps> = (props) => {
   const withDefaults = mergeProps({ closeDelay: DEFAULT_CLOSE_DELAY }, props);
@@ -151,21 +154,25 @@ export const PopoverTooltip: Component<PopoverTooltipProps> = (props) => {
     if (e.pointerType === "touch") return;
     scheduleHide();
   };
-  // Kobalte gives focus back to the trigger on every close. That focus is not
-  // the reader's, and taken as theirs it opens the popover again. So it goes
-  // back only when focus was inside the popover, and opens nothing.
-  let restoring = false;
-  const onCloseAutoFocus = (e: Event) => {
-    if (!(e.target as HTMLElement).contains(document.activeElement)) {
-      e.preventDefault();
-      return;
-    }
-    restoring = true;
-    queueMicrotask(() => (restoring = false));
+  /** The content took focus as it opened, so it gives it back as it closes. */
+  let tookFocus = false;
+  let givingBack = false;
+  const onOpenAutoFocus = (e: Event) => {
+    tookFocus = sticky();
+    if (!tookFocus) e.preventDefault();
   };
+  // Popover gives focus back right after this handler, in the same task.
+  const onCloseAutoFocus = (e: Event) => {
+    if (!tookFocus) return e.preventDefault();
+    tookFocus = false;
+    givingBack = true;
+    queueMicrotask(() => {
+      givingBack = false;
+    });
+  };
+
   const onTriggerFocus: JSX.EventHandlerUnion<HTMLElement, FocusEvent> = () => {
-    if (restoring) return;
-    setFocused(true);
+    if (!givingBack) setFocused(true);
   };
   const onTriggerBlur: JSX.EventHandlerUnion<HTMLElement, FocusEvent> = () => {
     setFocused(false);
@@ -191,19 +198,24 @@ export const PopoverTooltip: Component<PopoverTooltipProps> = (props) => {
         {local.children}
       </KobaltePopover.Trigger>
       <KobaltePopover.Portal>
-        <KobaltePopover.Content
-          class={pipe(
-            ["sui-popover-tooltip__content", local.contentClass],
-            filter(Boolean),
-            join(" "),
+        <WhenFilled content={local.content}>
+          {(content) => (
+            <KobaltePopover.Content
+              class={pipe(
+                ["sui-popover-tooltip__content", local.contentClass],
+                filter(Boolean),
+                join(" "),
+              )}
+              onPointerEnter={onContentPointerEnter}
+              onPointerLeave={onContentPointerLeave}
+              onOpenAutoFocus={onOpenAutoFocus}
+              onCloseAutoFocus={onCloseAutoFocus}
+            >
+              <KobaltePopover.Arrow class="sui-popover-tooltip__arrow" style={TOOLTIP_ARROW_STYLE} />
+              {content()}
+            </KobaltePopover.Content>
           )}
-          onPointerEnter={onContentPointerEnter}
-          onPointerLeave={onContentPointerLeave}
-          onCloseAutoFocus={onCloseAutoFocus}
-        >
-          <KobaltePopover.Arrow class="sui-popover-tooltip__arrow" style={TOOLTIP_ARROW_STYLE} />
-          {resolveContent(local.content)}
-        </KobaltePopover.Content>
+        </WhenFilled>
       </KobaltePopover.Portal>
     </KobaltePopover>
   );

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Fixed
+
+- `LabeledDivider` and `DateDivider`: a short label such as "or" stays on one line in a narrow, centered column. A long label still wraps, with 16px of line at each side
+- `ConnectionBar` no longer covers a `ModeLine`: under a full-window shell (`PageShell`, `AppShell fixed`) with a mode line it sits directly above the line. No prop, and nothing shifts.
+
+### Added
+
+- `WeekCalendar`: `clock="24h"` reads `7:30` as morning and labels hours `07:00`, `13:00`; `halfHourRows`, `shadeAlternateDays` and `pinnedHeader` props; `parseWeekCalendarClockTime`; variants `DayClockWeekCalendar`, `HalfHourWeekCalendar`, `ShadedDaysWeekCalendar`, `PinnedHeaderWeekCalendar`. Without `clock`, 1–8 are still PM
+
 ## 0.315.0 — 2026-12-25
 
 ### Added
@@ -640,7 +649,7 @@ RateGauge's dial mode words the scale's ends when the curry gives `formatScale`.
 - Design-system live bundle: `SUI.solid` (`createRoot`, `createSignal`, `createEffect`, `createMemo`, `batch`, `untrack`) — the same Solid the components run on, for state SUI's hooks keep (e.g. `createYAxisStrategy`).
 - `TabTray`: `overflow` keeps the bar on one line; tabs that do not fit go into a "+N" menu and the open tab always shows.
 The treatment contract covers the app shell: the page ground and the headers (`--sui-page-bg`, `--sui-header-bg`, `--sui-header-rule`), the header's icon buttons and avatar (`--sui-header-icon-*`, `--sui-avatar-*`), the brand (`--sui-brand-*`), primary nav links (`--sui-nav-*`: underline or tonal pill), segmented controls (`--sui-segment-*`: the selected segment's fill, ink and check mark; the small control's chips or outlined segments) and the plain button at rest (`--sui-btn-*`). A hand-written theme may declare a token `initial`, which keeps the component's own value. In Material 3 the page is one surface, the nav and the horizon are pills, and a plain button is outlined with primary ink. DirtyComboBox at the title size draws an "Unsaved changes" badge, then Reset and Save as labelled buttons; "New" moves to the name menu's footer (labels `resetButton`, `unsaved`).
-Themes gain a treatment contract (`src/themes/treatment.ts`, exported as `TREATMENT_TOKENS`, `LEGACY_TREATMENT`, `M3_TREATMENT`): tokens for how surfaces are drawn, beside the colour roles. Panels (`--sui-panel-*`), figure tiles (`--sui-tile-*`), labels and headline figures, TabTray tabs and tray (`--sui-tab-*`, `--sui-tray-*`) and RateGauge bands (`--sui-gauge-*`). Every hand-written theme declares today's look (`LEGACY_TREATMENT`, unchanged); m3-light and m3-dark declare Material 3's filled tonal containers, chip tabs and extra-large corners. Surface gains `panel` and `scope`; StackedChartFrame's split cards use them, so `split` colours become each card's scope.
+Themes gain a treatment contract (`src/themes/treatment.ts`, exported as `TREATMENT_TOKENS`, `LEGACY_TREATMENT`, `m3Treatment`): tokens for how surfaces are drawn, beside the colour roles. Panels (`--sui-panel-*`), figure tiles (`--sui-tile-*`), labels and headline figures, TabTray tabs and tray (`--sui-tab-*`, `--sui-tray-*`) and RateGauge bands (`--sui-gauge-*`). Every hand-written theme declares today's look (`LEGACY_TREATMENT`, unchanged); m3-light and m3-dark declare Material 3's filled tonal containers, chip tabs and extra-large corners. Surface gains `panel` and `scope`; StackedChartFrame's split cards use them, so `split` colours become each card's scope.
 - `TopBarActions`: the actions at the end of an app's top bar (bell, light/dark switch, Settings, account menu), from data and callbacks only. It shrink-wraps its buttons, the bar places it, and every button has the same box, radius and ink.
 - `BarIconButton`, `BarTooltipIconButton`, `BarUserMenu` and `PopoverMenu` `triggerStyle="bar"`: the shared 32px top-bar button. `NotificationCenter`'s bell takes the same rule and looks as before.
 - `HugClusterRow`: a row whose box is exactly its children, on both axes.

@@ -10,6 +10,6 @@
     "declarationDir": null,
     "noEmit": true
   },
-  "include": ["src/**/*", "dev/**/*"],
+  "include": ["src/**/*", "dev/**/*", "demos/**/*"],
   "exclude": ["node_modules", "dist", "dev/dist"]
 }

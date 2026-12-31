@@ -60,6 +60,11 @@ import { activeTabColor, type TabTrayBarProps, TrayBar } from "./TabTrayBar";
 export const trayTint = (color: string): string =>
 	`color-mix(in srgb, ${color} var(--sui-tray-scope-share), var(--sui-tray-scope-ground))`;
 
+/** The fill of a tray over its bar: a card, with the theme's share of the open
+ *  tab's colour. It matches a panel of that scope (Surface's `scope`). */
+const cardTint = (color: string): string =>
+	`color-mix(in srgb, ${color} var(--sui-panel-scope-share), var(--sui-card-bg, var(--sui-bg-secondary)))`;
+
 // The tray's corner is the theme's (`--sui-tray-radius`); a rounded tray stands
 // a quarter of its radius off the bar and keeps its content half a radius in.
 const TRAY_STYLE: JSX.CSSProperties = {
@@ -156,8 +161,8 @@ const TabTrayBase: Component<TabTrayProps> = (rawProps) => {
 					radius="md"
 					direction="column"
 					gap="md"
-					bg="var(--sui-bg-secondary)"
-					borderColor={activeColor()}
+					bg={cardTint(activeColor())}
+					borderColor={`var(--sui-card-line, ${activeColor()})`}
 					style={BOTTOM_TRAY_STYLE}
 				>
 					{local.children}

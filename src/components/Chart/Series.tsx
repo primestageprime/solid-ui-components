@@ -2,9 +2,10 @@
 // lastReviewedBy: adlai.arnold
 // Series (LineSeries / etc.) — Structural (Depth 1). SVG chart slot; composes no library components.
 // Tags: shows:chart, shows:bar, shows:mark, does:view, data:series, data:time-series, role:slot
-import { trackedEffect, attrValue } from "../../internal/solid-compat";
+import { downRefCaption } from "./downRefCaption";
+import { ScreenLayer } from "./ScreenLayer";
+import { trackedEffect, attrValue, onCleanup } from "../../internal/solid-compat";
 import { type Component, createMemo, createUniqueId, For, Show } from "solid-js";
-import { onCleanup } from "../../internal/solid-compat";
 import { filter, map, sum } from "../../fn";
 import { useChart } from "./context";
 import { buildBandPath } from "./areaBand";
@@ -548,6 +549,9 @@ export interface ReferenceLineStyleProps {
  * Accepts `number | Date` (Date when the chart has a time domain).
  */
 export type ReferenceLineProps = ReferenceLineStyleProps & {
+  /** A vertical rule with time running down lies flat: which end takes its
+   *  caption, so it can stand clear of the lines. Default "end". */
+  downEnd?: "start" | "end";
   orientation: "horizontal" | "vertical";
   value: number | Date;
   class?: string;
@@ -602,6 +606,7 @@ export const ReferenceLine: Component<ReferenceLineProps> = (props) => {
     orientation: props.orientation,
     value: toScaleValue(props.value),
   }));
+  const down = () => ctx.plot().direction === "down";
   const strokeColor = () => props.color ?? props.stroke ?? "currentColor";
   // Plot-local pixels: x1=0 sits at the plot's left edge. `ScrubChart`'s
   // adapter (ScrubChartReferenceLine.tsx) supplies frame-absolute pixels
@@ -628,7 +633,7 @@ export const ReferenceLine: Component<ReferenceLineProps> = (props) => {
           stroke-dasharray={props.strokeDasharray ?? "4 4"}
           opacity={props.opacity ?? 0.6}
         />
-        <Show when={horizontalMark().caption}>
+        <Show when={!down() && horizontalMark().caption}>
           {(caption) => (
             <text
               class="sui-chart__ref-label"
@@ -665,7 +670,7 @@ export const ReferenceLine: Component<ReferenceLineProps> = (props) => {
 				    against. Do not snap it for symmetry. */}
         <line
           y1={
-            props.label && props.labelSeat !== "above"
+            props.label && !down() && props.labelSeat !== "above"
               ? CAPTION_RULE_CLEARANCE
               : 0
           }
@@ -677,7 +682,7 @@ export const ReferenceLine: Component<ReferenceLineProps> = (props) => {
           stroke-dasharray={props.strokeDasharray ?? "4 4"}
           opacity={props.opacity ?? 0.6}
         />
-        <Show when={props.label}>
+        <Show when={!down() && props.label}>
           <text
             class="sui-chart__ref-label"
             style={
@@ -707,6 +712,37 @@ export const ReferenceLine: Component<ReferenceLineProps> = (props) => {
             {props.label}
           </text>
         </Show>
+      </Show>
+      <Show when={down() && props.label}>
+        {(label) => {
+          const at = () =>
+            downRefCaption(
+              resolved().orientation,
+              resolved().orientation === "horizontal"
+                ? ctx.innerHeight() - ctx.yScale()(resolved().value)
+                : ctx.xScale()(resolved().value),
+              label().length * CAPTION_CHAR_PX,
+              { width: ctx.innerHeight(), height: ctx.innerWidth() },
+              props.downEnd,
+            );
+          return (
+            <ScreenLayer>
+              <text
+                class="sui-chart__ref-label"
+                style={
+                  props.labelColor === undefined
+                    ? undefined
+                    : { fill: props.labelColor }
+                }
+                x={at().x}
+                y={at().y}
+                text-anchor={at().anchor}
+              >
+                {label()}
+              </text>
+            </ScreenLayer>
+          );
+        }}
       </Show>
     </g>
   );

@@ -7,7 +7,8 @@
 // Weekly time-grid: time gutter on the left, day columns with
 // absolute-positioned block slots. Pure layout primitive — the consumer
 // supplies a renderBlock callback for content.
-// Time parsing follows the dside convention: 1..8 are PM hours.
+// Time parsing follows the dside convention (1..8 are PM hours) unless
+// clock="24h".
 // Extracted from dside-ui DesignView (PerDayGrid + parseTime).
 // ============================================
 import { type Component, For } from "solid-js";
@@ -17,7 +18,7 @@ import "./WeekCalendar.css";
 
 export interface WeekCalendarBlock {
   day: string;
-  /** "H" or "H:MM"; 1..8 mean PM by dside convention. */
+  /** "H" or "H:MM"; 1..8 mean PM by dside convention unless clock="24h". */
   startAt: string;
   durationInHrs: number;
   key?: string;
@@ -42,6 +43,15 @@ export interface WeekCalendarProps {
    *  Defaults to rendering the raw `day` string. Use to append a date, etc. */
   dayLabel?: (day: string, index: number) => JSX.Element;
   highlight?: WeekCalendarHighlight | null;
+  /** "24h" reads startAt as real clock time ("7:30" is morning) and labels
+   *  hours "07:00", "13:00". Default: the dside convention, 1..8 are PM. */
+  clock?: "24h";
+  /** Also draw a line at every half hour. */
+  halfHourRows?: boolean;
+  /** Tint the day columns, alternating light and stronger. */
+  shadeAlternateDays?: boolean;
+  /** Keep the day header in view while an ancestor scrolls. */
+  pinnedHeader?: boolean;
   /** Time gutter width in px. Default 56. */
   gutterWidth?: number;
   /** Header row height in px. Default 24. */
@@ -51,6 +61,7 @@ export interface WeekCalendarProps {
 
 /** dside "1-8 means PM" parser. Returns hour as a float (e.g. 13.5). */
 export function parseWeekCalendarTime(s: string): number {
+  // The PM rule tests the hour field alone, before the minutes are added.
   const [hStr, mStr] = s.split(":");
   let h = parseInt(hStr, 10);
   const m = parseInt(mStr ?? "0", 10);
@@ -58,13 +69,17 @@ export function parseWeekCalendarTime(s: string): number {
   return h + m / 60;
 }
 
-function fmtHour(h: number): string {
+/** 24-hour parser: "7:30" is 7.5. Used by clock="24h". */
+export function parseWeekCalendarClockTime(s: string): number {
+  const [hStr, mStr] = s.split(":");
+  return parseInt(hStr, 10) + parseInt(mStr ?? "0", 10) / 60;
+}
+
+function fmtHour(h: number, clock?: "24h"): string {
   const whole = Math.floor(h);
-  const min = Math.round((h - whole) * 60);
-  const display = whole > 12 ? whole - 12 : whole;
-  return min === 0
-    ? `${display}:00`
-    : `${display}:${min.toString().padStart(2, "0")}`;
+  const min = Math.round((h - whole) * 60).toString().padStart(2, "0");
+  if (clock === "24h") return `${whole.toString().padStart(2, "0")}:${min}`;
+  return `${whole > 12 ? whole - 12 : whole}:${min}`;
 }
 
 export const WeekCalendar: Component<WeekCalendarProps> = (rawProps) => {
@@ -79,7 +94,23 @@ export const WeekCalendar: Component<WeekCalendarProps> = (rawProps) => {
   // border-box. Padding-top doesn't help here because absolute children are
   // positioned relative to the padding box, not the content box.
   const TOP_INSET = 8;
-  const calHeight = () => totalHours() * props.pxPerHour + TOP_INSET;
+  // A 24h day ends on a "24:00" label, which needs the same room below.
+  const calHeight = () =>
+    totalHours() * props.pxPerHour +
+    TOP_INSET * (props.clock === "24h" ? 2 : 1);
+  const offset = (h: number) =>
+    (h - props.startHour) * props.pxPerHour + TOP_INSET;
+  // Lines under each day: every hour after the first, plus every half hour.
+  const lineMarks = () => {
+    const marks = hourMarks().slice(1);
+    if (!props.halfHourRows) return marks;
+    for (let h = props.startHour + 0.5; h < props.endHour; h += 1) marks.push(h);
+    return marks;
+  };
+  const lineClass = (h: number) =>
+    Number.isInteger(h - props.startHour)
+      ? "sui-week-calendar__hour-line"
+      : "sui-week-calendar__half-line";
   const hourMarks = () => {
     const marks: number[] = [];
     for (let h = props.startHour; h <= props.endHour; h += 1) marks.push(h);
@@ -88,6 +119,7 @@ export const WeekCalendar: Component<WeekCalendarProps> = (rawProps) => {
 
   const wrapperClass = () => {
     const c = ["sui-week-calendar"];
+    if (props.pinnedHeader) c.push("sui-week-calendar--pinned-header");
     if (props.class) c.push(props.class);
     return c.join(" ");
   };
@@ -116,29 +148,29 @@ export const WeekCalendar: Component<WeekCalendarProps> = (rawProps) => {
           {(h) => (
             <div
               class="sui-week-calendar__gutter-mark"
-              style={{
-                top: `${(h - props.startHour) * props.pxPerHour + TOP_INSET}px`,
-              }}
+              style={{ top: `${offset(h)}px` }}
             >
-              {fmtHour(h)}
+              {fmtHour(h, props.clock)}
             </div>
           )}
         </For>
       </div>
 
       <For each={props.days}>
-        {(d) => {
+        {(d, i) => {
           const dayBlocks = () => props.blocks.filter((b) => b.day === d);
           return (
-            <div class="sui-week-calendar__column">
-              <For each={hourMarks().slice(1)}>
+            <div
+              class={["sui-week-calendar__column", {
+                "sui-week-calendar__column--shade":
+                  props.shadeAlternateDays && i() % 2 === 0,
+                "sui-week-calendar__column--shade-strong":
+                  props.shadeAlternateDays && i() % 2 === 1,
+              }]}
+            >
+              <For each={lineMarks()}>
                 {(h) => (
-                  <div
-                    class="sui-week-calendar__hour-line"
-                    style={{
-                      top: `${(h - props.startHour) * props.pxPerHour + TOP_INSET}px`,
-                    }}
-                  />
+                  <div class={lineClass(h)} style={{ top: `${offset(h)}px` }} />
                 )}
               </For>
               <For each={dayBlocks()}>
@@ -146,9 +178,12 @@ export const WeekCalendar: Component<WeekCalendarProps> = (rawProps) => {
                   // Reactive: pxPerHour changes when the consumer scales the
                   // calendar (e.g. via a ResizeObserver). Reading props
                   // inside the accessor keeps top/height in sync.
-                  const start = parseWeekCalendarTime(b.startAt);
                   const top = () =>
-                    (start - props.startHour) * props.pxPerHour + TOP_INSET;
+                    offset(
+                      props.clock === "24h"
+                        ? parseWeekCalendarClockTime(b.startAt)
+                        : parseWeekCalendarTime(b.startAt),
+                    );
                   const height = () => b.durationInHrs * props.pxPerHour;
                   const isHighlight = () => {
                     const h = props.highlight;

@@ -16,12 +16,16 @@ import { mergeProps, splitProps } from "../../internal/solid-compat";
 import "./Tooltip.css";
 import { pipe, filter, join } from "../../fn";
 import { TOOLTIP_ARROW_STYLE } from "./arrowStyle";
+import { WhenFilled } from "../../internal/WhenFilled";
 
 /** Content accepted by `Tooltip.content` — a primitive, JSX, or an accessor of either. */
 export type TooltipContent = string | JSX.Element;
 
 export interface TooltipProps extends Omit<TooltipRootProps, "children"> {
-  /** Rendered inside the floating tooltip body. May be a value or an accessor. */
+  /**
+   * Rendered inside the floating tooltip body. May be a value or an accessor.
+   * With nothing in it (`undefined`, `null`, `false`, `""`) no tooltip shows.
+   */
   content: TooltipContent | Accessor<TooltipContent>;
   /** Element(s) that hover/focus activates the tooltip. */
   children: JSX.Element;
@@ -49,13 +53,6 @@ export interface TooltipProps extends Omit<TooltipRootProps, "children"> {
 const DEFAULT_OPEN_DELAY = 100;
 const DEFAULT_CLOSE_DELAY = 100;
 
-const resolveContent = (
-  content: TooltipContent | Accessor<TooltipContent>,
-): TooltipContent =>
-  typeof content === "function"
-    ? (content as Accessor<TooltipContent>)()
-    : content;
-
 export const Tooltip: Component<TooltipProps> = (props) => {
   const withDefaults = mergeProps(
     { openDelay: DEFAULT_OPEN_DELAY, closeDelay: DEFAULT_CLOSE_DELAY },
@@ -77,10 +74,14 @@ export const Tooltip: Component<TooltipProps> = (props) => {
         {local.children}
       </KobalteTooltip.Trigger>
       <KobalteTooltip.Portal>
-        <KobalteTooltip.Content class="sui-tooltip__content">
-          <KobalteTooltip.Arrow class="sui-tooltip__arrow" style={TOOLTIP_ARROW_STYLE} />
-          {resolveContent(local.content)}
-        </KobalteTooltip.Content>
+        <WhenFilled content={local.content}>
+          {(content) => (
+            <KobalteTooltip.Content class="sui-tooltip__content">
+              <KobalteTooltip.Arrow class="sui-tooltip__arrow" style={TOOLTIP_ARROW_STYLE} />
+              {content()}
+            </KobalteTooltip.Content>
+          )}
+        </WhenFilled>
       </KobalteTooltip.Portal>
     </KobalteTooltip>
   );

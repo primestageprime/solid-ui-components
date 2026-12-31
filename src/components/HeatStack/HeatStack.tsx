@@ -12,6 +12,7 @@ import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { splitProps, classText } from "../../internal/solid-compat";
 import { clickableCursor } from "../../internal/style/clickable";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import "./HeatStack.css";
 
 export type HeatStackStatus = "missing" | "partial" | "full" | "unknown";
@@ -23,6 +24,9 @@ export interface HeatStackItem {
 
 export interface HeatStackProps extends JSX.HTMLAttributes<HTMLDivElement> {
   items: HeatStackItem[];
+  /** Which way the items run. Unset: down the rows, on every screen. "right"
+   *  turns the stack so they run left to right. */
+  direction?: TimeDirection;
   keys?: string[];
   showLegend?: boolean;
   showLabels?: boolean;
@@ -40,6 +44,7 @@ export const HeatStack: Component<HeatStackProps> = (props) => {
     "showLabels",
     "variant",
     "onItemClick",
+    "direction",
     "class",
   ]);
 
@@ -49,6 +54,7 @@ export const HeatStack: Component<HeatStackProps> = (props) => {
     const list = ["jtf-heatstack"];
     list.push(`jtf-heatstack--${local.variant || "default"}`);
     if (local.showLabels !== false) list.push("jtf-heatstack--labeled");
+    if (local.direction === "right") list.push("jtf-heatstack--right");
     if (local.class) list.push(classText(local.class));
     return list.join(" ");
   };

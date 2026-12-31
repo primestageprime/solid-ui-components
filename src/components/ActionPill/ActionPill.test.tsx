@@ -26,4 +26,32 @@ describe("ActionPill", () => {
     cleanup();
     expect(pill().container.textContent).toBe("Ada at $90k");
   });
+
+  it("says when the pointer or the keyboard's focus is on the cross, and not when a press left the focus there", () => {
+    const onRemoveAim = vi.fn();
+    render(() => <ActionPill text="Ada" pressLabel="Go to Ada" removeLabel="Take back Ada" onPress={() => {}} onRemove={() => {}} onRemoveAim={onRemoveAim} />);
+    screen.getByRole("button", { name: "Go to Ada" }).focus();
+    expect(onRemoveAim.mock.calls).toEqual([]);
+    const cross = screen.getByRole("button", { name: "Take back Ada" });
+    fireEvent.pointerEnter(cross);
+    fireEvent.pointerLeave(cross);
+    const isKeyboard = vi.spyOn(cross, "matches");
+    [true, false].forEach((byKeyboard) => {
+      isKeyboard.mockReturnValue(byKeyboard);
+      fireEvent.focus(cross);
+      fireEvent.blur(cross);
+    });
+    expect(isKeyboard).toHaveBeenCalledWith(":focus-visible");
+    expect(onRemoveAim.mock.calls).toEqual([[true], [false], [true], [false], [false]]);
+  });
+
+  it("is marked as one that leaves or one that stays, never both", () => {
+    const classOf = (mark?: "leaves" | "stays") => {
+      const { container } = render(() => (
+        <ActionPill text="Ada" pressLabel="Go" removeLabel="Take back" onPress={() => {}} onRemove={() => {}} {...(mark === undefined ? {} : { mark })} />
+      ));
+      return container.firstElementChild?.className.trim();
+    };
+    expect([classOf(), classOf("leaves"), classOf("stays")]).toEqual(["sui-action-pill", "sui-action-pill sui-action-pill--leaves", "sui-action-pill sui-action-pill--stays"]);
+  });
 });

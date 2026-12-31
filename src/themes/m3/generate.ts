@@ -22,7 +22,9 @@ import {
   Contrast,
   type DynamicScheme,
   Hct,
+  SchemeFidelity,
   SchemeMonochrome,
+  SchemeNeutral,
   SchemeTonalSpot,
   TonalPalette,
   argbFromHex,
@@ -34,13 +36,13 @@ import {
 import { every, filter, find, flatMap, join, map, pipe } from "../../fn";
 import {
   M3_ROLE_KEYS,
-  M3_SHAPE,
   type M3RoleKey,
   dynamicColorOf,
   roleToken,
 } from "./roles";
+import { radiusScale } from "./shape";
 import type { Hex, M3ThemeSpec } from "./specs";
-import { M3_TREATMENT } from "../treatment";
+import { m3Treatment } from "../treatment";
 
 type Argb = number;
 type Roles = Readonly<Record<M3RoleKey, Argb>>;
@@ -115,6 +117,8 @@ const fitTone = (
 
 const SCHEMES = {
   tonalSpot: SchemeTonalSpot,
+  neutral: SchemeNeutral,
+  fidelity: SchemeFidelity,
   monochrome: SchemeMonochrome,
 } as const;
 
@@ -268,6 +272,45 @@ const PNL: Readonly<Record<"dark" | "light", Readonly<Record<string, string>>>> 
   },
 };
 
+/** The swimlane charts' own colours are for a dark page, so only light sets these. */
+const SWIMLANE: Readonly<Record<"dark" | "light", readonly Decl[]>> = {
+  dark: [],
+  light: [
+    alias("--sui-swimlane-text", "onSurface"),
+    alias("--sui-swimlane-text-soft", "onSurfaceVariant"),
+    alias("--sui-swimlane-line", "outline"),
+    alias("--sui-swimlane-fill", "surfaceContainerLow"),
+    alias("--sui-swimlane-raised", "surfaceContainerHigh"),
+  ],
+};
+
+/** Names that components read with a fallback made for a dark page: near-white
+ *  text, white hairlines, pale marks. A light theme declares them all; a dark
+ *  one declares none, so its components keep those fallbacks. */
+const LIGHT_INK: readonly Decl[] = [
+  decl("--sui-text", "var(--sui-text-primary)"),
+  decl("--sui-text-quiet", "var(--sui-text-muted)"),
+  decl("--sui-chart-title-color", "var(--sui-text-primary)"),
+  decl("--sui-bg", "var(--sui-bg-primary)"),
+  decl("--sui-bg-inset", "var(--sui-bg-tertiary)"),
+  decl("--sui-bg-hover", "rgba(127, 127, 127, 0.08)"),
+  decl("--sui-border-subtle", "var(--sui-border)"),
+  decl("--sui-border-strong", "var(--sui-border-bright)"),
+  decl("--sui-color-accent", "var(--sui-accent)"),
+  decl("--sui-color-on-accent", "var(--sui-on-accent)"),
+  decl("--sui-info", "var(--sui-series-1)"),
+  decl("--status-info", "var(--sui-info)"),
+  decl("--sui-trend-up", "var(--sui-success)"),
+  decl("--sui-trend-down", "var(--sui-danger)"),
+  decl("--sui-trend-flat", "var(--sui-text-muted)"),
+  decl("--sui-cashflow-marker", "var(--sui-warning)"),
+  decl("--sui-scrub-chart-window-stroke", "var(--sui-accent)"),
+  // How far a line or a card that stands back still shows: at the dark pages'
+  // strengths, an edge line's label had a contrast of 1.9 and a closed card's 2.8.
+  decl("--sui-chart-edge-share", "90%"),
+  decl("--sui-wpc-closed-opacity", "0.8"),
+];
+
 const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
   const p = paletteOf(spec);
   const r = p.roles;
@@ -279,12 +322,12 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
     },
     {
       title: "M3 shape scale",
-      decls: map(([n, v]) => decl(n, v), Object.entries(M3_SHAPE)),
+      decls: map(([n, v]) => decl(n, v), Object.entries(radiusScale(spec.shape))),
     },
     {
       title: "Treatment: how surfaces are drawn",
-      note: "src/themes/treatment.ts, M3_TREATMENT: filled tonal containers, no outlines.",
-      decls: map(([n, v]) => decl(n, v), Object.entries(M3_TREATMENT)),
+      note: "src/themes/treatment.ts, m3Treatment: filled tonal containers, no outlines.",
+      decls: map(([n, v]) => decl(n, v), Object.entries(m3Treatment(spec.shape))),
     },
     {
       title: "Legacy names: surfaces and text, as roles",
@@ -336,6 +379,24 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
       note: "ProfitLossBar, MonthlyProfitLossChart, categoryLookOf. Dark keeps the owner's design; light takes the theme's own success and danger.",
       decls: map(([n, v]) => decl(n, v), Object.entries(PNL[spec.mode])),
     },
+    ...(SWIMLANE[spec.mode].length > 0
+      ? [
+          {
+            title: "Swimlane charts",
+            note: "SwimlaneChart, SwimlaneChartStatic, LinearFlowSwimlaneChart. Dark keeps the charts' own colours.",
+            decls: SWIMLANE[spec.mode],
+          },
+        ]
+      : []),
+    ...(spec.mode === "light"
+      ? [
+          {
+            title: "Text and lines that components draw pale on a dark page",
+            note: "Light only: a dark theme keeps each component's own fallback.",
+            decls: LIGHT_INK,
+          },
+        ]
+      : []),
     {
       title: "Colorblind modifier hooks",
       note: "Okabe-Ito sources, not harmonized; tone fitted like the custom colours.",
@@ -360,6 +421,11 @@ const sectionsOf = (spec: M3ThemeSpec): readonly Section[] => {
       title: "Categorical series palette",
       note: "Fixed hues; tone fitted to clear 3.1:1 on every surface.",
       decls: map((c, i) => decl(`--sui-series-${i + 1}`, hex(c)), p.series),
+    },
+    {
+      title: "Client tag slots",
+      note: "ClientTag: monochrome, the tag's name tells them apart.",
+      decls: map((i) => decl(`--sui-client-${i}`, "var(--sui-text-secondary)"), [1, 2, 3, 4, 5, 6, 7, 8]),
     },
     {
       title: "Chart semantics",

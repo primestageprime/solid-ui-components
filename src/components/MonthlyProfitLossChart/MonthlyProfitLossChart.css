@@ -249,3 +249,34 @@
 .sui-pnl-swatch__slice[data-seg="loss"] {
   fill: var(--sui-pnl-loss);
 }
+
+/* ---- Time running down ----
+   The drawing is made as it is rightward and turned a quarter turn, so time
+   runs down and the values run right. Words are turned back about their own
+   centres, except those already placed in screen axes. */
+.sui-pnl-chart--down {
+  position: relative;
+  /* A box the caller states is kept; with none it is taller than wide. */
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+.sui-pnl-chart--down .sui-pnl-chart__svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transform: translateX(var(--pnl-chart-breadth)) rotate(90deg);
+}
+
+.sui-pnl-chart--down text:not(.sui-pnl-chart__screen) {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+/* The season's name has only the room above the plot: across the screen here. */
+.sui-pnl-chart--down .sui-pnl-chart__season-name {
+  font-size: 8.5px;
+  letter-spacing: 0;
+}

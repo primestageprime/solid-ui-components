@@ -15,9 +15,10 @@
 //   2. The nav takes what is left, and never less than 160px: the open tab and
 //      the menu. It stays in its place and folds into its own menu.
 //   3. The switcher ends its name in an ellipsis.
+// Buttons that also have a home in the account menu (SpreadTopBarActions) stand
+// in the bar only while every tab of the nav does (./barRoom.ts).
 // A bar under 600px is narrow (./barRoom.ts). There:
 //   • the switcher stands in for the title, when there is a switcher;
-//   • TopBarActions moves the mode switch and Settings into the account menu;
 //   • `beforeActions` moves into the account menu, under the email;
 //   • the bar's own padding is one step smaller.
 // ============================================
@@ -30,8 +31,9 @@ import { AppHeader } from "../Layout/AppShell";
 import { BarNavBox, ClusterRow, GrowClusterRow } from "../Layout/variants";
 import {
   BAR_NARROW_BELOW_PX,
+  BarExtrasContext,
   BarFoldedContext,
-  BarNarrowContext,
+  createBarExtras,
 } from "./barRoom";
 
 export interface AppTopBarProps {
@@ -55,9 +57,13 @@ export interface AppTopBarProps {
 export const AppTopBar: Component<AppTopBarProps> = (props) => {
   const [bar, setBar] = createSignal<HTMLElement>();
   const narrow = useContainerNarrow(bar, BAR_NARROW_BELOW_PX);
+  const [nav, setNav] = createSignal<HTMLElement>();
+  const extras = createBarExtras(nav);
   const switcher = children(() => props.switcher);
   return (
-    <BarNarrowContext value={narrow}>
+    <BarExtrasContext
+      value={{ ...extras, fit: () => !narrow() && extras.fit() }}
+    >
       <BarFoldedContext
         value={() => (narrow() ? props.beforeActions : undefined)}
       >
@@ -65,7 +71,7 @@ export const AppTopBar: Component<AppTopBarProps> = (props) => {
           <GrowClusterRow>
             <Show when={!(narrow() && switcher())}>{props.title}</Show>
             {switcher()}
-            <BarNavBox>{props.nav}</BarNavBox>
+            <BarNavBox ref={ownedRef(setNav)}>{props.nav}</BarNavBox>
           </GrowClusterRow>
           <ClusterRow>
             <Show when={!narrow()}>{props.beforeActions}</Show>
@@ -73,6 +79,6 @@ export const AppTopBar: Component<AppTopBarProps> = (props) => {
           </ClusterRow>
         </AppHeader>
       </BarFoldedContext>
-    </BarNarrowContext>
+    </BarExtrasContext>
   );
 };

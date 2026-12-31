@@ -14,6 +14,7 @@ import type { JSX } from "@solidjs/web";
 import { splitProps } from "../../internal/solid-compat";
 import { Checkbox, type CheckboxSize } from "./Checkbox";
 import { TopClusterRow, TightStack } from "../Layout/variants";
+import { type Phrase, PhraseText } from "../PhraseText";
 import type { ColorVariant } from "../../types";
 import "./CheckboxField.css";
 
@@ -23,7 +24,7 @@ export interface CheckboxFieldProps {
   /** Visible field label. */
   label: string;
   /** Optional secondary line under the label. */
-  hint?: string;
+  hint?: Phrase;
   /** Controlled checked state. */
   checked?: boolean;
   /** Disable interaction. */
@@ -79,7 +80,7 @@ export const CheckboxField: Component<CheckboxFieldProps> = (props) => {
           {local.label}
         </label>
         <Show when={local.hint}>
-          <span class="sui-checkbox-field__hint">{local.hint}</span>
+          <span class="sui-checkbox-field__hint"><PhraseText of={local.hint ?? ""} /></span>
         </Show>
       </TightStack>
     </TopClusterRow>

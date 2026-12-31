@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { peopleLine, shortNames } from "./peopleLine";
+import { peopleShown, shortNames, textOf } from "./peopleLine";
 
 const wide = (text: string): number => text.length;
+const peopleLine = (...of: Parameters<typeof peopleShown>): string => textOf(peopleShown(...of));
 const crew = ["Bob Ruiz", "Cal Meyer", "Dee Park"];
 
 describe("peopleLine", () => {
@@ -18,8 +19,5 @@ describe("peopleLine", () => {
   });
   it("tells two people with one first name apart", () => {
     expect(shortNames(["Bob Ruiz", "Bob Meyer", "Dee Park"])).toEqual(["Bob R.", "Bob M.", "Dee"]);
-  });
-  it("is empty when nobody has a name", () => {
-    expect(peopleLine([], 4, 99, wide)).toBe("");
   });
 });

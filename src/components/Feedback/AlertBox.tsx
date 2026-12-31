@@ -4,7 +4,9 @@
 // AlertBox — Depth 2 (zero CSS)
 // Tags: shows:notice, shows:status, shows:button, does:view, does:dismiss, data:text, role:section
 // Composes Surface (curried) + Layout (curried) +
-// Text (curried). Status-colored alert with action.
+// Text (curried) + ClampedText. Status-colored alert with action.
+// A long description scrolls inside the alert, so the title and the
+// buttons stay in view.
 // ============================================
 import type { Component } from "solid-js";
 import { type JSX, Dynamic } from "@solidjs/web";
@@ -21,15 +23,16 @@ import {
   WarningTitle,
   SuccessTitle,
   DangerTitle,
-  TextBody,
 } from "../Text";
+import { ClampedText } from "../ClampedText";
+import { type Phrase, PhraseText } from "../PhraseText";
 
 export type AlertBoxVariant = "info" | "warning" | "success" | "danger";
 
 export interface AlertBoxProps extends JSX.HTMLAttributes<HTMLDivElement> {
   variant?: AlertBoxVariant;
   title?: string;
-  description?: string;
+  description?: Phrase;
   action?: JSX.Element;
 }
 
@@ -64,7 +67,7 @@ export const AlertBox: Component<AlertBoxProps> = (props) => {
           {local.title && (
             <Dynamic component={titles[v()]}>{local.title}</Dynamic>
           )}
-          {local.description && <TextBody>{local.description}</TextBody>}
+          {local.description && <ClampedText><PhraseText of={local.description} /></ClampedText>}
           {local.children}
         </ContentStack>
         {local.action && <ActionSlot>{local.action}</ActionSlot>}

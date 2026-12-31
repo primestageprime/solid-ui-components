@@ -9,9 +9,10 @@
 // ============================================
 import { ownedRef, createSignal } from "../../internal/solid-compat";
 import { type Component, untrack } from "solid-js";
+import { Dynamic } from "@solidjs/web";
 import { onMount } from "../../internal/solid-compat";
 import { NameInput } from "../Inputs";
-import { RowNameLabel } from "../Text";
+import { RowNameLabel, RowPersonLabel } from "../Text";
 import { FieldBox, FieldGhost, FieldOverlay } from "./columns";
 import { renameOf } from "./rename";
 
@@ -26,7 +27,14 @@ export interface RowNameFieldProps {
 
 /** The rename field for `StackedRolePayRow` and `StackedGroupPayRow`. It calls
  *  `onSave` or `onCancel`, once; the caller then takes it away. */
-export const RowNameField: Component<RowNameFieldProps> = (p) => {
+export const RowNameField: Component<RowNameFieldProps> = (p) => <NameField {...p} look="row-name" />;
+
+/** The same over a person's name under a role's (`personEditor`), in that name's own type. */
+export const RowPersonField: Component<RowNameFieldProps> = (p) => <NameField {...p} look="row-person" />;
+
+const GHOST = { "row-name": RowNameLabel, "row-person": RowPersonLabel } as const;
+
+const NameField: Component<RowNameFieldProps & { look: keyof typeof GHOST }> = (p) => {
   const before = untrack(() => p.name);
   const [text, setText] = createSignal(before);
   let field: HTMLInputElement | undefined;
@@ -57,11 +65,11 @@ export const RowNameField: Component<RowNameFieldProps> = (p) => {
   return (
     <FieldBox>
       <FieldGhost aria-hidden="true">
-        <RowNameLabel>{text() || before}</RowNameLabel>
+        <Dynamic component={GHOST[p.look]}>{text() || before}</Dynamic>
       </FieldGhost>
       <FieldOverlay>
         <NameInput
-          look="row-name"
+          look={p.look}
           aria-label={`New name for ${before}`}
           value={before}
           ref={ownedRef((el: HTMLInputElement) => (field = el))}

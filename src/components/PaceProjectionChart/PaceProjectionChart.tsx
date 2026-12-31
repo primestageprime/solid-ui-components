@@ -22,6 +22,9 @@
 // days, a deadline); the pure `projectionEnd` turns it into the dashed
 // segment's end, clipped to the window.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { attrValue, mergeProps } from "../../internal/solid-compat";
 import { type Component, For, Show, createMemo } from "solid-js";
 import { filter, find, flatMap, map } from "../../fn";
@@ -64,6 +67,9 @@ export interface PaceTick {
 }
 
 export interface PaceProjectionChartProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   readonly series: readonly PaceSeries[];
   /** The shared finish line (the top of the y axis). */
   readonly total: number;
@@ -176,6 +182,7 @@ const PaceMarks: Component<{
 export const PaceProjectionChart: Component<PaceProjectionChartProps> = (
   props,
 ) => {
+  const direction = useTimeDirection(() => props.direction);
   const xMax = createMemo(() =>
     Math.max(
       props.xMax ?? 0,
@@ -213,11 +220,13 @@ export const PaceProjectionChart: Component<PaceProjectionChartProps> = (
     // print a visible heading, and the caller already has one.
     <NarrowStack role="img" aria-label={attrValue(summary())}>
       <Chart
+        direction={direction()}
         width={WIDTH}
-        height={HEIGHT}
+        height={directedHeight(HEIGHT, direction())}
         xDomain={[0, xMax()]}
         yDomain={[0, props.total]}
-        margin={MARGIN}
+        // Running down, the meeting's name stands right of the plot.
+        margin={direction() === "down" ? { ...MARGIN, top: 72 } : MARGIN}
         responsive
       >
         <Grid horizontal tickCount={3} />

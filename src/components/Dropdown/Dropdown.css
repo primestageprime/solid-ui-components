@@ -221,7 +221,7 @@
   border: 1px solid var(--sui-border);
   /* The same corners as a button and an outlined PopoverMenu trigger, so a
      combo and a drop-down menu side by side match. */
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, inherit);
   font-weight: 500;
@@ -249,8 +249,8 @@
 }
 
 .sui-dropdown__menu {
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright));
   border-radius: var(--sui-radius-md, 4px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
@@ -258,7 +258,7 @@
 .sui-dropdown__item {
   background: transparent;
   color: var(--sui-text-primary);
-  border-radius: var(--sui-radius-md, 4px);
+  border-radius: var(--sui-item-radius, var(--sui-radius-md, 4px));
 }
 
 .sui-dropdown__item:hover {
@@ -308,7 +308,7 @@
   box-sizing: border-box;
   height: var(--sui-small-control-height, 28px);
   padding: 0 12px;
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 8px));
 }
 
 /* A slot trigger (a combo) has no padding of its own: the slot's button pads
@@ -358,6 +358,6 @@
 [data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger {
   box-sizing: border-box;
   height: 44px;
-  border-radius: calc(8px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(8px * var(--sui-corner-scale, 1)));
 }
 

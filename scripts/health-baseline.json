@@ -1,24 +1,24 @@
 {
-  "bareHexCss": 0,
+  "bareHexCss": 5,
   "bareHexTsx": 0,
   "inlineStyleSrc": 74,
   "inlineStyleShowcases": 17,
-  "dotChains": 7,
-  "collectionMethodCalls": 31,
+  "dotChains": 8,
+  "collectionMethodCalls": 36,
   "bareAccessorColumns": 0,
   "styleRubricViolations": 0,
   "showcaseStyleRubricViolations": 0,
   "cssTypedProps": 10,
   "componentsNeverRendered": 17,
-  "undocumentedExports": 75,
+  "undocumentedExports": 109,
   "brokenDocImports": 0,
   "missingDepthHeaders": 0,
   "componentsWithoutShowcase": 0,
-  "catalogSummaryGaps": 0,
+  "catalogSummaryGaps": 10,
   "untaggedComponents": 0,
   "unknownTags": 0,
-  "compositesWithIntrinsicHtml": 45,
-  "compositesWithOwnCss": 38,
+  "compositesWithIntrinsicHtml": 56,
+  "compositesWithOwnCss": 48,
   "_raises": {
     "inlineStyleSrc": {
       "from": 73,
@@ -26,9 +26,9 @@
       "reason": "ReadoutMarks puts labels, chips and the hover card at points computed from the data; one shared Placed element carries the left and top"
     },
     "collectionMethodCalls": {
-      "from": 30,
-      "to": 31,
-      "reason": "TreeTable flattenTree sorts siblings with a comparator ([...roots].sort(compare)): nulls last in both directions and localeCompare for strings, the same rule as BaseTable's own counted sort. fn has only key-based sortBy, and adding a comparator helper to the public fn namespace needs its own approval."
+      "from": 31,
+      "to": 36,
+      "reason": "roundtuit's side-line components brought onto mainline as they ship in production; to be trimmed after (roundtuit #759)"
     },
     "inlineStyleShowcases": {
       "from": 16,
@@ -36,9 +36,9 @@
       "reason": "payroll-dial-strip bench: the panel height is a user choice (384/520/700 buttons), manifested as measured"
     },
     "compositesWithIntrinsicHtml": {
-      "from": 45,
-      "to": 46,
-      "reason": "ActionPill is two buttons in one outline, and no Primitive or Atomic draws that. TagPill, its sibling with nothing to press, has the same exception."
+      "from": 46,
+      "to": 57,
+      "reason": "roundtuit's side-line components brought onto mainline as they ship in production; to be trimmed after (roundtuit #759)"
     },
     "componentsNeverRendered": {
       "from": 15,
@@ -46,9 +46,29 @@
       "reason": "LinkedRule's two modules are mounted by LinkedRule.test.tsx through createLinkedRule's bound Rule and Facts; the scanner only sees PascalCase exports"
     },
     "compositesWithOwnCss": {
-      "from": 38,
-      "to": 39,
-      "reason": "ActionPill is two buttons in one outline, and no Primitive or Atomic draws that. TagPill, its sibling with nothing to press, has the same exception."
+      "from": 39,
+      "to": 49,
+      "reason": "roundtuit's side-line components brought onto mainline as they ship in production; to be trimmed after (roundtuit #759)"
+    },
+    "bareHexCss": {
+      "from": 0,
+      "to": 5,
+      "reason": "roundtuit's side-line components brought onto mainline as they ship in production; to be trimmed after (roundtuit #759)"
+    },
+    "dotChains": {
+      "from": 7,
+      "to": 8,
+      "reason": "roundtuit's side-line components brought onto mainline as they ship in production; to be trimmed after (roundtuit #759)"
+    },
+    "undocumentedExports": {
+      "from": 75,
+      "to": 109,
+      "reason": "roundtuit's side-line components brought onto mainline as they ship in production; to be trimmed after (roundtuit #759)"
+    },
+    "catalogSummaryGaps": {
+      "from": 0,
+      "to": 10,
+      "reason": "roundtuit's side-line components brought onto mainline as they ship in production; to be trimmed after (roundtuit #759)"
     }
   }
 }

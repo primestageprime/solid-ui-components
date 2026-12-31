@@ -1,0 +1,1 @@
+- **`TopBarActions` has no Settings button in the bar.** Settings is the first row of the account menu at every width. `mode` and `onModeChange` are now optional: give `theme` instead.

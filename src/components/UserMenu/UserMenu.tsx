@@ -11,6 +11,12 @@
 // is always Sign in or Sign out, chosen from whether `user` is present, so a
 // caller never assembles that pair itself and can never show both.
 //
+// `theme` is the app's theme choice: the stock themes as rows under a Theme
+// heading, between the caller's items and Sign in / Sign out. An app with no
+// Settings sheet uses this menu as its settings menu (Peter, 2026-12-30;
+// STYLE_GUIDE.md, "The theme choice lives in Settings"). The app owns the theme:
+// a pick only reports it.
+//
 // `status` is an optional second header line. An app bar folds its status
 // chip into this menu at phone width (AppBar does) rather than letting it
 // crowd the avatar; the slot is here so that fold needs no change to this
@@ -31,6 +37,8 @@ import { SmAvatar } from "../ParticipantAvatar/variants";
 import { TightClusterRow, TightStack } from "../Layout/variants";
 import { TextBody, TextSublabel } from "../Text/variants";
 import { useBarFolded } from "../PageShell/barRoom";
+import type { ThemeId } from "../../themes/manifest";
+import { themeOfRow, themeRows } from "./themeRows";
 
 export interface UserMenuUser {
   /** Display name — the avatar's initials come from it. */
@@ -41,12 +49,22 @@ export interface UserMenuUser {
   imageSrc?: string;
 }
 
+/** The app's theme choice. */
+export interface UserMenuTheme {
+  /** The theme in use. One that is not a stock theme marks no row. */
+  value: ThemeId;
+  /** Fires with the picked theme. The app loads and stores it. */
+  onChange: (id: ThemeId) => void;
+}
+
 export interface UserMenuProps {
   /** The signed-in user. Omitted => signed out: "?" avatar, "Not signed in", Sign in. */
   user?: UserMenuUser;
   /** The caller's own items, listed above Sign in / Sign out. */
   items?: readonly PopoverMenuItem[];
-  /** Fires with the id of one of `items`. Never fires for Sign in / Sign out. */
+  /** The theme choice, listed after `items`. Omitted => no theme rows. */
+  theme?: UserMenuTheme;
+  /** Fires with the id of one of `items`. Never for a theme or Sign in / Sign out. */
   onSelect?: (id: string) => void;
   /** Fires when the signed-out menu's Sign in is chosen. */
   onSignIn: () => void;
@@ -113,10 +131,16 @@ const createUserMenu = (look: UserMenuLook): Component<UserMenuProps> => (props)
   const folded = useBarFolded();
   const status = children(() => props.status ?? folded());
   const select = (id: string): void => {
-    if (id === USER_MENU_SIGN_IN) props.onSignIn();
+    const theme = themeOfRow(id);
+    if (theme) props.theme?.onChange(theme);
+    else if (id === USER_MENU_SIGN_IN) props.onSignIn();
     else if (id === USER_MENU_SIGN_OUT) props.onSignOut();
     else props.onSelect?.(id);
   };
+  const items = () => [
+    ...(props.items ?? []),
+    ...(props.theme ? themeRows(props.theme.value) : []),
+  ];
   return (
     <RightPopoverMenu
       triggerStyle={look.triggerStyle}
@@ -140,7 +164,7 @@ const createUserMenu = (look: UserMenuLook): Component<UserMenuProps> => (props)
         </TightStack>
       }
       footer={props.footer}
-      items={userMenuItems(props.items ?? [], props.user !== undefined)}
+      items={userMenuItems(items(), props.user !== undefined)}
       onSelect={select}
     />
   );

@@ -320,7 +320,7 @@ type Read<S> = S extends readonly Source[]
  * 1.x `createEffect(on(deps, fn, { defer }))`: run `fn` when `deps` change, with
  * nothing inside `fn` tracked. `onCleanup` inside `fn` runs before the next run.
  */
-export function effectOn<S extends Source | readonly Source[]>(
+export function effectOn<S extends Source | [Source, ...Source[]] | readonly Source[]>(
   deps: S,
   fn: (input: Read<S>, prevInput: Read<S> | undefined) => void,
   options?: { defer?: boolean },

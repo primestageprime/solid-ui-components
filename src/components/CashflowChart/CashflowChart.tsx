@@ -21,6 +21,7 @@ import { onMount } from "../../internal/solid-compat";
 import { scaleBand, scaleLinear } from "d3-scale";
 import { insetSpan } from "../../internal/geometry/insetSpan";
 import "./CashflowChart.css";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import type {
   BarLineItem,
   WeeklyCashflowChartProps,
@@ -65,17 +66,35 @@ export const WeeklyCashflowChart: Component<WeeklyCashflowChartProps> = (
   const [measuredHeight, setMeasuredHeight] = createSignal(MIN_CHART_HEIGHT);
   let containerRef: HTMLDivElement | undefined;
 
+  const direction = useTimeDirection(() => props.direction);
+  const down = () => direction() === "down";
+  // The box on screen. Running down, it keeps the measured size: scaled text
+  // would be too small on the very screen the turn is for.
+  const screenW = () => Math.max(down() ? 240 : 320, measuredWidth());
+  const screenH = () =>
+    down()
+      ? Math.max(MIN_CHART_HEIGHT, measuredHeight())
+      : (props.height ?? Math.max(MIN_CHART_HEIGHT, measuredHeight()));
+  // The drawing's own axes: running down, its width (time) lies along the
+  // screen's height. Geometry computes in these and is turned as a whole.
   // viewBox width tracks the measured container width so band/label spacing
   // matches the real pixel box (no horizontal distortion under preserveAspectRatio).
-  const VB_W = () => Math.max(320, measuredWidth());
+  const VB_W = () => (down() ? screenH() : screenW());
   // viewBox height: an explicit `height` prop pins it; otherwise track the
   // measured container, floored so a tiny share never collapses the chart.
-  const h = () => props.height ?? Math.max(MIN_CHART_HEIGHT, measuredHeight());
+  const h = () => (down() ? screenW() : screenH());
+  /** A quarter turn clockwise, and its inverse for text set in screen pixels. */
+  const turn = () => (down() ? `matrix(0 1 -1 0 ${screenW()} 0)` : undefined);
+  const upright = () => (down() ? `matrix(0 -1 1 0 0 ${screenW()})` : undefined);
+  /** A drawing point as the text's own coordinates. */
+  const at = (x: number, y: number) => (down() ? { x: screenW() - y, y: x } : { x, y });
 
   // Plot-region spans — every left/right/top/bottom edge coordinate below is
   // derived from these two, so the PAD inset arithmetic lives in one place.
   const plotX = () => insetSpan(VB_W(), PAD.left, PAD.right);
-  const plotY = () => insetSpan(h(), PAD.top, PAD.bottom);
+  // Running down, the month labels stand level in this gutter: it is wider.
+  const monthGutter = () => (down() ? PAD.bottom + 12 : PAD.bottom);
+  const plotY = () => insetSpan(h(), PAD.top, monthGutter());
 
   onMount(() => {
     if (!containerRef) return;
@@ -266,14 +285,18 @@ export const WeeklyCashflowChart: Component<WeeklyCashflowChartProps> = (
   }
 
   return (
-    <div class="rc-cashflow-container" ref={containerRef}>
+    <div
+      class={`rc-cashflow-container${down() ? " rc-cashflow-container--down" : ""}`}
+      ref={containerRef}
+    >
       <svg
         class="rc-cashflow"
         role="img"
         aria-label="Cashflow chart"
-        viewBox={`0 0 ${VB_W()} ${h()}`}
+        viewBox={`0 0 ${screenW()} ${screenH()}`}
         preserveAspectRatio="xMidYMid meet"
       >
+        <g transform={turn()}>
         {/* Zero line */}
         <line
           x1={plotX().start}
@@ -315,9 +338,9 @@ export const WeeklyCashflowChart: Component<WeeklyCashflowChartProps> = (
                   />
                 )}
                 <text
-                  x={plotX().start - 8}
-                  y={y()}
-                  text-anchor="end"
+                  transform={upright()}
+                  {...at(plotX().start - 8, y())}
+                  text-anchor={down() ? "middle" : "end"}
                   dominant-baseline="middle"
                   class="rc-cashflow__label-y"
                 >
@@ -355,6 +378,8 @@ export const WeeklyCashflowChart: Component<WeeklyCashflowChartProps> = (
           xScale={() => scales().xScale}
           yScale={() => scales().yScale}
           h={h}
+          turnedWidth={down() ? screenW() : undefined}
+          monthGutter={monthGutter()}
           onEnter={handleEnter}
           onMove={handleMove}
           onLeave={handleLeave}
@@ -403,9 +428,10 @@ export const WeeklyCashflowChart: Component<WeeklyCashflowChartProps> = (
                 />
                 <text
                   class="rc-cashflow__bankruptcy"
-                  x={bx()}
-                  y={by() - 10}
-                  text-anchor="middle"
+                  transform={upright()}
+                  x={down() ? at(bx(), by()).x + 10 : bx()}
+                  y={down() ? bx() : by() - 10}
+                  text-anchor={down() ? "start" : "middle"}
                 >
                   Bankruptcy {props.data.bankruptcyDate ?? week()}
                 </text>
@@ -437,8 +463,9 @@ export const WeeklyCashflowChart: Component<WeeklyCashflowChartProps> = (
                 class="rc-cashflow__coffers-dot"
               />
               <text
-                x={cx() + 8}
-                y={cy() - 10}
+                transform={upright()}
+                x={down() ? at(cx(), cy()).x + 8 : cx() + 8}
+                y={down() ? cx() - 8 : cy() - 10}
                 class="rc-cashflow__coffers-label"
                 text-anchor="start"
               >
@@ -447,6 +474,7 @@ export const WeeklyCashflowChart: Component<WeeklyCashflowChartProps> = (
             </Show>
           );
         })()}
+        </g>
       </svg>
 
       {/* Popover */}

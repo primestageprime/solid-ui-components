@@ -12,7 +12,13 @@ const READOUT: Readout = {
       bottom: 220,
       side: "left",
       labels: [
-        { at: "high", before: "Highest ", amount: "$10", after: " Plan a" },
+        {
+          at: "high",
+          before: "Highest ",
+          amount: "$10",
+          after: " Plan a",
+          terse: "",
+        },
       ],
     },
   ],

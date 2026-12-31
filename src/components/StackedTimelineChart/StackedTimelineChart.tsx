@@ -28,9 +28,11 @@
 // `onPick` reports the raw date and the caller snaps (to an ISO week, a month,
 // whatever its grid is) — the same contract `Chart.onPick` states.
 import { For, type Component, createMemo, Show } from "solid-js";
-import { createSignal, onCleanup } from "../../internal/solid-compat";
-import type { JSX } from "@solidjs/web";
-import { mergeProps, onMount } from "../../internal/solid-compat";
+import { Dynamic, type JSX } from "@solidjs/web";
+import { createSignal, mergeProps, onCleanup, onMount } from "../../internal/solid-compat";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
+import { DOWN_HOST_STYLE, logicalBox } from "../Chart/orientation";
 import { find, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import type { StackedAreaCurve, StackedAreaSeriesData } from "../Chart";
@@ -256,6 +258,9 @@ export interface StackedTimelineChartProps {
 	 * mount. Omitted, nothing changes.
 	 */
 	plotLock?: PlotLock;
+	/** Which way time runs. Unset: down on a phone (640px and under), right
+	 *  otherwise (the layout law). */
+	direction?: TimeDirection;
 	/** X tick text. Presentational — curried. */
 	xTickFormat?: (value: number) => string;
 	/** Y tick text. Presentational — curried. */
@@ -291,6 +296,8 @@ const MeasuredHost = createBox({
 
 /** What an unmeasured chart draws at: a plausible card, never zero. */
 /** One day in ms: a locked column starts on its first day's cell boundary. */
+const DownHost = createBox({ grow: true, style: { ...DOWN_HOST_STYLE } });
+
 const DAY_MS = 86_400_000;
 
 export const STACKED_TIMELINE_FALLBACK_SIZE = {
@@ -305,6 +312,9 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 		STACKED_TIMELINE_FALLBACK_SIZE,
 	);
 	let frame: HTMLDivElement | undefined;
+	// A locked stack shares one time axis, so it turns as one.
+	const direction = useTimeDirection(() => props.direction ?? props.plotLock?.asked());
+	if (props.direction !== undefined) props.plotLock?.askDirection(props.direction);
 
 	const take = (width: number, height: number): void => {
 		if (width <= 0 || height <= 0) return;
@@ -322,7 +332,11 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 
 	/* What this box can afford: tick counts, x-label thinning and the inset. */
 	const layout = createMemo(() => {
-		const base = stackedTimelineLayout(box(), props.yDomain, props.margin);
+		const base = stackedTimelineLayout(
+			logicalBox(box(), direction()),
+			props.yDomain,
+			props.margin,
+		);
 		const flagged = (props.mutations?.length ?? 0) > 0;
 		return flagged && base.margin.top < MUTATION_FLAG_LANE
 			? { ...base, margin: { ...base.margin, top: MUTATION_FLAG_LANE } }
@@ -335,6 +349,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 		() => ({ left: layout().margin.left, right: layout().margin.right }),
 		box,
 		() => frame,
+		() => direction() === "down",
 	);
 	const margin = createMemo(() => ({ ...layout().margin, ...insets() }));
 	const domain = createMemo((): [Date, Date] =>
@@ -399,8 +414,12 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 		bucket.to - bucket.from;
 
 	return (
-		<MeasuredHost ref={frame}>
+		<Dynamic
+			component={direction() === "down" ? DownHost : MeasuredHost} ref={frame}>
 			<Chart
+				direction={direction()}
+				// A measured host already is the box: take it, with no height floor.
+				fill={direction() === "down"}
 				hoverLock={props.plotLock}
 				width={box().width}
 				height={box().height}
@@ -513,7 +532,7 @@ export const StackedTimelineChart: Component<StackedTimelineChartProps> = (
 					)}
 				</Show>
 			</Chart>
-		</MeasuredHost>
+		</Dynamic>
 	);
 };
 
@@ -525,6 +544,7 @@ export type StackedTimelineChartOverrides = Pick<
 	| "segmentGap"
 	| "columnWidth"
 	| "margin"
+	| "direction"
 	| "xTickFormat"
 	| "yTickFormat"
 >;

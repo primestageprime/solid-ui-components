@@ -11,6 +11,7 @@
   gap: 2px 8px;
   padding: 6px 10px;
   border-left: 3px solid transparent;
+  border-radius: var(--sui-item-radius, 0);
   cursor: pointer;
   transition: background 0.12s ease, border-left-color 0.12s ease, opacity 0.12s ease;
 }
@@ -20,8 +21,8 @@
 }
 
 .sui-entity-card--selected {
-  border-left-color: var(--sui-accent);
-  background: rgba(var(--sui-accent-rgb), 0.08);
+  border-left-color: var(--sui-item-edge, var(--sui-accent));
+  background: var(--sui-selected-bg, rgba(var(--sui-accent-rgb), 0.08));
 }
 
 /* Others are chosen and this one isn't. Under a load it takes, it shows in full. */

@@ -80,7 +80,10 @@
    the placeholder's captured (border-box) height yields the SAME footprint. */
 .sui-sortable-list .sui-sortable-list__row {
   box-sizing: border-box;
-  border-color: var(--sui-border);
+  border-color: var(--sui-item-line, var(--sui-border));
+  /* A row is an item, so Surface gives it an item's corner. Unset in a theme that
+     sets no item corner. */
+  --sui-card-radius: var(--sui-item-radius);
   color: var(--sui-text-primary);
   cursor: grab;
   user-select: none;

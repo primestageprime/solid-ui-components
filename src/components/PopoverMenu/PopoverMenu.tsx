@@ -50,6 +50,13 @@ export interface PopoverMenuItem<Id extends string = string> {
    * closes and `onSelect` does not run. A disabled row carries no `href`.
    */
   href?: string;
+  /**
+   * Draws this row as an icon button. A run of `iconOnly` items of one group
+   * stands side by side on one line, as a split button. `label` is the button's
+   * accessible name and hover text, `active` its checked state. It needs an
+   * `icon`; `href`, `description` and `disabled` do not apply.
+   */
+  iconOnly?: boolean;
 }
 
 export interface PopoverMenuProps<Id extends string = string> {
@@ -115,6 +122,26 @@ export const groupHeadings = <Id extends string>(
     }),
     items,
   );
+
+/** One line of the panel: a row, or the icon buttons that share a line. */
+export type MenuLine<Id extends string = string> = {
+  heading: string | undefined;
+  items: [PopoverMenuItem<Id>, ...PopoverMenuItem<Id>[]];
+};
+
+/** The panel's lines: each run of `iconOnly` items of one group is one line. */
+export const menuLines = <Id extends string>(items: readonly PopoverMenuItem<Id>[]): MenuLine<Id>[] => {
+  const lines: MenuLine<Id>[] = [];
+  for (const { item, heading } of groupHeadings(items)) {
+    const line = lines[lines.length - 1];
+    if (item.iconOnly && line?.items[0].iconOnly && line.items[0].group === item.group) line.items.push(item);
+    else lines.push({ heading, items: [item] });
+  }
+  return lines;
+};
+
+/** What the keyboard steps through. */
+const MENU_ITEM = '[role="menuitem"], [role="menuitemradio"]';
 
 /** Class list for one menu item — adds the modifier when the item is current. */
 const itemClass = (active: boolean | undefined, disabled?: boolean): string =>
@@ -246,7 +273,7 @@ export const PopoverMenu = <Id extends string = string>(
   // trigger when it closes from the keyboard or a choice (WAI-ARIA menu button).
   const menuItems = (): HTMLElement[] =>
     panelRef
-      ? Array.from(panelRef.querySelectorAll<HTMLElement>('[role="menuitem"]'))
+      ? Array.from(panelRef.querySelectorAll<HTMLElement>(MENU_ITEM))
       : [];
 
   /** Focus the item `step` places from the focused one, wrapping at both ends. */
@@ -269,6 +296,43 @@ export const PopoverMenu = <Id extends string = string>(
       all[e.key === "Home" ? 0 : all.length - 1]?.focus();
     }
   };
+
+  /** Left and Right step along a line of icon buttons, wrapping at its ends. */
+  const handleSplitNav = (e: KeyboardEvent & { currentTarget: HTMLElement }) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step === undefined) return handleItemNav(e);
+    e.preventDefault();
+    const line = Array.from(e.currentTarget.parentElement?.querySelectorAll<HTMLElement>(MENU_ITEM) ?? []);
+    line[(line.indexOf(e.currentTarget) + step + line.length) % line.length]?.focus();
+  };
+
+  /** A line of icon buttons, joined as a split button. */
+  const SplitLine = (line: MenuLine<Id>) => (
+    <li class="sui-popover-menu__split-line" role="none">
+      {/* biome-ignore lint/a11y/useSemanticElements: a group of menuitemradio inside a menu (WAI-ARIA), not a form fieldset */}
+      <div class="sui-popover-menu__split" role="group" aria-label={attrValue(line.items[0].group)}>
+        <For each={line.items}>
+          {(item) => (
+            <button
+              type="button"
+              class={join(" ", [
+                "sui-popover-menu__split-item",
+                ...(item.active === true ? ["sui-popover-menu__split-item--active"] : []),
+              ])}
+              role="menuitemradio"
+              aria-checked={attrValue(item.active === true ? "true" : "false")}
+              aria-label={attrValue(item.label)}
+              title={item.label}
+              onClick={() => select(item.id)}
+              onKeyDown={handleSplitNav}
+            >
+              <Show when={item.icon}>{(icon) => <InlineIcon name={icon()} size="md" />}</Show>
+            </button>
+          )}
+        </For>
+      </div>
+    </li>
+  );
 
   // Keep the fixed-positioned panel pinned to the trigger as the page scrolls
   // or resizes (capture phase catches scrolling in any ancestor container).
@@ -387,14 +451,17 @@ export const PopoverMenu = <Id extends string = string>(
                 {merged.header}
               </li>
             </Show>
-            <For each={groupHeadings(merged.items)}>
-              {({ item, heading }) => (
+            <For each={menuLines(merged.items)}>
+              {({ heading, items }) => {
+                const item = items[0];
+                return (
                 <>
                 <Show when={heading}>
                   <li class="sui-popover-menu__group" role="presentation">
                     {heading}
                   </li>
                 </Show>
+                <Show when={item.iconOnly !== true} fallback={SplitLine({ heading, items })}>
                 <Show
                   when={item.disabled !== true && item.href}
                   fallback={
@@ -442,8 +509,10 @@ export const PopoverMenu = <Id extends string = string>(
                     </li>
                   )}
                 </Show>
+                </Show>
                 </>
-              )}
+                );
+              }}
             </For>
             <Show when={merged.footer}>
               <li class="sui-popover-menu__footer" role="presentation">

@@ -62,7 +62,7 @@
 }
 
 .sui-notification-center__row:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--sui-bg-hover, rgba(255, 255, 255, 0.035));
   border-color: var(--sui-border);
 }
 

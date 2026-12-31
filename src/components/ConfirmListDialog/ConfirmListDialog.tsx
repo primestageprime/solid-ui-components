@@ -15,14 +15,15 @@ import { type Component, For, Show, createUniqueId } from "solid-js";
 import { SubmitDialog, SubmitReason } from "../../internal/SubmitDialog";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
 import { DialogReasonBox, SpacedStack, TightStack } from "../Layout";
+import { type Phrase, PhraseText } from "../PhraseText";
 import { PrimaryEmphasisBody, TextBody } from "../Text";
 
 const FAILED = "Something went wrong, and this may not be done. Check before you try again.";
 
 export interface ConfirmListGroup {
   /** What the lines have in common, e.g. the scenario they leave. */
-  readonly title: string;
-  readonly lines: readonly string[];
+  readonly title: Phrase;
+  readonly lines: readonly Phrase[];
 }
 
 export interface ConfirmListDialogProps {
@@ -30,7 +31,7 @@ export interface ConfirmListDialogProps {
   /** e.g. "2 more options go with it". */
   title: string;
   /** One or two sentences above the list. */
-  note?: string;
+  note?: Phrase;
   groups: readonly ConfirmListGroup[];
   /** The main button's word, e.g. "Remove all 3". */
   action: string;
@@ -46,9 +47,9 @@ const Group: Component<ConfirmListGroup> = (props) => {
   const titleId = `confirm-list-${createUniqueId()}`;
   return (
     <TightStack>
-      <PrimaryEmphasisBody id={titleId}>{props.title}</PrimaryEmphasisBody>
+      <PrimaryEmphasisBody id={titleId}><PhraseText of={props.title} /></PrimaryEmphasisBody>
       <TightStack role="list" aria-labelledby={attrValue(titleId)}>
-        <For each={props.lines}>{(line) => <TextBody role="listitem">{line}</TextBody>}</For>
+        <For each={props.lines}>{(line) => <TextBody role="listitem"><PhraseText of={line} /></TextBody>}</For>
       </TightStack>
     </TightStack>
   );
@@ -75,7 +76,7 @@ const OpenConfirmListDialog: Component<ConfirmListDialogProps> = (props) => {
       }
     >
       <SpacedStack>
-        <Show when={props.note}>{(words) => <TextBody>{words()}</TextBody>}</Show>
+        <Show when={props.note}>{(words) => <TextBody><PhraseText of={words()} /></TextBody>}</Show>
         <For each={props.groups}>{(group) => <Group {...group} />}</For>
       </SpacedStack>
     </SubmitDialog>

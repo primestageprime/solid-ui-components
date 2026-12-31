@@ -25,11 +25,22 @@
 // a pin stands on a month, shows a ghost first, and drags.
 // ============================================
 import { find, map, pluck } from "../../fn";
-import { trackedEffect, attrValue, mergeProps, onMount } from "../../internal/solid-compat";
-import { type Component, createMemo, Show } from "solid-js";
-import { createSignal, onCleanup } from "../../internal/solid-compat";
+import {
+  effectOn,
+  trackedEffect,
+  ownedRef,
+  attrValue,
+  createSignal,
+  mergeProps,
+  onCleanup,
+  onMount,
+} from "../../internal/solid-compat";
+import { type Component, createMemo, For, Show } from "solid-js";
 import { observeSize } from "../../internal/dom/observeSize";
 import type { PlotLock } from "../Chart/plotLock";
+import { logicalBox } from "../Chart/orientation";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type KeepClearRect, KeepClearPopover } from "../KeepClearPopover";
 import {
   abbreviationsOf,
@@ -73,11 +84,17 @@ const NATURAL = { left: 56, right: 8 } as const;
 /** Room above the plot for the season labels and the pins' heads. */
 const TOP = 30;
 const BOTTOM = 22;
+/** The month labels' column when time runs down. */
+const DOWN_BOTTOM = 40;
+/** A category name's row under the plot when time runs down. */
+const DOWN_NAME_ROW = 13;
 /** The size before the first measure, and where nothing measures. */
 const FALLBACK = { width: 640, height: 220 } as const;
 
 export interface MonthlyProfitLossChartProps {
   readonly plotLock: PlotLock;
+  /** Which way time runs. Default: down on a phone, right on anything wider. */
+  readonly direction?: TimeDirection;
   /** The days the plot covers: the lead chart's. */
   readonly span: DaySpan;
   /** The months drawn, in order (`YYYY-MM`). */
@@ -128,21 +145,32 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
     readonly width: number;
     readonly height: number;
   }>(FALLBACK);
+  // THE LAYOUT LAW: on a phone time runs top to bottom. The drawing is made as
+  // it is rightward, in its own units (`size` is that box: its width along
+  // time), and the stylesheet turns it a quarter turn.
+  const direction = useTimeDirection(() => props.direction ?? props.plotLock.asked());
+  const down = () => direction() === "down";
+  if (props.direction !== undefined) props.plotLock.askDirection(props.direction);
+  const measure = (next: { width: number; height: number }) => {
+    if (next.width > 0 && next.height > 0) setSize(logicalBox(next, direction()));
+  };
   onMount(() => {
     if (host === undefined) return;
-    onCleanup(
-      observeSize(host, (next) => {
-        if (next.width > 0 && next.height > 0) setSize(next);
-      }),
-    );
+    onCleanup(observeSize(host, measure));
   });
+  effectOn(direction, () => host && measure(host.getBoundingClientRect()), { defer: true });
+  const bottom = () => (down() ? DOWN_BOTTOM : BOTTOM);
+  /** Running down, the names stand in rows past the plot's far end of time. */
+  const naturalRight = () =>
+    down() ? NATURAL.right + props.categories.length * DOWN_NAME_ROW : NATURAL.right;
   const member = props.plotLock.join();
   onCleanup(() => member.leave());
   trackedEffect(() =>
     member.report({
-      natural: NATURAL,
-      origin: host?.getBoundingClientRect().left ?? 0,
+      natural: { left: NATURAL.left, right: naturalRight() },
+      origin: (down() ? host?.getBoundingClientRect().top : host?.getBoundingClientRect().left) ?? 0,
       width: size().width,
+      stacked: down(),
     }),
   );
 
@@ -152,8 +180,8 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
   }));
   const left = (): number => member.insets()?.left ?? NATURAL.left;
   const right = (): number =>
-    size().width - (member.insets()?.right ?? NATURAL.right);
-  const height = (): number => Math.max(40, size().height - TOP - BOTTOM);
+    size().width - (member.insets()?.right ?? naturalRight());
+  const height = (): number => Math.max(40, size().height - TOP - bottom());
   const y = (cents: number): number => {
     const { lo, hi } = props.domain;
     return (
@@ -177,7 +205,8 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
   );
 
   /** The averages' labels: in the right gutter when the lock leaves room there, else inside the plot's right edge. */
-  const labelsOutside = (): boolean => size().width - right() >= AVERAGE_LABEL;
+  const labelsOutside = (): boolean =>
+    down() || size().width - right() >= AVERAGE_LABEL;
   /** How wide a label may run: the gutter, or under half the plot when it sits inside it. */
   const labelRoom = (): number =>
     labelsOutside()
@@ -217,7 +246,7 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
       room: labelRoom(),
       top: TOP,
       plotH: height(),
-      bottom: BOTTOM,
+      bottom: bottom(),
       format: props.formatShort,
       words: words(),
     }),
@@ -252,6 +281,12 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
     setTip({ bar, clientY: e.clientY });
     props.onSpotlight(bar.category.id);
   };
+  /** A box of the drawing in the host's pixels on screen. */
+  const onScreen = (r: KeepClearRect): KeepClearRect =>
+    down() ? { x: size().height - r.y - r.h, y: r.x, w: r.h, h: r.w } : r;
+  /** Running down: the transform of a group at screen `(sx, sy)`, upright. */
+  const screenAt = (sx: number, sy: number): string =>
+    `translate(${sy} ${size().height - sx}) rotate(-90)`;
   const touch = (bar: Bar, e: PointerEvent): void => {
     if (isMouse(e)) return;
     const same = tip()?.bar.month === bar.month;
@@ -281,6 +316,7 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
 
   const pins = createPinPointer({
     host: () => host,
+    down,
     left,
     right,
     top: TOP,
@@ -292,10 +328,17 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
   });
 
   return (
-    <div ref={host} class="sui-pnl-chart">
+    <div
+      ref={host}
+      class={["sui-pnl-chart", { "sui-pnl-chart--down": down() }]}
+    >
       {/* biome-ignore lint/a11y/useSemanticElements: a chart whose pins are its controls; an SVG has no <fieldset> */}
       <svg
         class="sui-pnl-chart__svg"
+        // The stylesheet turns the drawing by this length.
+        ref={ownedRef((el) =>
+          trackedEffect(() => el.style.setProperty("--pnl-chart-breadth", `${size().height}px`)))
+        }
         width={size().width}
         height={size().height}
         role="group"
@@ -331,12 +374,34 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
           traces={traces()}
           emphasis={emphasis}
         />
-        <AverageLabels
-          plot={plot}
-          averages={averages()}
-          outside={labelsOutside()}
-          emphasis={emphasis}
-        />
+        <Show
+          when={down()}
+          fallback={
+            <AverageLabels
+              plot={plot}
+              averages={averages()}
+              outside={labelsOutside()}
+              emphasis={emphasis}
+            />
+          }
+        >
+          <For each={averages()}>
+            {(a, i) => (
+              <text
+                class="sui-pnl-chart__average-name sui-pnl-chart__screen"
+                data-average-label={attrValue(a.id)}
+                data-emphasis={attrValue(emphasis(a.id))}
+                text-anchor="middle"
+                transform={screenAt(
+                  Math.min(Math.max(size().height - a.y, 56), size().height - 56),
+                  right() + DOWN_NAME_ROW * (i() + 0.8),
+                )}
+              >
+                {a.words.join(" ")}
+              </text>
+            )}
+          </For>
+        </Show>
         <PointerTargets
           plot={plot}
           bars={bars()}
@@ -361,8 +426,11 @@ const MonthlyProfitLossChartBase: Component<MonthlyProfitLossChartProps> = (
         {(t) => (
           <KeepClearPopover
             host={host}
-            anchor={{ x: t().bar.cx, clientY: t().clientY }}
-            keepClear={blocksFor(t().bar)}
+            anchor={{
+              x: down() ? size().height / 2 : t().bar.cx,
+              clientY: t().clientY,
+            }}
+            keepClear={map(onScreen, blocksFor(t().bar))}
             onClose={() => setTip(null)}
           >
             <Readout

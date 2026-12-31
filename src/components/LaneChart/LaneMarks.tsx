@@ -24,6 +24,7 @@ import {
 	LANE_LINE_HEIGHT,
 	LANE_NAME_TOP,
 	LANE_NAME_WIDTH,
+	type LaneDown,
 	type LaneRow,
 	laneNameLines,
 	laneY,
@@ -48,6 +49,8 @@ export interface LaneMarksProps {
 	readonly previewKeys?: ReadonlySet<string>;
 	/** Ghost slots, already scaled to the px track. */
 	readonly ghosts?: readonly LaneGhostSlot[];
+	/** Time runs down: the lanes stand as columns, laid out so. */
+	readonly down?: LaneDown;
 }
 
 /** The accent edge: on the hot mark, and on every mark a preview holds (one highlight for both). */
@@ -106,20 +109,26 @@ const LaneLabel: Component<{
 	sub: string;
 	warn?: boolean;
 	ghost?: boolean;
+	/** Where the label starts; unset, the name column left of the row. */
+	at?: { readonly x: number; readonly y: number; readonly chars: number };
 }> = (props) => {
 	// SVG text does not wrap: one tspan per line of the name, the sub under the last.
-	const lines = () => laneNameLines(props.name);
+	const lines = () => laneNameLines(props.name, props.at?.chars);
+	const x = () => props.at?.x ?? -LANE_NAME_WIDTH + 4;
+	const y = () => props.at?.y ?? props.row.top + LANE_NAME_TOP;
+	const anchor = () => (props.at ? "middle" : undefined);
 	return (
 		<>
 			<text
 				class={`sui-lane-chart__name${props.ghost ? " sui-lane-chart__name--ghost" : ""}`}
-				x={-LANE_NAME_WIDTH + 4}
-				y={props.row.top + LANE_NAME_TOP}
+				x={x()}
+				y={y()}
+				text-anchor={anchor()}
 			>
 				<For each={lines()}>
 					{(line, i) => (
 						<tspan
-							x={-LANE_NAME_WIDTH + 4}
+							x={x()}
 							dy={i() === 0 ? 0 : LANE_LINE_HEIGHT}
 						>
 							{line}
@@ -129,8 +138,9 @@ const LaneLabel: Component<{
 			</text>
 			<text
 				class={`sui-lane-chart__sub${props.warn ? " sui-lane-chart__sub--warn" : ""}`}
-				x={-LANE_NAME_WIDTH + 4}
-				y={props.row.top + LANE_NAME_TOP + lines().length * LANE_LINE_HEIGHT}
+				x={x()}
+				y={y() + lines().length * LANE_LINE_HEIGHT}
+				text-anchor={anchor()}
 			>
 				{props.sub}
 			</text>
@@ -143,9 +153,53 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 		props.rows[0] ?? { top: LANE_HEAD_HEIGHT, height: 0 };
 	const laneRow = (i: number): LaneRow =>
 		props.rows[i + 1] ?? { top: 0, height: 0 };
+	/** Running down, a label heads its column; the geometry swaps its axes. */
+	const column = (row: LaneRow, i: number) => {
+		const d = props.down;
+		if (!d) return undefined;
+		return {
+			x: d.x0 + d.ky * (row.top - LANE_HEAD_HEIGHT + row.height / 2),
+			y: LANE_LINE_HEIGHT - 4,
+			chars: d.chars[i] ?? 1,
+		};
+	};
+	const turn = () => {
+		const d = props.down;
+		return d
+			? `matrix(0 1 ${d.ky} 0 ${d.x0 - d.ky * LANE_HEAD_HEIGHT} ${d.y0})`
+			: undefined;
+	};
+	/** Where a rule over a lane starts: across the lane's name. */
+	const ruleStart = () => (props.down ? -props.down.y0 : -LANE_NAME_WIDTH);
+	const laneName = (l: LaneChartData["lanes"][number], i: number) => (
+		<LaneLabel row={laneRow(i)} name={l.name} sub={l.sub} ghost={l.ghost} at={column(laneRow(i), i + 1)} />
+	);
 	return (
-		<g class="sui-lane-chart">
-			<For each={props.data.heads}>
+		<>
+		<Show when={props.down}>
+			{(d) => (
+				<g class="sui-lane-chart">
+					<For each={props.data.heads}>
+						{(h) => (
+							<text
+								class={`sui-lane-chart__head${h.fresh ? " sui-lane-chart__head--fresh" : ""}`}
+								x={d().x0 - 4}
+								y={d().y0 + h.x + h.width / 2}
+								text-anchor="end"
+							>
+								{h.label}
+							</text>
+						)}
+					</For>
+					<Show when={unRow().height > 0}>
+						<LaneLabel row={unRow()} name="Unmatched" sub={props.data.unmatched.total} warn at={column(unRow(), 0)} />
+					</Show>
+					<For each={props.data.lanes}>{(l, i) => laneName(l, i())}</For>
+				</g>
+			)}
+		</Show>
+		<g class={`sui-lane-chart${props.down ? " sui-lane-chart--down" : ""}`} transform={turn()}>
+			<For each={props.down ? [] : props.data.heads}>
 				{(h) => (
 					<text
 						class={`sui-lane-chart__head${h.fresh ? " sui-lane-chart__head--fresh" : ""}`}
@@ -173,7 +227,7 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 					<Show when={r.height > 0}>
 						<line
 							class="sui-lane-chart__rule"
-							x1={-LANE_NAME_WIDTH}
+							x1={ruleStart()}
 							x2={props.data.trackWidth}
 							y1={r.top}
 							y2={r.top}
@@ -182,12 +236,14 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 				)}
 			</For>
 			<Show when={unRow().height > 0}>
-				<LaneLabel
-					row={unRow()}
-					name="Unmatched"
-					sub={props.data.unmatched.total}
-					warn
-				/>
+				<Show when={!props.down}>
+					<LaneLabel
+						row={unRow()}
+						name="Unmatched"
+						sub={props.data.unmatched.total}
+						warn
+					/>
+				</Show>
 				<For each={props.data.unmatched.boxes}>
 					{(b) => (
 						<rect
@@ -211,7 +267,7 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 			<For each={props.data.lanes}>
 				{(l, i) => (
 					<g class={`sui-lane-chart__lane${l.ghost ? " sui-lane-chart__lane--ghost" : ""}`}>
-						<LaneLabel row={laneRow(i())} name={l.name} sub={l.sub} ghost={l.ghost} />
+						<Show when={!props.down}>{laneName(l, i())}</Show>
 						<For each={l.slots}>
 							{(s, j) => (
 								<g>
@@ -283,6 +339,7 @@ export const LaneMarks: Component<LaneMarksProps> = (props) => {
 				)}
 			</For>
 		</g>
+		</>
 	);
 };
 

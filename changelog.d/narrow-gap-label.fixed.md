@@ -1,0 +1,1 @@
+- `CashflowCompareCard`: the label of a selected scenario says in words how far it is from the others, such as "$190,416 below Baseline". It said "+$190,416 Baseline", and on a narrow chart only "+$190,416", which read as a gain when the Baseline had more.

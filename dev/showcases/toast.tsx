@@ -2,20 +2,9 @@ import { type Component, Show } from "solid-js";
 import { createSignal } from "../../src/internal/solid-compat";
 import { onMount } from "../../src/internal/solid-compat";
 import { Portal } from "@solidjs/web";
-import {
-  ToastList,
-  ToastRegion,
-  showToast,
-  toaster,
-  type ToastHandle,
-} from "../../src/components/Toast";
+import { ToastList, ToastRegion, showToast, toaster, type ToastHandle } from "../../src/components/Toast";
 import { Toast } from "../../src/components/Toast/Toast";
-import {
-  GhostButton,
-  OutlinedButton,
-  PrimaryButton,
-  SecondaryButton,
-} from "../../src/components/Button";
+import { GhostButton, OutlinedButton, PrimaryButton, SecondaryButton } from "../../src/components/Button";
 import { Row } from "../../src/components/Layout/Row";
 import { Stack } from "../../src/components/Layout/Stack";
 import { NarrowStack } from "../../src/components/Layout";
@@ -236,7 +225,6 @@ export const ToastShowcase: Component = () => {
           </Text>
           <pre class="code-block">
             {`import { Portal } from "solid-js/web";
-import { ToastRegion, ToastList } from "solid-ui-components";
 
 <Portal>
   <ToastRegion limit={10}>
@@ -260,7 +248,6 @@ import { ToastRegion, ToastList } from "solid-ui-components";
           </Text>
           <pre class="code-block">
             {`import { Portal } from "solid-js/web";
-import { ToastRegion, ToastList } from "solid-ui-components";
 
 <Portal>
   <ToastRegion limit={10} showDismissAll>

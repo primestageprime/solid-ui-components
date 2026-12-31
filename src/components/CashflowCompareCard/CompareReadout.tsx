@@ -8,6 +8,7 @@
 // narrow for names, a panel under it lists every line in place of the card.
 // ============================================
 import { type Component, Show, createMemo } from "solid-js";
+import { Dynamic } from "@solidjs/web";
 import { flatMap, map } from "../../fn";
 import type { CashflowCell, LineNames } from "../CashflowScrubChart";
 import type { Cell } from "../DateAxis";
@@ -16,6 +17,7 @@ import { measureLabelWidth } from "../ScrubChart/helpers";
 import { isoDay } from "../ShortDateRange/formatShortDateRange";
 import { CashHoverCard } from "./CashHoverCard";
 import { ReadoutMarks } from "./ReadoutMarks";
+import { ReadoutMarksDown } from "./ReadoutMarksDown";
 import { type PanelUnder, UnderChartPanel } from "./UnderChartPanel";
 import {
   type ComparedLines,
@@ -207,7 +209,9 @@ export const CompareReadout: Component<CompareReadoutProps> = (props) => {
                 )}
               </UnderChartPanel>
             </Show>
-            <ReadoutMarks
+            <Dynamic
+              component={props.ctx.direction === "down" ? ReadoutMarksDown : ReadoutMarks}
+              breadth={props.ctx.height}
               readout={readout()}
               plot={plot()}
               marks={marks()}

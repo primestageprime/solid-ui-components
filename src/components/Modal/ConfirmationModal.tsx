@@ -16,6 +16,7 @@ import { createSignal } from "../../internal/solid-compat";
 import type { JSX } from "@solidjs/web";
 import { Modal } from "./Modal";
 import { Button } from "../Button/Button";
+import { type Phrase, PhraseText } from "../PhraseText";
 import type { ColorVariant, CornerStyle } from "../../types";
 import "../../internal/style/settingTouch.css";
 
@@ -46,7 +47,7 @@ export interface ConfirmationModalProps {
   /** Optional subtitle */
   subtitle?: string;
   /** Description text shown above the body content */
-  description?: string;
+  description?: Phrase;
   /** Modal size (default: "lg"). With `alternatives` the dialog is at least as wide
    *  as its buttons need on one line: "md" for three, "lg" for more. */
   size?: "sm" | "md" | "lg" | "xl";
@@ -194,7 +195,7 @@ export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
     >
       <div class="sui-confirmation-modal__body" data-page-margin={attrValue(manyAnswers() ? "" : undefined)}>
         <Show when={local.description}>
-          <p class="sui-confirmation-modal__description">{local.description}</p>
+          {(words) => <p class="sui-confirmation-modal__description"><PhraseText of={words()} /></p>}
         </Show>
         {local.children}
       </div>

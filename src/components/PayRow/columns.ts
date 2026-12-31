@@ -13,7 +13,7 @@ const FRAME = {
   "min-height": "30px",
   padding: "2px 6px 2px 10px",
   "box-sizing": "border-box",
-  "border-radius": corner(12),
+  "border-radius": `var(--sui-item-radius, ${corner(12)})`,
   "min-width": "0",
 } as const;
 
@@ -101,7 +101,7 @@ export const LiftCopyBox = createBox({
     position: "fixed",
     "z-index": "1100",
     "pointer-events": "none",
-    "border-radius": corner(12),
+    "border-radius": `var(--sui-item-radius, ${corner(12)})`,
     background: "var(--sui-bg-primary)",
     "box-shadow": "0 8px 24px rgba(0, 0, 0, 0.35)",
   },
@@ -269,3 +269,9 @@ export const ListStack = createStack({
 export const IndentStack = createStack({ gap: "xs", style: { "padding-left": "14px" } });
 /** Who is in a role: the width that the names have. */
 export const PeopleSlot = createBox({ style: { width: "100%", "min-width": "0", overflow: "hidden" } });
+/** The same while one is renamed: it cuts nothing off, so the field's focus outline shows. */
+export const PeopleEditorSlot = createBox({ style: { width: "100%", "min-width": "0" } });
+/** The names as buttons: they stand as the plain line's letters do. */
+export const PeopleLine = createRow({ align: "center", style: { gap: "0", "min-width": "0" } });
+/** One of them: its own width, cut short when even one name has no room. */
+export const PersonSlot = createBox({ style: { flex: "0 1 auto", "min-width": "0" } });

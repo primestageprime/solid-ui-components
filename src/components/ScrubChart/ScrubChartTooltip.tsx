@@ -88,14 +88,18 @@ export function ScrubChartTooltip<C extends Cell>(
 
   const offset = () => props.offset ?? { x: 12, y: 0 };
 
+  // Running down the frame is turned: across the screen is the drawing's y, and
+  // down it the drawing's x.
+  const down = () => props.ctx.direction === "down";
   const left = () =>
     placeTooltipX({
-      anchorX: props.anchorX,
+      anchorX: down() ? props.ctx.height - props.anchorY : props.anchorX,
       tipWidth: tipWidth(),
       offsetX: offset().x,
       boundsLeft: 0,
-      boundsRight: props.ctx.width,
+      boundsRight: down() ? props.ctx.height : props.ctx.width,
     });
+  const top = () => (down() ? props.anchorX : props.anchorY) + offset().y;
 
   return (
     <div
@@ -103,7 +107,7 @@ export function ScrubChartTooltip<C extends Cell>(
       class={props.class}
       style={{
         left: `${left()}px`,
-        top: `${props.anchorY + offset().y}px`,
+        top: `${top()}px`,
       }}
     >
       {props.children}

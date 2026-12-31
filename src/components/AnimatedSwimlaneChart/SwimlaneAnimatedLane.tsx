@@ -53,6 +53,9 @@ export interface SwimlaneAnimatedLaneProps {
   renderNode: (node: StatusFlowNode, ctx: RenderNodeContext) => JSX.Element;
   renderPopover: ((node: StatusFlowNode) => JSX.Element | null) | null;
   onCardClick?: (id: string) => void;
+  /** Time runs top to bottom: every x/y below swaps at render, so lanes stand
+   *  side by side. The layout math itself is unchanged. */
+  down: boolean;
 }
 
 interface HoverInfo {
@@ -227,7 +230,19 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
     return { left, right };
   };
 
-  const greyStroke = "rgba(255,255,255,0.45)";
+  // Shapes and paths are mirrored across the diagonal as a group; cards and
+  // text are placed by swapped coordinates so they stay upright.
+  const shapes = () => (props.down ? "matrix(0 1 1 0 0 0)" : undefined);
+  const point = (x: number, y: number) =>
+    props.down ? { x: y, y: x } : { x, y };
+  const cardBox = (centre: { x: number; y: number }) => {
+    const p = point(centre.x, centre.y);
+    const width = props.down ? props.cardHeight : cardW();
+    const height = props.down ? cardW() : props.cardHeight;
+    return { x: p.x - width / 2, y: p.y - height / 2, width, height };
+  };
+
+  const greyStroke = "var(--sui-swimlane-line, rgba(255, 255, 255, 0.45))";
   const accentStroke = "var(--sui-accent, #00d4ff)";
 
   // Per-lane unique marker id so multiple lanes on the page don't collide.
@@ -236,7 +251,9 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
   return (
     <g
       style={{
-        transform: `translateY(${props.laneY}px)`,
+        transform: props.down
+          ? `translateX(${props.laneY}px)`
+          : `translateY(${props.laneY}px)`,
         transition: `transform ${props.timing.laneSlideMs ?? 420}ms cubic-bezier(0.4, 0, 0.2, 1)`,
       }}
     >
@@ -259,10 +276,12 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
         width={props.stageWidth - props.lanePadding}
         height={laneHeight()}
         {...rectCorner(8)}
+        transform={shapes()}
         class="sui-asc__lane-bg"
       />
       <Show when={lozengeCounts().left > 0}>
         <rect
+          transform={shapes()}
           x={leftLozengeX()}
           y={colTopY()}
           width={lozW()}
@@ -272,8 +291,8 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
           class="sui-asc__lozenge"
         />
         <text
-          x={leftLozengeX() + lozW() / 2}
-          y={lozMidY()}
+          x={point(leftLozengeX() + lozW() / 2, lozMidY()).x}
+          y={point(leftLozengeX() + lozW() / 2, lozMidY()).y}
           text-anchor="middle"
           dominant-baseline="central"
           class="sui-asc__lozenge-count"
@@ -283,6 +302,7 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
       </Show>
       <Show when={lozengeCounts().right > 0}>
         <rect
+          transform={shapes()}
           x={rightLozengeX()}
           y={colTopY()}
           width={lozW()}
@@ -292,8 +312,8 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
           class="sui-asc__lozenge"
         />
         <text
-          x={rightLozengeX() + lozW() / 2}
-          y={lozMidY()}
+          x={point(rightLozengeX() + lozW() / 2, lozMidY()).x}
+          y={point(rightLozengeX() + lozW() / 2, lozMidY()).y}
           text-anchor="middle"
           dominant-baseline="central"
           class="sui-asc__lozenge-count"
@@ -360,6 +380,7 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
           return (
             <Show when={!bothHidden() && src() && tgt()}>
               <path
+                transform={shapes()}
                 d={arrowPath()}
                 fill="none"
                 stroke={stroke()}
@@ -397,21 +418,15 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
               <Match when={mode() === "card" && rect() && node()}>
                 {/* biome-ignore lint/a11y/useSemanticElements: native <button> is not valid inside SVG; role="button" on <foreignObject> is the correct affordance */}
                 <foreignObject
-                  x={rect()!.x - cardW() / 2}
-                  y={rect()!.y - props.cardHeight / 2}
-                  width={cardW()}
-                  height={props.cardHeight}
+                  x={cardBox(rect()!).x}
+                  y={cardBox(rect()!).y}
+                  width={cardBox(rect()!).width}
+                  height={cardBox(rect()!).height}
                   role="button"
                   tabindex={0}
                   onMouseEnter={() => {
                     if (!props.renderPopover) return;
-                    setHover({
-                      node: node()!,
-                      x: rect()!.x - cardW() / 2,
-                      y: rect()!.y - props.cardHeight / 2,
-                      width: cardW(),
-                      height: props.cardHeight,
-                    });
+                    setHover({ node: node()!, ...cardBox(rect()!) });
                   }}
                   onMouseLeave={() => setHover(null)}
                   onClick={() => props.onCardClick?.(id)}
@@ -430,6 +445,7 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
               </Match>
               <Match when={mode() === "morph" && card()?.pathAt(t())}>
                 <path
+                  transform={shapes()}
                   d={card()!.pathAt(t())!}
                   class="sui-asc__morph"
                   data-status={attrValue(status())}
@@ -444,8 +460,8 @@ export const SwimlaneAnimatedLane: Component<SwimlaneAnimatedLaneProps> = (
           const h = hover()!;
           return (
             <foreignObject
-              x={h.x + h.width + 8}
-              y={h.y}
+              x={props.down ? h.x : h.x + h.width + 8}
+              y={props.down ? h.y + h.height + 8 : h.y}
               width={280}
               height={140}
               class="sui-asc__popover-host"

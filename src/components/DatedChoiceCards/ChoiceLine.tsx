@@ -10,14 +10,15 @@
 // ============================================
 import { attrValue } from "../../internal/solid-compat";
 import { type Component, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { corner } from "../../internal/style/corner";
 import { join } from "../../fn";
 import { WholeDates } from "../../internal/WholeDates";
 import { createButton } from "../Button";
 import { createDivider } from "../Divider";
-import { TightClusterRow, createRow, createStack } from "../Layout";
+import { TightClusterRow, TightStack, createRow, createStack } from "../Layout";
 import { FlushCardSurface, createSurface } from "../Surface";
-import { WrapSublabel, createText } from "../Text";
+import { TextSublabel, WrapSublabel, createText } from "../Text";
 import { Tooltip } from "../Tooltip";
 import { RowDeleteButton, TooltipIconButton } from "../TooltipIconButton";
 import { ChoiceMark, EffectRoom } from "./DatedChoiceCardsParts";
@@ -71,7 +72,7 @@ const COVER = {
   "z-index": "-1",
   padding: "0",
   "border-width": "0",
-  "border-radius": corner(3),
+  "border-radius": `var(--sui-item-radius, ${corner(3)})`,
   "min-width": "0",
 } as const;
 const LineCover = createButton({
@@ -88,6 +89,20 @@ const ClosedCover = createButton({
   class: "sui-btn--cover",
   style: { ...COVER, background: "transparent", cursor: "default" },
 });
+
+/** A pointer that only crosses the lines opens nothing. */
+const ABOUT_DELAY = 400;
+
+/** Why a line can't be pressed, under what there is to say about it. */
+const withHint = (about: JSX.Element, hint: string): JSX.Element =>
+  about ? (
+    <TightStack>
+      {about}
+      <TextSublabel>{hint}</TextSublabel>
+    </TightStack>
+  ) : (
+    hint
+  );
 
 const hintOf = (target: ChoiceTarget): string | undefined =>
   target.kind === "closed" ? target.hint : undefined;
@@ -125,16 +140,25 @@ export const ChoiceLine: Component<ChoiceLineProps> = (props) => {
       <Show
         when={hintOf(props.target)}
         fallback={
-          <LineCover
-            aria-pressed={attrValue(isIn())}
-            aria-label={attrValue(pressWords())}
-            onClick={() => props.onPress()}
-          />
+          <Tooltip
+            content={() => props.choice.about?.()}
+            openDelay={ABOUT_DELAY}
+            triggerAs={(trigger: object) => (
+              <LineCover
+                {...trigger}
+                aria-pressed={attrValue(isIn())}
+                aria-label={attrValue(pressWords())}
+                onClick={() => props.onPress()}
+              />
+            )}
+          >
+            {null}
+          </Tooltip>
         }
       >
         {(hint) => (
           <Tooltip
-            content={hint()}
+            content={() => withHint(props.choice.about?.(), hint())}
             triggerAs={(trigger: object) => (
               <ClosedCover
                 {...trigger}

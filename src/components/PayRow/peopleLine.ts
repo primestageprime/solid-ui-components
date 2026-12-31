@@ -16,13 +16,22 @@ export const shortNames = (people: readonly string[]): readonly string[] => {
   }, people);
 };
 
-/** The first `shown` names, then how many heads are not shown. */
-const lineOf = (names: readonly string[], heads: number, shown: number): string =>
-  `${join(", ", names.slice(0, shown))}${heads > shown ? ` +${heads - shown}` : ""}`;
+/** The names that the line shows, in the order of the people, and how many heads it does not. */
+export interface ShownPeople {
+  readonly names: readonly string[];
+  readonly more: number;
+}
+
+/** What stands between two names. */
+export const BETWEEN = ", ";
+/** The heads that are not shown, in words. Empty for none. */
+export const moreText = (more: number): string => (more > 0 ? ` +${more}` : "");
+export const textOf = ({ names, more }: ShownPeople): string => `${join(BETWEEN, names)}${moreText(more)}`;
 
 /** The most names that fit in `width`, and at least one. `measure` is the width of a text. */
-export const peopleLine = (people: readonly string[], heads: number, width: number, measure: (text: string) => number): string => {
+export const peopleShown = (people: readonly string[], heads: number, width: number, measure: (text: string) => number): ShownPeople => {
   const names = shortNames(people);
+  const first = (shown: number): ShownPeople => ({ names: names.slice(0, shown), more: Math.max(0, heads - shown) });
   const counts = map((_: string, i: number) => names.length - i, names);
-  return names.length === 0 ? "" : lineOf(names, heads, find((n: number) => measure(lineOf(names, heads, n)) <= width, counts) ?? 1);
+  return first(find((n: number) => measure(textOf(first(n))) <= width, counts) ?? 1);
 };

@@ -32,6 +32,8 @@ export interface PinChart {
 export interface PinPointerContext {
   /** The chart's host element: pointer positions are read against it. */
   readonly host: () => HTMLElement | undefined;
+  /** Time runs down: the drawing is turned a quarter turn. */
+  readonly down?: () => boolean;
   readonly left: () => number;
   readonly right: () => number;
   /** The plot's top, and its height. */
@@ -88,6 +90,9 @@ export const createPinPointer = (ctx: PinPointerContext): PinPointer => {
     e: PointerEvent,
   ): { readonly x: number; readonly y: number } => {
     const at = ctx.host()?.getBoundingClientRect();
+    // In the drawing's own units: x along time, y along the values.
+    if (ctx.down?.())
+      return { x: e.clientY - (at?.top ?? 0), y: (at?.right ?? 0) - e.clientX };
     return { x: e.clientX - (at?.left ?? 0), y: e.clientY - (at?.top ?? 0) };
   };
   /** Over the plot, or the pins' heads just above it. */
@@ -209,7 +214,13 @@ export const createPinPointer = (ctx: PinPointerContext): PinPointer => {
       props.onSelectFlag(pin);
       return;
     }
-    const step = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+    // Earlier is left, and up where time runs down.
+    const step =
+      e.key === "ArrowLeft" || (ctx.down?.() && e.key === "ArrowUp")
+        ? -1
+        : e.key === "ArrowRight" || (ctx.down?.() && e.key === "ArrowDown")
+          ? 1
+          : 0;
     const wanted = props.months[props.months.indexOf(pin) + step];
     if (step === 0 || wanted === undefined) return;
     e.preventDefault();

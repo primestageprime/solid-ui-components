@@ -1,0 +1,2 @@
+- Material 3 light and dark look different: steel blue in place of lilac, and one shape for every box. Cards, panels and tables have the same 20px corner and no outline, boxes inside a card have 8px, and small controls and badges are pills.
+- A Material 3 theme record (`src/themes/m3/specs.ts`) has a `shape`: the corner, the space in a card, the control corner and the outlines. Every corner follows from it. The other themes look the same as before.

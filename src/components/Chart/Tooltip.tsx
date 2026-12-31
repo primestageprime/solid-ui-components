@@ -128,8 +128,8 @@ export function ChartTooltip<T>(props: ChartTooltipProps<T>) {
     const svg = mount?.parentElement?.querySelector(":scope > svg");
     if (!mount || !svg) return { scale: 1, offsetX: 0, offsetY: 0 };
     return chartToOverlay({
-      viewBoxWidth: ctx.width(),
-      viewBoxHeight: ctx.height(),
+      viewBoxWidth: ctx.screenWidth(),
+      viewBoxHeight: ctx.screenHeight(),
       svgBox: svg.getBoundingClientRect(),
       overlayBox: mount.getBoundingClientRect(),
     });
@@ -181,13 +181,19 @@ export function ChartTooltip<T>(props: ChartTooltipProps<T>) {
           tipWidth();
           return toOverlay();
         });
-        const anchorX = () => {
+        // The anchor on the screen. Running down, x places it vertically, and
+        // the datum's value (or the plot's middle) places it across.
+        const anchor = () => {
           const p = pt().p;
           const dataX = p == null ? pt().hx : props.x(p);
-          return (
-            t().offsetX + (ctx.xScale()(dataX) + ctx.margin().left) * t().scale
-          );
+          const value =
+            props.y && p != null
+              ? ctx.yScale()(props.y(p))
+              : ctx.innerHeight() / 2;
+          return ctx.plot().toScreen(ctx.xScale()(dataX), value);
         };
+        const down = () => ctx.plot().direction === "down";
+        const anchorX = () => t().offsetX + anchor().x * t().scale;
         // Mirror of the py() clamp, in x. Preferred placement is offset to the
         // RIGHT of the anchor; when that overflows the chart the tooltip flips
         // to the left of the anchor instead, which reads better than sliding it
@@ -198,9 +204,16 @@ export function ChartTooltip<T>(props: ChartTooltipProps<T>) {
             tipWidth: tipWidth(),
             offsetX: offset().x,
             boundsLeft: t().offsetX,
-            boundsRight: t().offsetX + ctx.width() * t().scale,
+            boundsRight: t().offsetX + ctx.screenWidth() * t().scale,
           });
         const py = () => {
+          if (down()) {
+            const centred =
+              t().offsetY + anchor().y * t().scale - tipHeight() / 2;
+            const lowest =
+              t().offsetY + ctx.screenHeight() * t().scale - tipHeight();
+            return Math.max(t().offsetY, Math.min(lowest, centred));
+          }
           const baseTop = t().offsetY + ctx.margin().top * t().scale;
           const p = pt().p;
           if (!props.y || p == null) return baseTop + offset().y;

@@ -24,6 +24,7 @@ import { SmallGhostButton } from "../components/Button";
 import { Button } from "../components/Button/Button";
 import { DialogFootStack, EndSpacedClusterRow, TightStack } from "../components/Layout";
 import { SmallModal, createModal } from "../components/Modal";
+import type { Phrase } from "../components/PhraseText";
 import { DangerSublabel, TextSublabel, TextUnits } from "../components/Text";
 import { isSubmitEnter } from "../hooks/submitOnEnter";
 import { BusyDots } from "./BusyDots";
@@ -67,7 +68,7 @@ export const SubmitReason: Component<SubmitReasonProps> = (props) => {
 
 export interface SubmitDialogProps {
   title: string;
-  subtitle?: string;
+  subtitle?: Phrase;
   /** 520px, for several fields. Without it the dialog is 360px. */
   wide?: boolean;
   /** The main button's word. */

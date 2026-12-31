@@ -10,6 +10,7 @@ import type { JSX } from "@solidjs/web";
 import { TonalStepButton } from "../Button";
 import { Icon } from "../Icon";
 import { ChangedRowFigureText, CountText, RowFigureText } from "../Text";
+import { type About, WithAbout } from "./about";
 import {
   CountColumn,
   CountSlot,
@@ -28,6 +29,7 @@ export interface HeadsProps {
   readonly savedHeads?: number;
   readonly struck?: boolean;
   readonly onHeads?: (heads: number) => void;
+  readonly about?: About;
 }
 
 /** The count differs from the saved one. With no saved count, it never does. */
@@ -80,7 +82,7 @@ const Ghost = (): JSX.Element => (
   </StepperGhost>
 );
 
-const Count: Component<Pick<HeadsProps, "heads" | "savedHeads" | "struck">> = (
+const Count: Component<Pick<HeadsProps, "heads" | "savedHeads" | "struck" | "about">> = (
   p,
 ) => (
   <CountSlot
@@ -88,12 +90,14 @@ const Count: Component<Pick<HeadsProps, "heads" | "savedHeads" | "struck">> = (
     data-heads-changed={attrValue(headsChanged(p.heads, p.savedHeads) ? "" : undefined)}
     style={fadeOf(p.struck)}
   >
-    <Show
-      when={headsChanged(p.heads, p.savedHeads)}
-      fallback={<RowFigureText>{p.heads}</RowFigureText>}
-    >
-      <ChangedRowFigureText>{p.heads}</ChangedRowFigureText>
-    </Show>
+    <WithAbout about={p.about}>
+      <Show
+        when={headsChanged(p.heads, p.savedHeads)}
+        fallback={<RowFigureText>{p.heads}</RowFigureText>}
+      >
+        <ChangedRowFigureText>{p.heads}</ChangedRowFigureText>
+      </Show>
+    </WithAbout>
   </CountSlot>
 );
 
@@ -116,7 +120,7 @@ export const StackedHeads: Component<HeadsProps> = (p) => {
           </TonalStepButton>
         </MinusSlot>
       </Show>
-      <Count heads={heads()} savedHeads={p.savedHeads} struck={p.struck} />
+      <Count heads={heads()} savedHeads={p.savedHeads} struck={p.struck} about={p.about} />
       <Show when={steps()} fallback={<Ghost />}>
         <PlusSlot>
           <TonalStepButton

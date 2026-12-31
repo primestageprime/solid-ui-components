@@ -20,9 +20,11 @@
 // LevelsTimeline's own axis is calendar-grained (weeks and months) and draws
 // no ticks inside a single day, which is why this does not wrap it.
 // ============================================
+import { Dynamic, type JSX } from "@solidjs/web";
 import type { Component } from "solid-js";
-import type { JSX } from "@solidjs/web";
 import { mergeProps } from "../../internal/solid-compat";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { createChartFrame } from "../ChartFrame/ChartFrame";
 import { createStackedTimelineChart } from "../StackedTimelineChart/StackedTimelineChart";
 import type { TimeValue } from "../LevelsTimeline/geometry";
@@ -61,25 +63,36 @@ export interface StepTimelineProps {
 export interface StepTimelineOverrides {
   /** The frame's in-flow height in px, header included. */
   height: number;
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
 }
 
-export type StepTimelineDataProps = StepTimelineProps;
+/** Running down, time needs the height: the frame is at least this tall. */
+const DOWN_FRAME_PX = 560;
 
-/** The plot: one linear step band, hour ticks, whole-count y labels. */
-const StepPlot = createStackedTimelineChart({
-  curve: "linear",
-  xTickFormat: formatHour,
-  yTickFormat: formatCount,
-});
+export type StepTimelineDataProps = StepTimelineProps;
 
 export function createStepTimeline(
   defaults: StepTimelineOverrides,
 ): Component<StepTimelineDataProps> {
-  const Frame = createChartFrame({ height: defaults.height });
+  // One linear step band, hour ticks, whole-count y labels.
+  const StepPlot = createStackedTimelineChart({
+    curve: "linear",
+    xTickFormat: formatHour,
+    yTickFormat: formatCount,
+    direction: defaults.direction,
+  });
+  const RightFrame = createChartFrame({ height: defaults.height });
+  const DownFrame = createChartFrame({
+    height: Math.max(defaults.height, DOWN_FRAME_PX),
+  });
   return (raw) => {
     const props = mergeProps({ title: "Timeline" as JSX.Element }, raw);
+    const direction = useTimeDirection(() => defaults.direction);
     return (
-      <Frame
+      <Dynamic
+        component={direction() === "down" ? DownFrame : RightFrame}
         title={props.title}
         collapsible
         collapsed={props.collapsed}
@@ -97,7 +110,7 @@ export function createStepTimeline(
           selectedMutationId={props.selectedId}
           onSelectMutation={props.onSelect}
         />
-      </Frame>
+      </Dynamic>
     );
   };
 }

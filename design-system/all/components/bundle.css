@@ -211,8 +211,8 @@ body {
 
 /* ---- Panel ---- */
 .sui-panel {
-  background: var(--sui-bg-secondary);
-  border: 1px solid var(--sui-border);
+  background: var(--sui-card-bg, var(--sui-bg-secondary));
+  border: 1px solid var(--sui-card-line, var(--sui-border));
   border-radius: var(--sui-radius-lg);
 }
 
@@ -246,47 +246,47 @@ body {
 }
 
 .sui-panel--corners-bracket::before {
-  border-top: 1px solid var(--sui-border-bright);
-  border-left: 1px solid var(--sui-border-bright);
+  border-top: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-left: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-top-left-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket::after {
-  border-top: 1px solid var(--sui-border-bright);
-  border-right: 1px solid var(--sui-border-bright);
+  border-top: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-right: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-top-right-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket .sui-panel__corner-bl {
-  border-bottom: 1px solid var(--sui-border-bright);
-  border-left: 1px solid var(--sui-border-bright);
+  border-bottom: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-left: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-bottom-left-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket .sui-panel__corner-br {
-  border-bottom: 1px solid var(--sui-border-bright);
-  border-right: 1px solid var(--sui-border-bright);
+  border-bottom: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-right: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-bottom-right-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--glow-subtle {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--sui-panel-glow, 0 1px 3px rgba(0, 0, 0, 0.2));
 }
 
 .sui-panel--glow-medium {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--sui-panel-glow, 0 2px 8px rgba(0, 0, 0, 0.25));
 }
 
 .sui-panel--glow-strong {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--sui-panel-glow, 0 4px 16px rgba(0, 0, 0, 0.3));
 }
 
 .sui-panel--edge-accents::before {
-  background: var(--sui-border-bright);
+  background: var(--sui-card-line, var(--sui-border-bright));
 }
 
 .sui-panel--primary {
-  border-color: var(--sui-accent);
+  border-color: var(--sui-card-line, var(--sui-accent));
 }
 .sui-panel--danger {
   border-color: var(--sui-danger);
@@ -731,7 +731,7 @@ body {
 
 .sui-modal {
   background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright);
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright));
   border-radius: var(--sui-radius-lg);
   animation: sui-modal-scale-in 0.3s ease;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -775,7 +775,7 @@ body {
 .sui-modal__close {
   background: none;
   border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-sm);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm));
   color: var(--sui-text-secondary);
   font-size: 18px;
 }
@@ -877,16 +877,16 @@ body {
 
 .sui-tabs--pill {
   background: var(--sui-bg-secondary);
-  border-radius: var(--sui-radius-md);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md));
 }
 
 .sui-tabs--pill .sui-tab {
-  border-radius: var(--sui-radius-sm);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm));
 }
 
 .sui-tabs--pill .sui-tab--active {
   background: var(--sui-accent);
-  color: #ffffff;
+  color: var(--sui-on-primary, #ffffff);
 }
 
 .sui-tab__status {
@@ -2414,7 +2414,7 @@ input:disabled
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-badge-radius, calc(4px * var(--sui-corner-scale, 1)));
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -3057,8 +3057,8 @@ a.status-badge--link:hover {
    non-geometry chrome (bg/border/clip-path corners) remains here. */
 .hud-table {
   position: relative;
-  background: var(--sui-bg-secondary);
-  border: 1px solid var(--sui-border);
+  background: var(--sui-card-bg, var(--sui-bg-secondary));
+  border: 1px solid var(--sui-table-line, var(--sui-border));
   border-radius: var(--sui-table-radius, 0);
   /* The corner is a treatment (themes/treatment.ts): cut at the top left and
      bottom right, or round. A round one is a clip-path too: `overflow` would
@@ -3073,6 +3073,15 @@ a.status-badge--link:hover {
   ));
 }
 
+/* A table inside a card is an item of it. In a theme that sets no item corner,
+   each of these is invalid, so the table keeps its own. */
+:is(.surface, .sui-panel) :is(.hud-table, .hud-table-quickfilter) {
+  --sui-table-radius: var(--sui-item-radius);
+  --sui-table-clip: inset(0 round var(--sui-item-radius));
+  --sui-table-clip-top: inset(0 round var(--sui-item-radius) var(--sui-item-radius) 0 0);
+  --sui-table-clip-bottom: inset(0 round 0 0 var(--sui-item-radius) var(--sui-item-radius));
+}
+
 /* A round outline, over the cells: their square fills would cover its curve. A
    theme that cuts the corner draws none. */
 .hud-table::after {
@@ -3080,7 +3089,7 @@ a.status-badge--link:hover {
   position: absolute;
   inset: -1px;
   z-index: 11;
-  border: 1px solid var(--sui-border);
+  border: 1px solid var(--sui-table-line, var(--sui-border));
   border-radius: inherit;
   pointer-events: none;
 }
@@ -3266,7 +3275,7 @@ a.status-badge--link:hover {
 
 /* Body */
 .hud-table__body {
-  background-color: var(--sui-bg-secondary);
+  background-color: var(--sui-card-bg, var(--sui-bg-secondary));
 }
 
 .hud-table__row {
@@ -3710,6 +3719,159 @@ a.status-badge--link:hover {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* biome-ignore-all lint/complexity/noImportantStyles: BaseTable states column widths and alignment inline, and a card has to undo them. */
+/* ============================================
+   Card form: a phone held upright
+   A table of three columns or more draws one card per row. The title is top
+   left on one line, actions are far right on that line, and the other fields
+   wrap below with their labels. Sideways, or wider, it stays a table.
+   `!important` answers the column widths BaseTable sets inline.
+   ============================================ */
+@media (max-width: 640px) and (orientation: portrait) {
+  .hud-table--cards,
+  .hud-table--cards .hud-table__scroll {
+    min-width: 0;
+  }
+
+  .hud-table--cards .hud-table__table,
+  .hud-table--cards .hud-table__head,
+  .hud-table--cards .hud-table__body {
+    display: block;
+    width: 100%;
+  }
+
+  /* The header row keeps only what can be used: sort buttons, the select-all
+     box and the header action. */
+  .hud-table--cards .hud-table__head .hud-table__row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .hud-table--cards .hud-table__header-cell {
+    display: none;
+  }
+
+  .hud-table--cards .hud-table__header-cell--sortable,
+  .hud-table--cards .hud-table__header-cell--checkbox,
+  .hud-table--cards .hud-table__header-cell:has(.hud-table__header-action) {
+    display: block;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .hud-table--cards .hud-table__header-cell:has(.hud-table__header-action) {
+    margin-inline-start: auto;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 4px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--sui-table-rule, rgba(var(--sui-accent-rgb), 0.25));
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__row:last-child {
+    border-bottom: none;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell {
+    display: block;
+    order: 4;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0;
+    border: none;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .hud-table--cards .hud-table__cell[data-label]::before {
+    content: attr(data-label);
+    margin-inline-end: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sui-text-secondary);
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell--checkbox {
+    order: 0;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell[data-card="title"] {
+    order: 1;
+    flex: 1 1 0;
+    /* The title is the card's heading, not the row index a first column is. */
+    color: var(--sui-text-primary);
+    font-family: var(--sui-font-family);
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap !important;
+  }
+
+  /* A link or button title is a box of its own, so it truncates itself. */
+  .hud-table--cards .hud-table__cell[data-card="title"] :is(a, button),
+  .hud-table--cards .hud-table__cell[data-card="title"] :is(a, button) > span {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  /* A label with nothing beside it reads as a value ("Done"), so it goes. */
+  .hud-table--cards .hud-table__body .hud-table__cell[data-card="field"]:empty {
+    display: none;
+  }
+
+  .hud-table--cards .hud-table__cell[data-card="title"]::before,
+  .hud-table--cards .hud-table__cell[data-card="actions"]::before {
+    content: none;
+  }
+
+  /* The actions slot is held whether or not it has a button in it. */
+  .hud-table--cards .hud-table__body .hud-table__cell[data-card="actions"] {
+    order: 2;
+    flex: 0 0 auto;
+    min-width: 4rem !important;
+    margin-inline-start: auto;
+    text-align: right !important;
+  }
+
+  .hud-table--cards .hud-table__actions-content {
+    opacity: 1;
+  }
+
+  /* Ends the first line, so the fields start on the next one. */
+  .hud-table--cards .hud-table__body .hud-table__row::after {
+    content: "";
+    order: 3;
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .hud-table--cards .hud-table__body .hud-table__cell--span {
+    order: 5;
+    flex-basis: 100%;
+  }
+
+  .hud-table--cards .hud-table__contained {
+    contain: none;
+    white-space: normal;
+  }
+
+  .hud-table--cards .hud-table__cell[data-card="title"] .hud-table__contained {
+    white-space: nowrap;
+  }
+}
 /* A place that takes a drop (hooks/createDragTransfer.ts). While something is
    in the air, a place that refuses it fades, and the place under the pointer
    gets a line around it. The line is an outline, so nothing changes size. */
@@ -3978,7 +4140,7 @@ a.status-badge--link:hover {
 }
 
 .sui-swimlane__boundary-badge-text {
-  fill: var(--sui-text, #e6ecf5);
+  fill: var(--sui-swimlane-text, var(--sui-text, #e6ecf5));
   font-size: 11px;
   font-weight: 600;
   font-family:
@@ -4384,8 +4546,8 @@ a.status-badge--link:hover {
   }
 }
 .surface {
-  border: 1px solid var(--surface-border, rgba(var(--sui-accent-rgb), 0.3));
-  background: var(--surface-bg, var(--sui-bg-secondary, #0d1a2a));
+  border: 1px solid var(--surface-border, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3)));
+  background: var(--surface-bg, var(--sui-card-bg, var(--sui-bg-secondary, #0d1a2a)));
 }
 
 .surface--padding-none {
@@ -4394,32 +4556,59 @@ a.status-badge--link:hover {
 .surface--padding-sm {
   padding: 8px;
 }
+/* Every card keeps the same space inside, where the theme sets one. */
+.surface--padding-sm:is(.surface--panel, .surface--radius-md) {
+  padding: var(--sui-card-pad, 8px);
+}
 .surface--padding-md {
-  padding: var(--sui-dense-panel-pad, 16px);
+  padding: var(--sui-card-pad, var(--sui-dense-panel-pad, 16px));
 }
 
 .surface--radius-none {
   border-radius: 0;
 }
 .surface--radius-sm {
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-card-radius, calc(4px * var(--sui-corner-scale, 1)));
 }
 .surface--radius-md {
-  border-radius: calc(8px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-card-radius, calc(8px * var(--sui-corner-scale, 1)));
+}
+/* A box inside a card is an item of it: the item's corner and line, not a
+   second card's. */
+:is(.surface, .sui-panel, .hud-table) :where(.surface--radius-sm, .surface--radius-md) {
+  border-color: var(--surface-border, var(--sui-item-line, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3))));
+}
+:is(.surface, .sui-panel, .hud-table) :where(.surface--radius-sm) {
+  border-radius: var(--sui-item-radius, calc(4px * var(--sui-corner-scale, 1)));
+}
+:is(.surface, .sui-panel, .hud-table) :where(.surface--radius-md) {
+  border-radius: var(--sui-item-radius, calc(8px * var(--sui-corner-scale, 1)));
 }
 
 /* A board panel: the theme's treatment (treatment.ts) in place of the radius
    scale. After the radius rules, so it wins on source order. */
 .surface--panel {
   border-width: var(--sui-panel-border-width);
+  border-color: var(--surface-border, var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.3)));
   border-radius: var(--sui-panel-radius);
   background: var(--surface-bg, var(--sui-panel-bg));
 }
 
+/* A card of a scope: as a panel of it (below), over the card's own fill. */
+.surface--scoped {
+  border-color: var(--sui-card-line, var(--surface-scope));
+  background: color-mix(
+    in srgb,
+    var(--surface-scope) var(--sui-panel-scope-share),
+    var(--sui-card-bg, var(--sui-bg-secondary, #0d1a2a))
+  );
+}
+
 /* A panel of a scope (an open tab): the scope's colour is its outline, and a
-   share of its fill. A theme with a 0% share keeps the plain panel fill. */
+   share of its fill. A theme with a 0% share keeps the plain panel fill, and one
+   whose cards have no line shows the scope by the fill alone. */
 .surface--panel.surface--scoped {
-  border-color: var(--surface-scope);
+  border-color: var(--sui-card-line, var(--surface-scope));
   background: color-mix(
     in srgb,
     var(--surface-scope) var(--sui-panel-scope-share),
@@ -4447,9 +4636,9 @@ a.status-badge--link:hover {
 }
 
 .surface--active {
-  background: rgba(var(--sui-accent-rgb), 0.15);
-  border-color: var(--sui-accent);
-  box-shadow: 0 0 15px rgba(var(--sui-accent-rgb), 0.3);
+  background: var(--sui-selected-bg, rgba(var(--sui-accent-rgb), 0.15));
+  border-color: var(--sui-selected-line, var(--sui-accent));
+  box-shadow: var(--sui-item-glow, 0 0 15px rgba(var(--sui-accent-rgb), 0.3));
 }
 
 /* Drop shadow for elevated/floating surfaces (popover/menu panels).
@@ -4474,16 +4663,17 @@ a.status-badge--link:hover {
    right and 5px up, with the same corner radius. The edge behind is a role
    card's own border colour (`--surface-border`'s default), so it reads as
    clearly as a role card does; the front border is brighter. An open group
-   shows no edge behind it. A change mark's border (below) replaces the bright front
+   shows no edge behind it. A theme whose cards have no line draws neither: the
+   card behind is a deeper fill (`--sui-stack-bg`). A change mark's border (below) replaces the bright front
    border; the edge behind stays. */
 .surface:has(> .row > [data-group-column]) {
-  border-color: rgba(var(--sui-accent-rgb), 0.7);
+  border-color: var(--sui-card-line, rgba(var(--sui-accent-rgb), 0.7));
 }
 
 .surface:has(> .row > [data-group-column="closed"]) {
   box-shadow:
-    5px -5px 0 -1px var(--surface-bg, var(--sui-bg-secondary)),
-    5px -5px 0 0 rgba(var(--sui-accent-rgb), 0.3);
+    5px -5px 0 -1px var(--sui-stack-bg, var(--surface-bg, var(--sui-bg-secondary))),
+    5px -5px 0 0 var(--sui-stack-bg, rgba(var(--sui-accent-rgb), 0.3));
 }
 
 /* ── Change marks (the payroll change marks, owner 2026-12-03) ──────────────
@@ -4570,7 +4760,7 @@ a.status-badge--link:hover {
   padding: 8px 16px;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: var(--sui-radius-md, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 4px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family);
   font-size: 13px;
@@ -4599,7 +4789,7 @@ a.status-badge--link:hover {
 .sui-popover-menu__trigger.sui-popover-menu__trigger--outlined {
   background: var(--sui-bg-elevated);
   border-color: var(--sui-border);
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
 }
 
 .sui-popover-menu__trigger.sui-popover-menu__trigger--outlined:hover:not(:disabled) {
@@ -4642,7 +4832,7 @@ a.status-badge--link:hover {
   min-height: 36px;
   padding: 6px 10px;
   border: 1px dashed var(--sui-border-strong, var(--sui-text-muted));
-  border-radius: calc(12px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(12px * var(--sui-corner-scale, 1)));
   color: var(--sui-text-muted);
   white-space: normal;
 }
@@ -4696,10 +4886,10 @@ a.status-badge--link:hover {
   /* The menu covers the page, so nothing may show through it. A theme may make
      --sui-bg-secondary partly transparent (HUD does), so it is painted over
      the solid page color. A solid --sui-bg-secondary looks the same as before. */
-  background:
+  background: var(--sui-overlay-bg,
     linear-gradient(var(--sui-bg-secondary), var(--sui-bg-secondary)),
-    var(--sui-bg-primary);
-  border: 1px solid var(--sui-border);
+    var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
   border-radius: var(--sui-radius-md, 4px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
@@ -4813,7 +5003,7 @@ a.status-badge--link:hover {
   height: var(--sui-small-control-height, 28px);
   padding-block: 0;
   font-size: 12px;
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-small-frame-radius, var(--sui-radius-md, 8px));
 }
 .sui-sticky-group-header {
   position: sticky;
@@ -4944,7 +5134,7 @@ a.status-badge--link:hover {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  padding: var(--sui-space-md, 16px);
+  padding: 16px;
   background: var(--sui-bg-base, var(--sui-bg-elevated));
   overflow: auto;
 }
@@ -4971,8 +5161,8 @@ a.status-badge--link:hover {
   min-width: 0;
   min-height: 0;
   box-sizing: border-box;
-  padding: var(--sui-space-2);
-  border: var(--sui-panel-border-width) solid var(--sui-border);
+  padding: var(--sui-card-pad, var(--sui-space-2));
+  border: var(--sui-panel-border-width) solid var(--sui-card-line, var(--sui-border));
   border-radius: var(--sui-panel-radius);
   background: var(--sui-panel-bg);
 }
@@ -5108,6 +5298,49 @@ a.status-badge--link:hover {
     min-height: 0;
   }
 }
+/* ============================================
+   ButtonGroup Component — Structural
+   ============================================ */
+.sui-btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.sui-btn-group--vertical {
+  flex-direction: column;
+}
+
+.sui-btn-group--gap-none {
+  gap: 0;
+}
+.sui-btn-group--gap-sm {
+  gap: 4px;
+}
+.sui-btn-group--gap-md {
+  gap: 8px;
+}
+.sui-btn-group--gap-lg {
+  gap: 12px;
+}
+
+.sui-btn-group--bordered {
+  padding: 8px;
+}
+
+/* Connected buttons (gap-none) */
+.sui-btn-group--gap-none > button:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+
+.sui-btn-group--gap-none > button:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.sui-btn-group--gap-none > button:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
 .digit-roller {
   display: inline-flex;
   align-items: baseline;
@@ -5158,49 +5391,6 @@ a.status-badge--link:hover {
   font-size: 10px;
   font-weight: 600;
   line-height: 1;
-}
-/* ============================================
-   ButtonGroup Component — Structural
-   ============================================ */
-.sui-btn-group {
-  display: flex;
-  gap: 8px;
-}
-
-.sui-btn-group--vertical {
-  flex-direction: column;
-}
-
-.sui-btn-group--gap-none {
-  gap: 0;
-}
-.sui-btn-group--gap-sm {
-  gap: 4px;
-}
-.sui-btn-group--gap-md {
-  gap: 8px;
-}
-.sui-btn-group--gap-lg {
-  gap: 12px;
-}
-
-.sui-btn-group--bordered {
-  padding: 8px;
-}
-
-/* Connected buttons (gap-none) */
-.sui-btn-group--gap-none > button:not(:first-child):not(:last-child) {
-  border-radius: 0;
-}
-
-.sui-btn-group--gap-none > button:first-child {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.sui-btn-group--gap-none > button:last-child {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
 }
 /* RegionGrid: three named regions, arranged by the grid's own width (see RegionGrid.tsx). */
 .sui-region-grid {
@@ -5606,9 +5796,9 @@ a.status-badge--link:hover {
    ============================================ */
 .sui-action-row {
   padding: 6px 10px;
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
-  border: 1px solid var(--sui-border);
-  background: transparent;
+  border-radius: var(--sui-item-radius, calc(4px * var(--sui-corner-scale, 1)));
+  border: 1px solid var(--sui-item-line, var(--sui-border));
+  background: var(--sui-item-bg, transparent);
   color: var(--sui-text-primary);
   font-size: 12px;
 }
@@ -5637,7 +5827,7 @@ a.status-badge--link:hover {
 .sui-action-row__btn {
   font-size: 10px;
   padding: 2px 8px;
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(4px * var(--sui-corner-scale, 1)));
   border: 1px solid var(--sui-border);
   background: transparent;
   color: var(--sui-text-primary);
@@ -5912,12 +6102,17 @@ a.status-badge--link:hover {
   padding: 12px;
   background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.6));
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 6px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, system-ui, sans-serif);
   font-size: 0.875rem;
   transition: border-color 0.15s ease;
   box-sizing: border-box;
+}
+
+/* More than one line of text is a box, not a control. */
+.themed-textarea {
+  border-radius: var(--sui-item-radius, var(--sui-radius-sm, 6px));
 }
 
 .themed-input {
@@ -6324,15 +6519,15 @@ a.status-badge--link:hover {
    inside it, so the selected fill never touches the border. Centred in its
    row, where the other sizes sit at the start. */
 .sui-segmented.sui-segmented--sm {
-  --sui-segmented-radius-outer: calc(4px * var(--sui-corner-scale, 1));
-  --sui-segmented-radius-inner: calc(4px * var(--sui-corner-scale, 1));
+  --sui-segmented-radius-outer: var(--sui-small-chip-radius, calc(4px * var(--sui-corner-scale, 1)));
+  --sui-segmented-radius-inner: var(--sui-small-chip-radius, calc(4px * var(--sui-corner-scale, 1)));
   align-self: center;
   box-sizing: border-box;
   height: 28px;
   padding: var(--sui-segment-inset, 2px);
   gap: var(--sui-segment-inset, 2px);
   border-color: var(--sui-segment-chip-outline, var(--sui-border));
-  border-radius: calc(6px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-small-frame-radius, calc(6px * var(--sui-corner-scale, 1)));
   background: var(--sui-segment-chip-bg, var(--sui-bg-elevated));
 }
 .sui-segmented--sm .sui-segmented__seg {
@@ -6481,7 +6676,10 @@ a.status-badge--link:hover {
    the placeholder's captured (border-box) height yields the SAME footprint. */
 .sui-sortable-list .sui-sortable-list__row {
   box-sizing: border-box;
-  border-color: var(--sui-border);
+  border-color: var(--sui-item-line, var(--sui-border));
+  /* A row is an item, so Surface gives it an item's corner. Unset in a theme that
+     sets no item corner. */
+  --sui-card-radius: var(--sui-item-radius);
   color: var(--sui-text-primary);
   cursor: grab;
   user-select: none;
@@ -6609,8 +6807,8 @@ a.status-badge--link:hover {
   min-width: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border-bright, var(--sui-border));
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, var(--sui-border)));
   border-radius: var(--sui-radius-sm, 4px);
   padding: 2px;
 }
@@ -7168,8 +7366,8 @@ a.status-badge--link:hover {
   overflow: visible;
 }
 /* ============================================
-   ActionPill — two buttons in one pill outline. Colours only on hover, focus
-   and active, so its size never changes.
+   ActionPill — two buttons in one pill outline. Colours only on hover, focus,
+   active and mark, so its size never changes.
    ============================================ */
 
 .sui-action-pill {
@@ -7189,6 +7387,14 @@ a.status-badge--link:hover {
 .sui-action-pill--active {
   border-color: var(--sui-accent);
   background: rgba(var(--sui-accent-rgb), 0.12);
+}
+
+.sui-action-pill--leaves {
+  outline: 2px solid var(--sui-danger);
+}
+
+.sui-action-pill--stays {
+  opacity: 0.4;
 }
 
 .sui-action-pill__press,
@@ -7815,7 +8021,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   width: 100%;
   background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.6));
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 6px));
   transition: border-color 0.15s ease;
   box-sizing: border-box;
 }
@@ -8129,8 +8335,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   flex-direction: column;
   width: 100%;
   background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-md);
+  border: 1px solid var(--sui-card-line, var(--sui-border));
+  /* The plot runs to its edges, so a card's large corner would cut its labels. */
+  border-radius: var(--sui-item-radius, var(--sui-radius-md));
   overflow: hidden;
 }
 
@@ -8865,8 +9072,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
    overridden by these class rules). Padding (8px 10px) and radius (md) sit off
    Surface's scale and are supplied inline at the composition site. */
 .sui-status-card {
-  --surface-bg: var(--sui-bg-secondary, rgba(0, 20, 30, 0.4));
-  --surface-border: var(--sui-border);
+  --surface-bg: var(--sui-item-bg, var(--sui-bg-secondary, rgba(0, 20, 30, 0.4)));
+  --surface-border: var(--sui-item-line, var(--sui-border));
   position: relative;
   color: var(--sui-text-primary);
 }
@@ -8880,8 +9087,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-status-card--active {
-  --surface-border: var(--sui-accent, #00d4ff);
-  --surface-bg: color-mix(in srgb, var(--sui-accent, #00d4ff) 12%, transparent);
+  --surface-border: var(--sui-selected-line, var(--sui-accent, #00d4ff));
+  --surface-bg: var(--sui-selected-bg, color-mix(in srgb, var(--sui-accent, #00d4ff) 12%, transparent));
 }
 
 /* Row 1 — name + status. The baseline/space-between arrangement is composed
@@ -8972,8 +9179,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   overflow-y: auto;
   padding: 10px 12px;
   border-radius: var(--sui-radius-md, 6px);
-  border: 1px solid var(--sui-border);
-  background: var(--sui-bg-elevated, #1e2a3e);
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated, #1e2a3e));
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
 }
 
@@ -9021,6 +9228,35 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 /* Right meta cell keeps its intrinsic no-wrap (not layout geometry). */
 .sui-status-card__meta-right {
   white-space: nowrap;
+}
+/* ============================================
+   ClampedText — Atomic Primitive (Depth 1). Body text that is `min` lines
+   tall when short, grows with its content up to `max` lines, then scrolls
+   inside. The counts arrive as --sui-clamped-min / --sui-clamped-max and are
+   multiplied by `1lh` (one line of the block's own line-height), so the box is
+   exactly N lines at any type size. The em-based declarations are the fallback for a
+   browser without the `lh` unit (the @supports block below upgrades them):
+   same 1.5 line height, so it still clamps, just against the em box.
+   Type matches Text's `body` variant (0.875rem, secondary colour).
+   ============================================ */
+
+.sui-clamped-text {
+  box-sizing: border-box;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sui-text-secondary);
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  min-height: calc(var(--sui-clamped-min, 1) * 1.5em);
+  max-height: calc(var(--sui-clamped-max, 6) * 1.5em);
+}
+
+@supports (min-height: 1lh) {
+  .sui-clamped-text {
+    min-height: calc(var(--sui-clamped-min, 1) * 1lh);
+    max-height: calc(var(--sui-clamped-max, 6) * 1lh);
+  }
 }
 /* Placeholder — appearance + sizing only (no flex/grid geometry; centering
    comes from the composed CenteredStack, per layout purity). */
@@ -9666,6 +9902,33 @@ polyline.sui-cashflow-scrub-chart__line--floor {
     max-width: 100%;
   }
 }
+
+/* Time runs down (layout law): the plot is turned a quarter turn, so its text
+   is turned back to read upright. Text that sets its own transform (the axes)
+   does this itself. The pointer then runs along the page scroll, which keeps
+   it: a finger still scrolls, and a tap still reads. */
+.sui-chart--down {
+  width: 100%;
+  min-width: 0;
+}
+.sui-chart--down .sui-chart__svg text:not([transform]):not(.sui-chart__screen text) {
+  transform: rotate(-90deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Running down, a drag along time is the page's own scroll gesture, so a
+   brushable plot claims it (flags and handles do in `claimTouch`). */
+.sui-chart--down.sui-chart--brush .sui-chart__svg {
+  touch-action: none;
+}
+
+/* A frame's upright value-axis title names the left edge. With time running
+   down, values run across the top and dates hold that edge: the title steps
+   out, and the value labels carry the unit. */
+[data-sui-y-title]:has(~ * .sui-chart--down) {
+  display: none;
+}
 /* ============================================
    Glyphs — Structural
    The 1em svg box shared by DirectionGlyph, CadenceGlyph and AmountShapeGlyph.
@@ -9798,7 +10061,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: var(--sui-space-0-5, 2px);
   gap: var(--sui-space-0-5, 2px);
   border: 1px solid var(--sui-border, #334155);
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 8px));
   background: var(--sui-bg-deep, #0d0d1a);
   width: fit-content;
 }
@@ -9814,7 +10077,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   line-height: 1;
   cursor: pointer;
   border: 1px solid transparent;
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   background: transparent;
   color: var(--sui-text-secondary, #94a3b8);
   transition:
@@ -9852,7 +10115,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: var(--sui-space-0-5, 2px);
   gap: var(--sui-space-0-5, 2px);
   border: 1px solid var(--sui-border, #334155);
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 8px));
   background: var(--sui-bg-deep, #0d0d1a);
   width: fit-content;
   user-select: none;
@@ -9879,7 +10142,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   line-height: 1;
   cursor: pointer;
   border: 1px solid transparent;
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   background: transparent;
   color: var(--sui-text-secondary, #94a3b8);
   transition:
@@ -10057,7 +10320,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   line-height: 1;
   padding: var(--sui-space-2, 8px) var(--sui-space-3, 12px);
   border: 1px solid var(--sui-border, #334155);
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   background: var(--sui-bg-elevated, #1e2a3e);
   color: var(--sui-text-primary, #f1f5f9);
   transition:
@@ -10179,21 +10442,24 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   color: var(--sui-bg-deep, #030810);
   font-weight: 600;
 }
-/* src/components/AnimatedSwimlaneChart/SwimlaneAnimatedLane.css */
+/* src/components/AnimatedSwimlaneChart/SwimlaneAnimatedLane.css
+   The colours here are for a dark page. A light theme sets the
+   `--sui-swimlane-*` tokens (src/themes/m3/generate.ts); a dark theme sets
+   none and takes the fallback at each use. */
 .sui-asc__lane-bg {
-  fill: rgba(255, 255, 255, 0.02);
-  stroke: rgba(255, 255, 255, 0.1);
+  fill: var(--sui-swimlane-fill, rgba(255, 255, 255, 0.02));
+  stroke: var(--sui-swimlane-line, rgba(255, 255, 255, 0.1));
   stroke-width: 1;
 }
 
 .sui-asc__lozenge {
-  fill: rgba(255, 255, 255, 0.04);
-  stroke: rgba(255, 255, 255, 0.4);
+  fill: var(--sui-swimlane-fill, rgba(255, 255, 255, 0.04));
+  stroke: var(--sui-swimlane-line, rgba(255, 255, 255, 0.4));
   stroke-width: 1;
 }
 
 .sui-asc__lozenge-count {
-  fill: rgba(255, 255, 255, 0.55);
+  fill: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.55));
   font-size: 9px;
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
@@ -10207,7 +10473,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   stroke: var(--sui-success, #4ade80);
 }
 .sui-asc__morph[data-status="TODO"] {
-  stroke: rgba(255, 255, 255, 0.45);
+  stroke: var(--sui-swimlane-line, rgba(255, 255, 255, 0.45));
 }
 
 .sui-asc__card {
@@ -10227,10 +10493,10 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   border-color: var(--sui-success, #4ade80);
 }
 .sui-asc__card[data-status="TODO"] {
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: var(--sui-swimlane-line, rgba(255, 255, 255, 0.45));
 }
 .sui-asc__card[data-parent] {
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--sui-swimlane-raised, rgba(0, 0, 0, 0.35));
 }
 /* Top line: claimedBy pinned left, status pinned right. */
 .sui-asc__card-header {
@@ -10243,7 +10509,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 .sui-asc__card-claimed {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.55));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -10258,7 +10524,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
      flex-grow this, or the box gets tall enough to fit every line and the
      clamp never triggers. The footer's margin-top:auto fills the gap. */
   font-size: 12px;
-  color: var(--sui-text, #e6ecf5);
+  color: var(--sui-swimlane-text, var(--sui-text, #e6ecf5));
   line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -10272,7 +10538,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-asc__card-subtitle {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.55));
   margin-top: 2px;
 }
 /* Bottom line: estimate pinned left, actual pinned right. */
@@ -10286,7 +10552,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 .sui-asc__card-estimate {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.55));
 }
 .sui-asc__card-actual {
   color: var(--sui-accent, #00d4ff);
@@ -10297,12 +10563,12 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   pointer-events: none;
 }
 .sui-asc__popover {
-  background: rgba(0, 0, 0, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--sui-swimlane-raised, rgba(0, 0, 0, 0.85));
+  border: 1px solid var(--sui-swimlane-line, rgba(255, 255, 255, 0.18));
   border-radius: calc(6px * var(--sui-corner-scale, 1));
   padding: 8px 10px;
   font-size: 12px;
-  color: var(--sui-text, #e6ecf5);
+  color: var(--sui-swimlane-text, var(--sui-text, #e6ecf5));
   /* Full text, readably: wrap long titles/descriptions instead of one wide line. */
   max-width: 320px;
   white-space: normal;
@@ -10320,7 +10586,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-asc__popover-subtitle {
   margin-top: 4px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.55));
 }
 /* ============================================
    AnimatedSwimlaneChart — root chrome. Lane internals live in
@@ -10329,6 +10595,12 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .sui-animated-swimlane-chart {
   width: 100%;
+}
+
+/* Running down, lanes are columns: extra lanes scroll inside the chart, never
+   the page. */
+.sui-animated-swimlane-chart[data-direction="down"] {
+  overflow-x: auto;
 }
 
 /* overflow: visible so leave-slurp animations can travel outside the stage. */
@@ -10676,6 +10948,56 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-markdown [data-align="right"] {
   text-align: right;
+}
+
+/* A phone held upright: each row of a wide table is a card, its first cell the
+   title and the rest labelled beneath (the rule of Table/cards.css; post text
+   has nowhere else to be read, so the title wraps instead of truncating). */
+@media (max-width: 640px) and (orientation: portrait) {
+  .sui-markdown table.sui-markdown__cards,
+  .sui-markdown__cards tbody {
+    display: block;
+  }
+
+  .sui-markdown__cards thead {
+    display: none;
+  }
+
+  .sui-markdown__cards tr {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+    row-gap: 4px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--sui-border);
+    border-radius: 4px;
+  }
+
+  .sui-markdown__cards td {
+    display: block;
+    padding: 0;
+    border: none;
+    overflow-wrap: anywhere;
+  }
+
+  .sui-markdown__cards td[data-align] {
+    text-align: left;
+  }
+
+  .sui-markdown__cards td[data-card="title"] {
+    flex-basis: 100%;
+    font-weight: 600;
+  }
+
+  .sui-markdown__cards td[data-label]::before {
+    content: attr(data-label);
+    margin-inline-end: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sui-text-secondary, inherit);
+  }
 }
 
 .sui-markdown pre {
@@ -11754,9 +12076,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   min-width: 180px;
   max-height: 60vh;
   overflow-y: auto;
-  background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
+  border-radius: var(--sui-item-radius, calc(4px * var(--sui-corner-scale, 1)));
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   padding: 4px 0;
   display: flex;
@@ -13222,7 +13544,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   gap: 6px;
   padding: 2px 8px;
   border: 1px solid var(--sui-border);
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-badge-radius, calc(4px * var(--sui-corner-scale, 1)));
   background: transparent;
   color: var(--sui-text-muted);
   font-size: 12px;
@@ -13280,7 +13602,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   display: flex;
   flex-direction: column;
   flex: none; /* height is set inline from the water-fill allocation */
-  border: 1px solid var(--sui-border);
+  background: var(--sui-card-bg, transparent);
+  border: 1px solid var(--sui-card-line, var(--sui-border));
   /* A dense theme sets `1px 0` (top/bottom only, flush sides). */
   border-width: var(--sui-dense-bucket-border, 1px);
   border-radius: var(--sui-dense-item-radius, var(--sui-radius-md, 4px));
@@ -14490,7 +14813,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-readout__chip {
   position: absolute;
   white-space: nowrap;
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-badge-radius, calc(4px * var(--sui-corner-scale, 1)));
 }
 .sui-readout__label {
   padding: 0 5px;
@@ -14555,9 +14878,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 1100;
   box-sizing: border-box;
   padding: 8px 12px;
-  border: 1px solid var(--sui-border);
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
   border-radius: var(--sui-radius-md, 8px);
-  background: var(--sui-bg-elevated);
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated));
   color: var(--sui-text-primary);
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
   font-family: var(--sui-font-family, inherit);
@@ -14681,7 +15004,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   font-size: 12px;
   /* keep the dense 4px corners (the primitive's var(--sui-radius-sm) is 0 in
      the HUD theme); drop the form field's 80ch readability cap. */
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(4px * var(--sui-corner-scale, 1)));
   max-width: none;
 }
 
@@ -15098,7 +15421,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 0 12px;
   background: var(--sui-here-control-bg, var(--sui-page-control-bg));
   border: 1px solid var(--sui-here-control-border, var(--sui-page-control-border));
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, inherit);
   font-size: var(--sui-control-font-size, 0.875rem);
@@ -15695,6 +16018,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   gap: 2px 8px;
   padding: 6px 10px;
   border-left: 3px solid transparent;
+  border-radius: var(--sui-item-radius, 0);
   cursor: pointer;
   transition: background 0.12s ease, border-left-color 0.12s ease, opacity 0.12s ease;
 }
@@ -15704,8 +16028,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-entity-card--selected {
-  border-left-color: var(--sui-accent);
-  background: rgba(var(--sui-accent-rgb), 0.08);
+  border-left-color: var(--sui-item-edge, var(--sui-accent));
+  background: var(--sui-selected-bg, rgba(var(--sui-accent-rgb), 0.08));
 }
 
 /* Others are chosen and this one isn't. Under a load it takes, it shows in full. */
@@ -15825,7 +16149,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   min-width: 0;
   overflow: hidden;
   background: var(--sui-bg-elevated);
-  border: 1px solid var(--sui-border);
+  border: 1px solid var(--sui-card-line, var(--sui-border));
   border-radius: var(--sui-radius-md, 8px);
   color: inherit;
 }
@@ -16131,7 +16455,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 0 8px;
   background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.6));
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 6px));
   color: var(--sui-text-primary);
   transition: border-color 0.15s ease;
 }
@@ -16190,35 +16514,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-search-field__clear:hover,
 .sui-search-field__clear:focus-visible {
   color: var(--sui-text-primary);
-}
-/* ============================================
-   ClampedText — Atomic Primitive (Depth 1). Body text that is `min` lines
-   tall when short, grows with its content up to `max` lines, then scrolls
-   inside. The counts arrive as --sui-clamped-min / --sui-clamped-max and are
-   multiplied by `1lh` (one line of the block's own line-height), so the box is
-   exactly N lines at any type size. The em-based declarations are the fallback for a
-   browser without the `lh` unit (the @supports block below upgrades them):
-   same 1.5 line height, so it still clamps, just against the em box.
-   Type matches Text's `body` variant (0.875rem, secondary colour).
-   ============================================ */
-
-.sui-clamped-text {
-  box-sizing: border-box;
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--sui-text-secondary);
-  overflow-wrap: anywhere;
-  overflow-y: auto;
-  min-height: calc(var(--sui-clamped-min, 1) * 1.5em);
-  max-height: calc(var(--sui-clamped-max, 6) * 1.5em);
-}
-
-@supports (min-height: 1lh) {
-  .sui-clamped-text {
-    min-height: calc(var(--sui-clamped-min, 1) * 1lh);
-    max-height: calc(var(--sui-clamped-max, 6) * 1lh);
-  }
 }
 /* ============================================
    CodeBlock Component — Structural
@@ -16291,7 +16586,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--sui-dense-item-radius, 4px);
+  border-radius: var(--sui-item-radius, var(--sui-dense-item-radius, 4px));
   border: 1px solid var(--sui-border);
   background: transparent;
   color: var(--sui-text-muted);
@@ -16391,7 +16686,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   height: 32px;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   transition:
     border-color 120ms ease,
     box-shadow 120ms ease;
@@ -16403,6 +16698,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-combobox__control--multi {
+  /* It holds rows of chips, so it is a box and not a pill. */
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
@@ -16446,7 +16743,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 4px;
   color: var(--sui-text-secondary);
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   transition:
     color 120ms ease,
     background 120ms ease;
@@ -16483,7 +16780,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 6px;
   background: var(--sui-bg-secondary, rgba(13, 26, 42, 0.8));
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
 }
 
 /* Spread arrangement composed from SpreadRow (gap 8=sm); only the type styling
@@ -16509,7 +16806,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
 }
 
 .sui-combobox__chips-clear:hover {
@@ -16527,7 +16824,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 2px 4px 2px 8px;
   background: rgba(var(--sui-accent-rgb, 0, 212, 255), 0.12);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-badge-radius, var(--sui-radius-sm, 0));
   font-size: 12px;
   color: var(--sui-text-primary);
   max-width: 100%;
@@ -16561,7 +16858,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 2px;
   color: var(--sui-text-secondary);
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
 }
 
 .sui-combobox__chip-remove:hover {
@@ -16581,9 +16878,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 1100;
   min-width: var(--kb-combobox-anchor-width, 200px);
   max-width: min(calc(100vw - 32px), 480px);
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6));
-  border-radius: var(--sui-radius-sm, 0);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(var(--sui-accent-rgb, 0, 212, 255), 0.1);
@@ -16896,7 +17193,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   border: 1px solid var(--sui-border);
   /* The same corners as a button and an outlined PopoverMenu trigger, so a
      combo and a drop-down menu side by side match. */
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, inherit);
   font-weight: 500;
@@ -16924,8 +17221,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-dropdown__menu {
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright));
   border-radius: var(--sui-radius-md, 4px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
@@ -16933,7 +17230,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-dropdown__item {
   background: transparent;
   color: var(--sui-text-primary);
-  border-radius: var(--sui-radius-md, 4px);
+  border-radius: var(--sui-item-radius, var(--sui-radius-md, 4px));
 }
 
 .sui-dropdown__item:hover {
@@ -16983,7 +17280,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   box-sizing: border-box;
   height: var(--sui-small-control-height, 28px);
   padding: 0 12px;
-  border-radius: var(--sui-radius-md, 8px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 8px));
 }
 
 /* A slot trigger (a combo) has no padding of its own: the slot's button pads
@@ -17033,7 +17330,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 [data-sub-header] .sui-dropdown.sui-dropdown--title .sui-dropdown__trigger {
   box-sizing: border-box;
   height: 44px;
-  border-radius: calc(8px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(8px * var(--sui-corner-scale, 1)));
 }
 
 /* ============================================
@@ -17721,7 +18018,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-dag__edge-label {
   fill: var(--sui-text-primary);
   font-size: 11px;
-  font-family: var(--sui-mono, ui-monospace, monospace);
+  font-family: ui-monospace, monospace;
   pointer-events: none;
   user-select: none;
 }
@@ -17812,7 +18109,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 6px 12px;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, system-ui, sans-serif);
   font-size: 13px;
@@ -17839,9 +18136,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 50;
   min-width: 280px;
   padding: 12px;
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6));
-  border-radius: var(--sui-radius-sm, 0);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(var(--sui-accent-rgb, 0, 212, 255), 0.1);
@@ -17865,7 +18162,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 4px 10px;
   background: transparent;
   border: 1px solid var(--sui-accent);
-  border-radius: var(--sui-radius-md, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md, 4px));
   color: var(--sui-accent);
   font-family: inherit;
   font-size: 11px;
@@ -18049,7 +18346,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 .sui-drp__time-input {
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   color: var(--sui-text-primary);
   padding: 4px 8px;
   font-size: 12px;
@@ -18117,6 +18414,126 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   visibility: hidden;
 }
 /* ============================================
+   WeekCalendar — Structural
+   ============================================ */
+.sui-week-calendar {
+  display: grid;
+  border: 1px solid var(--sui-border);
+  border-radius: calc(6px * var(--sui-corner-scale, 1));
+  overflow: hidden;
+  color: var(--sui-text-primary);
+}
+
+.sui-week-calendar__corner,
+.sui-week-calendar__day-header {
+  height: var(--sui-wc-header-h);
+  border-bottom: 1px solid var(--sui-border);
+  border-right: 1px solid var(--sui-border);
+  background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.4));
+}
+
+.sui-week-calendar__day-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sui-text-muted);
+}
+
+.sui-week-calendar__gutter {
+  height: var(--sui-wc-cal-h);
+  position: relative;
+  border-right: 1px solid var(--sui-border);
+  /* Give the first hour mark room so it isn't clipped by the header
+     border (gutter marks use translateY(-50%) and would otherwise sit
+     half-above the gutter). */
+  padding-top: 0;
+}
+
+.sui-week-calendar__gutter-mark {
+  position: absolute;
+  right: 6px;
+  font-size: 10px;
+  color: var(--sui-text-muted);
+  /* Center label vertically on its hour line — the canonical calendar
+     placement. The label lives in the gutter; the block lives in the
+     next column, so the two never physically overlap. */
+  transform: translateY(-50%);
+}
+
+.sui-week-calendar__column {
+  height: var(--sui-wc-cal-h);
+  position: relative;
+  border-right: 1px solid var(--sui-border);
+  /* Match the gutter so blocks line up with the hour marks. */
+  padding-top: 0;
+}
+
+.sui-week-calendar__hour-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--sui-border);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.sui-week-calendar__block {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.sui-week-calendar__block--highlight {
+  box-shadow:
+    0 0 0 2px var(--sui-accent),
+    0 0 18px 2px rgba(var(--sui-accent-rgb), 0.45);
+  border-radius: calc(4px * var(--sui-corner-scale, 1));
+}
+
+.sui-week-calendar__half-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--sui-border);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.sui-week-calendar__column--shade {
+  background: rgba(var(--sui-accent-rgb), 0.03);
+}
+
+.sui-week-calendar__column--shade-strong {
+  background: rgba(var(--sui-accent-rgb), 0.13);
+}
+
+/* `hidden` would make the calendar its own scroll container, and the sticky
+   header would never stick to an outer one; `clip` only clips. */
+.sui-week-calendar--pinned-header {
+  overflow: clip;
+  isolation: isolate;
+}
+
+.sui-week-calendar--pinned-header .sui-week-calendar__corner,
+.sui-week-calendar--pinned-header .sui-week-calendar__day-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  /* The secondary ground is translucent in some themes: lay it on an opaque
+     one so scrolled blocks don't show through. */
+  background:
+    linear-gradient(
+      var(--sui-bg-secondary, transparent),
+      var(--sui-bg-secondary, transparent)
+    ),
+    var(--sui-bg-primary);
+}
+/* ============================================
    PopoverField — Structural
    A compact field button that opens a picker popover. Tokens only.
    ============================================ */
@@ -18130,7 +18547,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   height: var(--sui-control-height, 43px);
   padding: 4px 10px;
   border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 6px));
   background: transparent;
   color: var(--sui-text-primary);
   font: inherit;
@@ -18166,9 +18583,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 1100;
   max-width: calc(100vw - 32px);
   padding: 8px;
-  border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: var(--sui-radius-sm, 6px);
-  background: var(--sui-bg-secondary, hsl(214, 55%, 20%));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border, hsl(240 5% 84%)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 6px));
+  background: var(--sui-overlay-bg, var(--sui-bg-secondary, hsl(214, 55%, 20%)));
   color: var(--sui-text-primary, white);
   box-shadow:
     0 10px 15px -3px rgb(0 0 0 / 0.1),
@@ -18673,7 +19090,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 40;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border);
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  border-radius: var(--sui-field-radius, calc(4px * var(--sui-corner-scale, 1)));
 }
 
 .sui-filter-bar__row {
@@ -20237,6 +20654,77 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   height: 14px;
   border-radius: calc(2px * var(--sui-corner-scale, 1));
 }
+
+/* Asked for left to right: the same parts with the axes swapped. Keys run down
+   the left, each item is a column. */
+.jtf-heatstack--right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.jtf-heatstack--right > .jtf-heatstack__legend {
+  flex-basis: 100%;
+  flex-wrap: wrap;
+}
+
+.jtf-heatstack--right .jtf-heatstack__header {
+  flex-direction: column;
+  align-items: stretch;
+  flex: none;
+  margin: 0;
+}
+
+.jtf-heatstack--right .jtf-heatstack__header > .jtf-heatstack__row-label {
+  height: 14px;
+}
+
+.jtf-heatstack--right .jtf-heatstack__header .jtf-heatstack__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstack--right .jtf-heatstack__key-label {
+  flex: none;
+  height: 14px;
+  line-height: 14px;
+}
+
+.jtf-heatstack--right .jtf-heatstack__rows {
+  flex-direction: row;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstack--right .jtf-heatstack__row {
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstack--right .jtf-heatstack__row > .jtf-heatstack__row-label {
+  width: auto;
+  height: 14px;
+  line-height: 14px;
+  padding: 0;
+  text-align: center;
+}
+
+.jtf-heatstack--right .jtf-heatstack__row > .jtf-heatstack__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstack--right .jtf-heatstack__rows .jtf-heatstack__cell {
+  flex: none;
+}
+
+.jtf-heatstack--right.jtf-heatstack--compact .jtf-heatstack__header {
+  display: none;
+}
+
+.jtf-heatstack--right.jtf-heatstack--compact .jtf-heatstack__rows .jtf-heatstack__cell {
+  height: 3px;
+}
 /* HeatStream base styles */
 .jtf-heatstream {
   font-family: var(--jtf-font-family);
@@ -20535,6 +21023,104 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   height: auto;
   border-radius: calc(1px * var(--sui-corner-scale, 1));
 }
+
+/* Time runs down (layout law): the same parts with the axes swapped. Item
+   names run down the left, each key is a column. */
+.jtf-heatstream--down:not(.jtf-heatstream--compact) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.jtf-heatstream--down:not(.jtf-heatstream--compact) > .jtf-heatstream__legend {
+  flex-basis: 100%;
+  flex-wrap: wrap;
+}
+
+.jtf-heatstream--down .jtf-heatstream__header {
+  flex-direction: column;
+  align-items: stretch;
+  flex: none;
+  width: 48px;
+  margin: 0;
+}
+
+.jtf-heatstream--down .jtf-heatstream__header > .jtf-heatstream__row-label {
+  height: 14px;
+}
+
+.jtf-heatstream--down .jtf-heatstream__header .jtf-heatstream__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstream--down .jtf-heatstream__col-label {
+  flex: none;
+  height: 14px;
+  line-height: 14px;
+}
+
+.jtf-heatstream--down .jtf-heatstream__rows {
+  flex-direction: row;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstream--down .jtf-heatstream__row {
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+}
+
+.jtf-heatstream--down .jtf-heatstream__row > .jtf-heatstream__row-label {
+  width: auto;
+  height: 14px;
+  line-height: 14px;
+  padding: 0;
+  text-align: center;
+}
+
+.jtf-heatstream--down .jtf-heatstream__row > .jtf-heatstream__cells {
+  flex-direction: column;
+}
+
+.jtf-heatstream--down .jtf-heatstream__cell {
+  flex: none;
+}
+
+.jtf-heatstream--down.jtf-heatstream--compact .jtf-heatstream__header {
+  display: none;
+}
+
+.jtf-heatstream--down.jtf-heatstream--compact .jtf-heatstream__cell {
+  width: auto;
+  height: 3px;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-rows {
+  flex-direction: row;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-row {
+  flex-direction: column;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-label {
+  width: auto;
+  padding: 0 0 4px;
+  justify-content: center;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-cells {
+  flex-direction: column;
+  flex: 1;
+}
+
+.jtf-heatstream--down .jtf-heatstream__preview-cells .jtf-heatstream__cell {
+  flex: 1;
+  width: auto;
+  min-height: 0;
+}
 /* HeatStreamGrid — Depth 2 */
 .jtf-heatstream-grid {
   font-family: var(--jtf-font-family);
@@ -20628,6 +21214,27 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 
 .jtf-heatstream-grid--has-selection .jtf-heatstream-grid__cell--selected {
   filter: brightness(1.2);
+}
+
+/* Time runs down: assets head the columns, time windows label the rows. */
+.jtf-heatstream-grid--down .jtf-heatstream-grid__header {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 4px 2px;
+}
+
+.jtf-heatstream-grid--down .jtf-heatstream-grid__header--label {
+  width: 56px;
+}
+
+.jtf-heatstream-grid--down .jtf-heatstream-grid__row-label {
+  white-space: normal;
+  vertical-align: top;
+}
+
+.jtf-heatstream-grid--down .jtf-heatstream-grid__cell {
+  vertical-align: top;
+  padding: 2px;
 }
 /* Heatmap base styles */
 .jtf-heatmap {
@@ -21111,7 +21718,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 20, 30, 0.85);
+  background: var(--sui-bg, rgba(0, 20, 30, 0.85));
   border-radius: calc(8px * var(--sui-corner-scale, 1));
 }
 
@@ -21162,7 +21769,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 0 10px;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   color: inherit;
   font: inherit;
   font-size: var(--sui-control-font-size, 0.875rem);
@@ -21230,7 +21837,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   margin: 0;
   color: var(--sui-text-muted);
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
 }
 
 .sui-select__clear:hover {
@@ -21255,9 +21862,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   z-index: 1100;
   min-width: var(--kb-select-trigger-width, 160px);
   max-width: min(calc(100vw - 32px), 480px);
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6));
-  border-radius: var(--sui-radius-sm, 0);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(var(--sui-accent-rgb, 0, 212, 255), 0.1);
@@ -21392,8 +21999,8 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   padding: 9px 11px;
   font-size: 12px;
   color: var(--sui-text-primary);
-  background: var(--sui-bg-elevated, var(--sui-bg-primary));
-  border: 1px solid var(--sui-border);
+  background: var(--sui-overlay-bg, var(--sui-bg-elevated, var(--sui-bg-primary)));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border));
   border-radius: var(--sui-radius-md, 6px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
@@ -22398,11 +23005,16 @@ polyline.sui-cashflow-scrub-chart__line--floor {
      by its `th`'s text-align only because the trigger shrink-wraps). */
   height: 100%;
   padding: 1rem;
-  /* The theme's tile treatment (treatment.ts). */
-  background: var(--sui-tile-bg);
+  /* The theme's tile treatment (treatment.ts). On the page, outside any card, it
+     is a card of its own where the theme draws one. */
+  background: var(--sui-card-bg, var(--sui-tile-bg));
   border: var(--sui-tile-border-width) solid var(--sui-border);
-  border-radius: var(--sui-tile-radius);
+  border-radius: var(--sui-card-radius, var(--sui-tile-radius));
   text-align: center;
+}
+:where(.surface, .sui-panel) .sui-metric-card {
+  background: var(--sui-tile-bg);
+  border-radius: var(--sui-tile-radius);
 }
 
 .sui-metric-card__label {
@@ -23016,7 +23628,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 
 .sui-notification-center__row:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--sui-bg-hover, rgba(255, 255, 255, 0.035));
   border-color: var(--sui-border);
 }
 
@@ -23603,9 +24215,9 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   width: 188px;
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: calc(8px * var(--sui-corner-scale, 1));
-  background: var(--sui-bg-primary, hsl(214, 55%, 14%));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border, hsl(240 5% 84%)));
+  border-radius: var(--sui-card-radius, calc(8px * var(--sui-corner-scale, 1)));
+  background: var(--sui-overlay-bg, var(--sui-bg-primary, hsl(214, 55%, 14%)));
   color: var(--sui-text-primary, white);
   font-size: 13px;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
@@ -25567,7 +26179,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   align-items: stretch;
   gap: 6px;
   border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 6px));
   padding: 10px 12px;
   background-color: var(--sui-bg-elevated);
   color: var(--sui-text-primary);
@@ -25825,87 +26437,6 @@ polyline.sui-cashflow-scrub-chart__line--floor {
     transform: translateX(calc(100% + var(--sui-toast-viewport-padding)));
   }
 }
-/* ============================================
-   WeekCalendar — Structural
-   ============================================ */
-.sui-week-calendar {
-  display: grid;
-  border: 1px solid var(--sui-border);
-  border-radius: calc(6px * var(--sui-corner-scale, 1));
-  overflow: hidden;
-  color: var(--sui-text-primary);
-}
-
-.sui-week-calendar__corner,
-.sui-week-calendar__day-header {
-  height: var(--sui-wc-header-h);
-  border-bottom: 1px solid var(--sui-border);
-  border-right: 1px solid var(--sui-border);
-  background: var(--sui-bg-secondary, rgba(0, 20, 30, 0.4));
-}
-
-.sui-week-calendar__day-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sui-text-muted);
-}
-
-.sui-week-calendar__gutter {
-  height: var(--sui-wc-cal-h);
-  position: relative;
-  border-right: 1px solid var(--sui-border);
-  /* Give the first hour mark room so it isn't clipped by the header
-     border (gutter marks use translateY(-50%) and would otherwise sit
-     half-above the gutter). */
-  padding-top: 0;
-}
-
-.sui-week-calendar__gutter-mark {
-  position: absolute;
-  right: 6px;
-  font-size: 10px;
-  color: var(--sui-text-muted);
-  /* Center label vertically on its hour line — the canonical calendar
-     placement. The label lives in the gutter; the block lives in the
-     next column, so the two never physically overlap. */
-  transform: translateY(-50%);
-}
-
-.sui-week-calendar__column {
-  height: var(--sui-wc-cal-h);
-  position: relative;
-  border-right: 1px solid var(--sui-border);
-  /* Match the gutter so blocks line up with the hour marks. */
-  padding-top: 0;
-}
-
-.sui-week-calendar__hour-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  border-top: 1px solid var(--sui-border);
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-.sui-week-calendar__block {
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.sui-week-calendar__block--highlight {
-  box-shadow:
-    0 0 0 2px var(--sui-accent),
-    0 0 18px 2px rgba(var(--sui-accent-rgb), 0.45);
-  border-radius: calc(4px * var(--sui-corner-scale, 1));
-}
 /* ── CashflowChart ── */
 
 .rc-cashflow-container {
@@ -26133,6 +26664,20 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+/* Time runs down (layout law): a box taller than it is wide, unless the parent
+   states a height. */
+.rc-cashflow-container--down {
+  flex-basis: 0%;
+  min-width: 0;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+.rc-cashflow-container--down > .rc-cashflow {
+  position: absolute;
+  inset: 0;
+}
 /* WorkProgressCard — status-aware work card with a derived progress bar.
    The outer card chrome (background + 1px border) is delegated to the Surface
    primitive; padding (8px 12px) and radius (6px) are supplied inline at the
@@ -26154,7 +26699,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   color: var(--sui-text, #e6ecf5);
 }
 .sui-wpc[data-status="CLOSED"] {
-  opacity: 0.55;
+  opacity: var(--sui-wpc-closed-opacity, 0.55);
 }
 
 /* Header row's flex/spread/baseline arrangement is composed from the
@@ -26168,7 +26713,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-wpc .sui-wpc__claimed {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -26194,7 +26739,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
 }
 .sui-wpc .sui-wpc__subtitle {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--sui-text-quiet, rgba(255, 255, 255, 0.55));
   margin-top: 2px;
 }
 
@@ -26678,6 +27223,11 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   opacity: 0.7;
 }
 
+/* Time runs down: the columns stretch the lanes, never the strokes. */
+.sui-lane-chart--down * {
+  vector-effect: non-scaling-stroke;
+}
+
 /* 3.1. src/themes/default.css, scoped to data-theme="default" */
 
 :root:where([data-theme="default"], :not([data-theme])) {
@@ -26891,6 +27441,25 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   --sui-panel-bg: var(--sui-bg-secondary);
   --sui-panel-radius: 8px;
   --sui-panel-border-width: 1px;
+  --sui-panel-glow: initial;
+  --sui-stack-bg: initial;
+  --sui-card-radius: initial;
+  --sui-card-line: initial;
+  --sui-card-bg: initial;
+  --sui-card-pad: initial;
+  --sui-item-radius: initial;
+  --sui-item-line: initial;
+  --sui-item-bg: initial;
+  --sui-item-glow: initial;
+  --sui-item-edge: initial;
+  --sui-selected-bg: initial;
+  --sui-selected-line: initial;
+  --sui-overlay-bg: initial;
+  --sui-overlay-line: initial;
+  --sui-field-radius: initial;
+  --sui-badge-radius: initial;
+  --sui-small-frame-radius: initial;
+  --sui-small-chip-radius: initial;
   --sui-panel-scope-share: 0%;
   --sui-tile-bg: rgba(var(--sui-accent-rgb), 0.05);
   --sui-tile-radius: 6px;
@@ -26919,6 +27488,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   --sui-chart-focus-dash: initial;
   --sui-chart-context-dash: initial;
   --sui-table-radius: initial;
+  --sui-table-line: initial;
   --sui-table-clip: initial;
   --sui-table-clip-top: initial;
   --sui-table-clip-bottom: initial;
@@ -27948,6 +28518,25 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   --sui-panel-bg: var(--sui-bg-secondary);
   --sui-panel-radius: 0px;
   --sui-panel-border-width: 1px;
+  --sui-panel-glow: initial;
+  --sui-stack-bg: initial;
+  --sui-card-radius: initial;
+  --sui-card-line: initial;
+  --sui-card-bg: initial;
+  --sui-card-pad: initial;
+  --sui-item-radius: initial;
+  --sui-item-line: initial;
+  --sui-item-bg: initial;
+  --sui-item-glow: initial;
+  --sui-item-edge: initial;
+  --sui-selected-bg: initial;
+  --sui-selected-line: initial;
+  --sui-overlay-bg: initial;
+  --sui-overlay-line: initial;
+  --sui-field-radius: initial;
+  --sui-badge-radius: initial;
+  --sui-small-frame-radius: initial;
+  --sui-small-chip-radius: initial;
   --sui-panel-scope-share: 0%;
   --sui-tile-bg: rgba(var(--sui-accent-rgb), 0.05);
   --sui-tile-radius: 0px;
@@ -27976,6 +28565,7 @@ polyline.sui-cashflow-scrub-chart__line--floor {
   --sui-chart-focus-dash: initial;
   --sui-chart-context-dash: initial;
   --sui-table-radius: initial;
+  --sui-table-line: initial;
   --sui-table-clip: initial;
   --sui-table-clip-top: initial;
   --sui-table-clip-bottom: initial;
@@ -28242,6 +28832,25 @@ html:where([data-theme="colorblind"])[data-colorblind="true"] {
   --sui-segment-chip-radius: calc(var(--sui-radius-md, 8px) - 2px);
   --sui-panel-bg: var(--sui-bg-secondary);
   --sui-panel-border-width: 1px;
+  --sui-panel-glow: initial;
+  --sui-stack-bg: initial;
+  --sui-card-radius: initial;
+  --sui-card-line: initial;
+  --sui-card-bg: initial;
+  --sui-card-pad: initial;
+  --sui-item-radius: initial;
+  --sui-item-line: initial;
+  --sui-item-bg: initial;
+  --sui-item-glow: initial;
+  --sui-item-edge: initial;
+  --sui-selected-bg: initial;
+  --sui-selected-line: initial;
+  --sui-overlay-bg: initial;
+  --sui-overlay-line: initial;
+  --sui-field-radius: initial;
+  --sui-badge-radius: initial;
+  --sui-small-frame-radius: initial;
+  --sui-small-chip-radius: initial;
   --sui-panel-scope-share: 0%;
   --sui-tile-bg: rgba(var(--sui-accent-rgb), 0.05);
   --sui-tile-border-width: 1px;
@@ -28267,6 +28876,7 @@ html:where([data-theme="colorblind"])[data-colorblind="true"] {
   --sui-chart-focus-dash: initial;
   --sui-chart-context-dash: initial;
   --sui-table-radius: initial;
+  --sui-table-line: initial;
   --sui-table-clip: initial;
   --sui-table-clip-top: initial;
   --sui-table-clip-bottom: initial;
@@ -28338,54 +28948,82 @@ html:where([data-theme="m3-light"]) {
 :root:where([data-theme="m3-light"]) {
   
   
-  --sui-primary: #65558f;
+  --sui-primary: #2d628b;
   --sui-on-primary: #ffffff;
-  --sui-primary-container: #e9ddff;
-  --sui-on-primary-container: #4d3d75;
-  --sui-inverse-primary: #cfbdfe;
-  --sui-secondary: #625b71;
+  --sui-primary-container: #cde5ff;
+  --sui-on-primary-container: #094a72;
+  --sui-inverse-primary: #99ccfa;
+  --sui-secondary: #51606f;
   --sui-on-secondary: #ffffff;
-  --sui-secondary-container: #e8def8;
-  --sui-on-secondary-container: #4a4458;
-  --sui-tertiary: #7e5260;
+  --sui-secondary-container: #d4e4f6;
+  --sui-on-secondary-container: #394857;
+  --sui-tertiary: #67587a;
   --sui-on-tertiary: #ffffff;
-  --sui-tertiary-container: #ffd9e3;
-  --sui-on-tertiary-container: #633b48;
+  --sui-tertiary-container: #eddcff;
+  --sui-on-tertiary-container: #4f4061;
   --sui-error: #ba1a1a;
   --sui-on-error: #ffffff;
   --sui-error-container: #ffdad6;
   --sui-on-error-container: #93000a;
-  --sui-background: #fdf7ff;
-  --sui-on-background: #1d1b20;
-  --sui-surface: #fdf7ff;
-  --sui-on-surface: #1d1b20;
-  --sui-surface-variant: #e7e0eb;
-  --sui-on-surface-variant: #49454e;
-  --sui-surface-dim: #ded8e0;
-  --sui-surface-bright: #fdf7ff;
+  --sui-background: #f7f9ff;
+  --sui-on-background: #181c20;
+  --sui-surface: #f7f9ff;
+  --sui-on-surface: #181c20;
+  --sui-surface-variant: #dee3eb;
+  --sui-on-surface-variant: #42474e;
+  --sui-surface-dim: #d7dadf;
+  --sui-surface-bright: #f7f9ff;
   --sui-surface-container-lowest: #ffffff;
-  --sui-surface-container-low: #f8f2fa;
-  --sui-surface-container: #f2ecf4;
-  --sui-surface-container-high: #ece6ee;
-  --sui-surface-container-highest: #e6e0e9;
-  --sui-inverse-surface: #322f35;
-  --sui-inverse-on-surface: #f5eff7;
-  --sui-outline: #7a757f;
-  --sui-outline-variant: #cac4cf;
+  --sui-surface-container-low: #f1f4f9;
+  --sui-surface-container: #ebeef3;
+  --sui-surface-container-high: #e6e8ee;
+  --sui-surface-container-highest: #e0e2e8;
+  --sui-inverse-surface: #2d3135;
+  --sui-inverse-on-surface: #eef1f6;
+  --sui-outline: #72787e;
+  --sui-outline-variant: #c2c7ce;
   --sui-shadow: #000000;
   --sui-scrim: #000000;
-  --sui-surface-tint: #65558f;
+  --sui-surface-tint: #2d628b;
 
   
   --sui-radius-xs: 4px;
   --sui-radius-sm: 8px;
-  --sui-radius-md: 12px;
-  --sui-radius-lg: 16px;
-  --sui-radius-xl: 28px;
+  --sui-radius-md: 20px;
+  --sui-radius-lg: 20px;
+  --sui-radius-xl: 20px;
   --sui-radius-full: 9999px;
 
   
   
+  --sui-card-line: transparent;
+  --sui-item-line: transparent;
+  --sui-table-line: transparent;
+  --sui-overlay-line: transparent;
+  --sui-card-radius: 20px;
+  --sui-card-pad: 12px;
+  --sui-panel-radius: 20px;
+  --sui-tray-radius: 20px;
+  --sui-table-radius: 20px;
+  --sui-table-clip: inset(0 round 20px);
+  --sui-table-clip-top: inset(0 round 20px 20px 0 0);
+  --sui-table-clip-bottom: inset(0 round 0 0 20px 20px);
+  --sui-item-radius: 8px;
+  --sui-tile-radius: 8px;
+  --sui-btn-radius: var(--sui-radius-full);
+  --sui-nav-radius: var(--sui-radius-full);
+  --sui-tab-radius: var(--sui-radius-full);
+  --sui-tab-foot-radius: var(--sui-radius-full);
+  --sui-field-radius: var(--sui-radius-full);
+  --sui-badge-radius: var(--sui-radius-full);
+  --sui-small-frame-radius: var(--sui-radius-full);
+  --sui-small-chip-radius: var(--sui-radius-full);
+  --sui-segment-radius: var(--sui-radius-full);
+  --sui-segment-end-corner: var(--sui-radius-full);
+  --sui-segment-corner: var(--sui-radius-full);
+  --sui-segment-chip-frame-radius: var(--sui-radius-full);
+  --sui-segment-chip-end-radius: var(--sui-radius-full);
+  --sui-segment-chip-radius: var(--sui-radius-full);
   --sui-corner-scale: 1;
   --sui-cut-shape: initial;
   --sui-panel-cut: initial;
@@ -28415,49 +29053,45 @@ html:where([data-theme="m3-light"]) {
   --sui-btn-bg: transparent;
   --sui-btn-border: var(--sui-outline);
   --sui-btn-ink: var(--sui-primary);
-  --sui-btn-radius: var(--sui-radius-full);
   --sui-btn-weight: 600;
-  --sui-nav-radius: var(--sui-radius-full);
   --sui-nav-line: 0px;
   --sui-nav-weight: 600;
   --sui-nav-active-bg: var(--sui-secondary-container);
   --sui-nav-active-ink: var(--sui-on-secondary-container);
-  --sui-segment-radius: var(--sui-radius-md);
   --sui-segment-outline: var(--sui-border);
   --sui-segment-seam: transparent;
   --sui-segment-ridge: transparent;
   --sui-segment-selected-bg: var(--sui-accent-fill, var(--sui-accent));
   --sui-segment-selected-ink: var(--sui-on-accent);
   --sui-segment-mark: none;
-  --sui-segment-end-corner: var(--sui-radius-sm);
-  --sui-segment-corner: var(--sui-radius-sm);
   --sui-segment-inset: 2px;
   --sui-segment-chip-bg: var(--sui-bg-deep);
   --sui-segment-chip-outline: var(--sui-border);
   --sui-segment-chip-seam: none;
-  --sui-segment-chip-frame-radius: var(--sui-radius-md);
-  --sui-segment-chip-end-radius: var(--sui-radius-sm);
-  --sui-segment-chip-radius: var(--sui-radius-sm);
   --sui-panel-bg: var(--sui-surface-container);
-  --sui-panel-radius: var(--sui-radius-xl);
-  --sui-panel-border-width: 0px;
+  --sui-panel-border-width: 1px;
+  --sui-panel-glow: none;
+  --sui-stack-bg: var(--sui-surface-container-highest);
+  --sui-card-bg: var(--sui-surface-container);
+  --sui-overlay-bg: var(--sui-surface-container-high);
+  --sui-item-bg: var(--sui-surface-container-high);
+  --sui-item-glow: none;
+  --sui-item-edge: transparent;
+  --sui-selected-bg: var(--sui-secondary-container);
+  --sui-selected-line: transparent;
   --sui-panel-scope-share: 7%;
   --sui-tile-bg: var(--sui-surface-container-lowest);
-  --sui-tile-radius: 20px;
   --sui-tile-border-width: 0px;
   --sui-label-transform: uppercase;
   --sui-label-tracking: 0.06em;
   --sui-display-weight: 800;
   --sui-display-stretch: 112%;
-  --sui-tab-radius: var(--sui-radius-full);
-  --sui-tab-foot-radius: var(--sui-radius-full);
   --sui-tab-height: 32px;
   --sui-tab-border-width: 0px;
   --sui-tab-line: 0px;
   --sui-tab-dot-radius: 50%;
   --sui-tab-scope-share: 18%;
   --sui-tab-scope-ground: var(--sui-surface);
-  --sui-tray-radius: var(--sui-radius-xl);
   --sui-tray-scope-share: 7%;
   --sui-tray-scope-ground: var(--sui-surface-container);
   --sui-gauge-lit-alpha: 0.55;
@@ -28468,10 +29102,6 @@ html:where([data-theme="m3-light"]) {
   --sui-chart-focus-line: 2px;
   --sui-chart-focus-dash: none;
   --sui-chart-context-dash: 3 2;
-  --sui-table-radius: var(--sui-radius-lg);
-  --sui-table-clip: inset(0 round var(--sui-radius-lg));
-  --sui-table-clip-top: inset(0 round var(--sui-radius-lg) var(--sui-radius-lg) 0 0);
-  --sui-table-clip-bottom: inset(0 round 0 0 var(--sui-radius-lg) var(--sui-radius-lg));
   --sui-table-ring: "";
   --sui-table-toolbar-foot: 1px;
   --sui-table-control-radius: var(--sui-radius-sm);
@@ -28503,8 +29133,8 @@ html:where([data-theme="m3-light"]) {
   
   
   --sui-accent: var(--sui-primary);
-  --sui-accent-rgb: 101, 85, 143;
-  --sui-accent-dim: #594982;
+  --sui-accent-rgb: 45, 98, 139;
+  --sui-accent-dim: #1d567e;
   --sui-on-accent: var(--sui-on-primary);
   --sui-danger: var(--sui-error);
   --sui-danger-rgb: 186, 26, 26;
@@ -28513,12 +29143,12 @@ html:where([data-theme="m3-light"]) {
   
   --sui-success: #006d43;
   --sui-success-rgb: 0, 109, 67;
-  --sui-warning: #914c00;
-  --sui-warning-rgb: 145, 76, 0;
+  --sui-warning: #775a00;
+  --sui-warning-rgb: 119, 90, 0;
   --sui-on-warning: #ffffff;
   --sui-highlight: #00696c;
   --sui-highlight-rgb: 0, 105, 108;
-  --sui-change: #6b44c5;
+  --sui-change: #4d4dcd;
   --sui-on-change: #ffffff;
 
   
@@ -28542,6 +29172,36 @@ html:where([data-theme="m3-light"]) {
   --sui-category-4: var(--sui-series-3);
   --sui-category-5: var(--sui-series-4);
   --sui-category-6: var(--sui-text-muted);
+
+  
+  
+  --sui-swimlane-text: var(--sui-on-surface);
+  --sui-swimlane-text-soft: var(--sui-on-surface-variant);
+  --sui-swimlane-line: var(--sui-outline);
+  --sui-swimlane-fill: var(--sui-surface-container-low);
+  --sui-swimlane-raised: var(--sui-surface-container-high);
+
+  
+  
+  --sui-text: var(--sui-text-primary);
+  --sui-text-quiet: var(--sui-text-muted);
+  --sui-chart-title-color: var(--sui-text-primary);
+  --sui-bg: var(--sui-bg-primary);
+  --sui-bg-inset: var(--sui-bg-tertiary);
+  --sui-bg-hover: rgba(127, 127, 127, 0.08);
+  --sui-border-subtle: var(--sui-border);
+  --sui-border-strong: var(--sui-border-bright);
+  --sui-color-accent: var(--sui-accent);
+  --sui-color-on-accent: var(--sui-on-accent);
+  --sui-info: var(--sui-series-1);
+  --status-info: var(--sui-info);
+  --sui-trend-up: var(--sui-success);
+  --sui-trend-down: var(--sui-danger);
+  --sui-trend-flat: var(--sui-text-muted);
+  --sui-cashflow-marker: var(--sui-warning);
+  --sui-scrub-chart-window-stroke: var(--sui-accent);
+  --sui-chart-edge-share: 90%;
+  --sui-wpc-closed-opacity: 0.8;
 
   
   
@@ -28573,10 +29233,10 @@ html:where([data-theme="m3-light"]) {
   --chart-violation-band: rgba(186, 26, 26, 0.12);
   --chart-violation-band-border: rgba(186, 26, 26, 0.4);
   --chart-threshold: var(--sui-error);
-  --chart-warmup: rgba(122, 117, 127, 0.14);
-  --chart-warmup-border: rgba(122, 117, 127, 0.35);
-  --chart-shutdown: rgba(122, 117, 127, 0.14);
-  --chart-shutdown-border: rgba(122, 117, 127, 0.35);
+  --chart-warmup: rgba(114, 120, 126, 0.14);
+  --chart-warmup-border: rgba(114, 120, 126, 0.35);
+  --chart-shutdown: rgba(114, 120, 126, 0.14);
+  --chart-shutdown-border: rgba(114, 120, 126, 0.35);
   --chart-series-1: var(--sui-series-1);
   --chart-series-2: var(--sui-series-2);
   --chart-series-3: var(--sui-series-3);
@@ -28649,54 +29309,82 @@ html:where([data-theme="m3-dark"]) {
 :root:where([data-theme="m3-dark"]) {
   
   
-  --sui-primary: #cfbdfe;
-  --sui-on-primary: #36275d;
-  --sui-primary-container: #4d3d75;
-  --sui-on-primary-container: #e9ddff;
-  --sui-inverse-primary: #65558f;
-  --sui-secondary: #cbc2db;
-  --sui-on-secondary: #332d41;
-  --sui-secondary-container: #4a4458;
-  --sui-on-secondary-container: #e8def8;
-  --sui-tertiary: #efb8c8;
-  --sui-on-tertiary: #4a2532;
-  --sui-tertiary-container: #633b48;
-  --sui-on-tertiary-container: #ffd9e3;
+  --sui-primary: #99ccfa;
+  --sui-on-primary: #003352;
+  --sui-primary-container: #094a72;
+  --sui-on-primary-container: #cde5ff;
+  --sui-inverse-primary: #2d628b;
+  --sui-secondary: #b8c8da;
+  --sui-on-secondary: #233240;
+  --sui-secondary-container: #394857;
+  --sui-on-secondary-container: #d4e4f6;
+  --sui-tertiary: #d2bfe7;
+  --sui-on-tertiary: #382a4a;
+  --sui-tertiary-container: #4f4061;
+  --sui-on-tertiary-container: #eddcff;
   --sui-error: #ffb4ab;
   --sui-on-error: #690005;
   --sui-error-container: #93000a;
   --sui-on-error-container: #ffdad6;
-  --sui-background: #141218;
-  --sui-on-background: #e6e0e9;
-  --sui-surface: #141218;
-  --sui-on-surface: #e6e0e9;
-  --sui-surface-variant: #49454e;
-  --sui-on-surface-variant: #cac4cf;
-  --sui-surface-dim: #141218;
-  --sui-surface-bright: #3b383e;
-  --sui-surface-container-lowest: #0f0d13;
-  --sui-surface-container-low: #1d1b20;
-  --sui-surface-container: #211f24;
-  --sui-surface-container-high: #2b292f;
-  --sui-surface-container-highest: #36343a;
-  --sui-inverse-surface: #e6e0e9;
-  --sui-inverse-on-surface: #322f35;
-  --sui-outline: #948f99;
-  --sui-outline-variant: #49454e;
+  --sui-background: #101418;
+  --sui-on-background: #e0e2e8;
+  --sui-surface: #101418;
+  --sui-on-surface: #e0e2e8;
+  --sui-surface-variant: #42474e;
+  --sui-on-surface-variant: #c2c7ce;
+  --sui-surface-dim: #101418;
+  --sui-surface-bright: #36393e;
+  --sui-surface-container-lowest: #0b0f12;
+  --sui-surface-container-low: #181c20;
+  --sui-surface-container: #1c2024;
+  --sui-surface-container-high: #272a2e;
+  --sui-surface-container-highest: #313539;
+  --sui-inverse-surface: #e0e2e8;
+  --sui-inverse-on-surface: #2d3135;
+  --sui-outline: #8c9198;
+  --sui-outline-variant: #42474e;
   --sui-shadow: #000000;
   --sui-scrim: #000000;
-  --sui-surface-tint: #cfbdfe;
+  --sui-surface-tint: #99ccfa;
 
   
   --sui-radius-xs: 4px;
   --sui-radius-sm: 8px;
-  --sui-radius-md: 12px;
-  --sui-radius-lg: 16px;
-  --sui-radius-xl: 28px;
+  --sui-radius-md: 20px;
+  --sui-radius-lg: 20px;
+  --sui-radius-xl: 20px;
   --sui-radius-full: 9999px;
 
   
   
+  --sui-card-line: transparent;
+  --sui-item-line: transparent;
+  --sui-table-line: transparent;
+  --sui-overlay-line: transparent;
+  --sui-card-radius: 20px;
+  --sui-card-pad: 12px;
+  --sui-panel-radius: 20px;
+  --sui-tray-radius: 20px;
+  --sui-table-radius: 20px;
+  --sui-table-clip: inset(0 round 20px);
+  --sui-table-clip-top: inset(0 round 20px 20px 0 0);
+  --sui-table-clip-bottom: inset(0 round 0 0 20px 20px);
+  --sui-item-radius: 8px;
+  --sui-tile-radius: 8px;
+  --sui-btn-radius: var(--sui-radius-full);
+  --sui-nav-radius: var(--sui-radius-full);
+  --sui-tab-radius: var(--sui-radius-full);
+  --sui-tab-foot-radius: var(--sui-radius-full);
+  --sui-field-radius: var(--sui-radius-full);
+  --sui-badge-radius: var(--sui-radius-full);
+  --sui-small-frame-radius: var(--sui-radius-full);
+  --sui-small-chip-radius: var(--sui-radius-full);
+  --sui-segment-radius: var(--sui-radius-full);
+  --sui-segment-end-corner: var(--sui-radius-full);
+  --sui-segment-corner: var(--sui-radius-full);
+  --sui-segment-chip-frame-radius: var(--sui-radius-full);
+  --sui-segment-chip-end-radius: var(--sui-radius-full);
+  --sui-segment-chip-radius: var(--sui-radius-full);
   --sui-corner-scale: 1;
   --sui-cut-shape: initial;
   --sui-panel-cut: initial;
@@ -28726,49 +29414,45 @@ html:where([data-theme="m3-dark"]) {
   --sui-btn-bg: transparent;
   --sui-btn-border: var(--sui-outline);
   --sui-btn-ink: var(--sui-primary);
-  --sui-btn-radius: var(--sui-radius-full);
   --sui-btn-weight: 600;
-  --sui-nav-radius: var(--sui-radius-full);
   --sui-nav-line: 0px;
   --sui-nav-weight: 600;
   --sui-nav-active-bg: var(--sui-secondary-container);
   --sui-nav-active-ink: var(--sui-on-secondary-container);
-  --sui-segment-radius: var(--sui-radius-md);
   --sui-segment-outline: var(--sui-border);
   --sui-segment-seam: transparent;
   --sui-segment-ridge: transparent;
   --sui-segment-selected-bg: var(--sui-accent-fill, var(--sui-accent));
   --sui-segment-selected-ink: var(--sui-on-accent);
   --sui-segment-mark: none;
-  --sui-segment-end-corner: var(--sui-radius-sm);
-  --sui-segment-corner: var(--sui-radius-sm);
   --sui-segment-inset: 2px;
   --sui-segment-chip-bg: var(--sui-bg-deep);
   --sui-segment-chip-outline: var(--sui-border);
   --sui-segment-chip-seam: none;
-  --sui-segment-chip-frame-radius: var(--sui-radius-md);
-  --sui-segment-chip-end-radius: var(--sui-radius-sm);
-  --sui-segment-chip-radius: var(--sui-radius-sm);
   --sui-panel-bg: var(--sui-surface-container);
-  --sui-panel-radius: var(--sui-radius-xl);
-  --sui-panel-border-width: 0px;
+  --sui-panel-border-width: 1px;
+  --sui-panel-glow: none;
+  --sui-stack-bg: var(--sui-surface-container-highest);
+  --sui-card-bg: var(--sui-surface-container);
+  --sui-overlay-bg: var(--sui-surface-container-high);
+  --sui-item-bg: var(--sui-surface-container-high);
+  --sui-item-glow: none;
+  --sui-item-edge: transparent;
+  --sui-selected-bg: var(--sui-secondary-container);
+  --sui-selected-line: transparent;
   --sui-panel-scope-share: 7%;
   --sui-tile-bg: var(--sui-surface-container-lowest);
-  --sui-tile-radius: 20px;
   --sui-tile-border-width: 0px;
   --sui-label-transform: uppercase;
   --sui-label-tracking: 0.06em;
   --sui-display-weight: 800;
   --sui-display-stretch: 112%;
-  --sui-tab-radius: var(--sui-radius-full);
-  --sui-tab-foot-radius: var(--sui-radius-full);
   --sui-tab-height: 32px;
   --sui-tab-border-width: 0px;
   --sui-tab-line: 0px;
   --sui-tab-dot-radius: 50%;
   --sui-tab-scope-share: 18%;
   --sui-tab-scope-ground: var(--sui-surface);
-  --sui-tray-radius: var(--sui-radius-xl);
   --sui-tray-scope-share: 7%;
   --sui-tray-scope-ground: var(--sui-surface-container);
   --sui-gauge-lit-alpha: 0.55;
@@ -28779,10 +29463,6 @@ html:where([data-theme="m3-dark"]) {
   --sui-chart-focus-line: 2px;
   --sui-chart-focus-dash: none;
   --sui-chart-context-dash: 3 2;
-  --sui-table-radius: var(--sui-radius-lg);
-  --sui-table-clip: inset(0 round var(--sui-radius-lg));
-  --sui-table-clip-top: inset(0 round var(--sui-radius-lg) var(--sui-radius-lg) 0 0);
-  --sui-table-clip-bottom: inset(0 round 0 0 var(--sui-radius-lg) var(--sui-radius-lg));
   --sui-table-ring: "";
   --sui-table-toolbar-foot: 1px;
   --sui-table-control-radius: var(--sui-radius-sm);
@@ -28814,8 +29494,8 @@ html:where([data-theme="m3-dark"]) {
   
   
   --sui-accent: var(--sui-primary);
-  --sui-accent-rgb: 207, 189, 254;
-  --sui-accent-dim: #dccdff;
+  --sui-accent-rgb: 153, 204, 250;
+  --sui-accent-dim: #b2d9ff;
   --sui-on-accent: var(--sui-on-primary);
   --sui-danger: var(--sui-error);
   --sui-danger-rgb: 255, 180, 171;
@@ -28824,13 +29504,13 @@ html:where([data-theme="m3-dark"]) {
   
   --sui-success: #76daa1;
   --sui-success-rgb: 118, 218, 161;
-  --sui-warning: #ffb77f;
-  --sui-warning-rgb: 255, 183, 127;
-  --sui-on-warning: #4e2600;
+  --sui-warning: #f4bf2a;
+  --sui-warning-rgb: 244, 191, 42;
+  --sui-on-warning: #3f2e00;
   --sui-highlight: #72d6da;
   --sui-highlight-rgb: 114, 214, 218;
-  --sui-change: #d0bcff;
-  --sui-on-change: #3b0091;
+  --sui-change: #c1c1ff;
+  --sui-on-change: #190ca0;
 
   
   
@@ -28882,10 +29562,10 @@ html:where([data-theme="m3-dark"]) {
   --chart-violation-band: rgba(255, 180, 171, 0.12);
   --chart-violation-band-border: rgba(255, 180, 171, 0.4);
   --chart-threshold: var(--sui-error);
-  --chart-warmup: rgba(148, 143, 153, 0.14);
-  --chart-warmup-border: rgba(148, 143, 153, 0.35);
-  --chart-shutdown: rgba(148, 143, 153, 0.14);
-  --chart-shutdown-border: rgba(148, 143, 153, 0.35);
+  --chart-warmup: rgba(140, 145, 152, 0.14);
+  --chart-warmup-border: rgba(140, 145, 152, 0.35);
+  --chart-shutdown: rgba(140, 145, 152, 0.14);
+  --chart-shutdown-border: rgba(140, 145, 152, 0.35);
   --chart-series-1: var(--sui-series-1);
   --chart-series-2: var(--sui-series-2);
   --chart-series-3: var(--sui-series-3);

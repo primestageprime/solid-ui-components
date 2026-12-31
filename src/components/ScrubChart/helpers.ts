@@ -82,6 +82,9 @@ export const Y_LABEL_HALF_HEIGHT = 6;
 export const defaultYTickCount = (plotHeight: number): number =>
   Math.max(2, Math.ceil(plotHeight / Y_TICK_PITCH));
 
+/** Room one value label needs when time runs down and they stand side by side. */
+export const DOWN_Y_TICK_PITCH = 52;
+
 /** Pixel gap from `plotBottom` down to an x tick label's `y`. Keep it in step
  *  with <ScrubChartAxes>, which draws the label at that y. */
 export const X_LABEL_BASELINE_GAP = 6;

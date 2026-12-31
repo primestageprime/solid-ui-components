@@ -23,6 +23,7 @@ import {
   type PlotLockOptions,
   createPlotLock,
 } from "../Chart/plotLock";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { FillColumn, HalfFillColumn } from "../Layout/variants";
 import { StackedChartFrame } from "../StackedChartFrame/variants";
 
@@ -40,11 +41,14 @@ export interface TimeChartStackProps {
   charts: readonly TimeChart[];
   /** The lock's options (`labels: "shared"`). Presentational: curried. */
   lock?: PlotLockOptions;
+  /** Which way every chart runs time. Default: each follows the layout law. */
+  direction?: TimeDirection;
 }
 
 /** Time charts stacked in equal shares of the height, all on one plot lock. */
 export const TimeChartStack: Component<TimeChartStackProps> = (props) => {
   const lock = createPlotLock(props.lock);
+  if (props.direction !== undefined) lock.askDirection(props.direction);
   return (
     <FillColumn>
       <For each={props.charts}>

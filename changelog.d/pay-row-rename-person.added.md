@@ -1,0 +1,1 @@
+- **Pay rows**: `onRenamePerson` makes each name under a role a button, and `personEditor` with the new `RowPersonField` renames it in place, as a role's own name does.

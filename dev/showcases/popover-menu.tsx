@@ -20,6 +20,19 @@ export const PopoverMenuShowcase: Component = () => {
         id type.
       </p>
       <div class="example-group">
+        <h3>Icon buttons on one line — items with iconOnly in one group</h3>
+        <PopoverMenu
+          trigger={<span>View</span>}
+          items={[
+            { id: "list", label: "List", icon: "menu", iconOnly: true, group: "Layout", active: true },
+            { id: "grid", label: "Grid", icon: "grid", iconOnly: true, group: "Layout", active: false },
+            { id: "table", label: "Table", icon: "table", iconOnly: true, group: "Layout", active: false },
+          ]}
+          onSelect={() => {}}
+        />
+      </div>
+
+      <div class="example-group">
         <Row gap="sm" align="center">
           <PopoverMenu
             trigger={<span>Actions ▾</span>}

@@ -8,10 +8,16 @@
 // and paragraph breaks; plus links (http/https/relative), images (relative or
 // an allowed origin), GFM tables, fenced code and ~~strikethrough~~. Source is
 // escaped first, so raw HTML is always text. Extracted from the inline SimpleMarkdown in
-// dside-ui DesignView.
+// dside-ui DesignView. `copyCode` puts a copy button on fenced blocks and inline commands.
 // ============================================
 import type { Component } from "solid-js";
-import { mergeProps } from "../../internal/solid-compat";
+import { mergeProps, ownedRef } from "../../internal/solid-compat";
+import {
+  COPY_GLYPHS,
+  copySnippet,
+  isInlineCommand,
+} from "../../internal/copyCode";
+import { stacksToCards } from "../Table/cards";
 import "./Markdown.css";
 
 export interface MarkdownProps {
@@ -22,11 +28,17 @@ export interface MarkdownProps {
    * an absolute one from any other origin stays as text. Default: none.
    */
   imageOrigins?: readonly string[];
+  /** A copy button on every fenced block and every inline code span that has a space. Default off. */
+  copyCode?: boolean;
 }
 
 export interface MarkdownOptions {
   imageOrigins?: readonly string[];
+  copyCode?: boolean;
 }
+
+const copyButton = (cls = ""): string =>
+  `<button type="button" class="sui-copy${cls}" aria-label="Copy">${COPY_GLYPHS}</button>`;
 
 const escapeHtml = (s: string): string =>
   s
@@ -85,7 +97,11 @@ function renderInline(s: string, opts: MarkdownOptions = {}): string {
   let out = escapeHtml(s.replace(/\uE000/g, ""));
   // Code spans first: nothing inside them is Markdown.
   out = out.replace(/`([^`]+)`/g, (_m, code: string) =>
-    keep(`<code>${code}</code>`),
+    keep(
+      opts.copyCode && isInlineCommand(code)
+        ? `<code>${code}</code>${copyButton(" sui-copy--inline")}`
+        : `<code>${code}</code>`,
+    ),
   );
   // Images, then links: `![alt](src "title")` / `[text](href "title")`. A refused URL leaves the source as text.
   out = out.replace(
@@ -147,21 +163,35 @@ const alignOf = (cell: string): Align => {
   return l && r ? "center" : r ? "right" : l ? "left" : null;
 };
 
+/** A header cell's words, for the label beside a value on a card. Already escaped. */
+const labelOf = (cell: string): string =>
+  renderInline(cell).replace(/<[^>]*>/g, "");
+
 function renderTable(rows: string[], opts: MarkdownOptions): string {
   const aligns: Align[] = [];
   for (const c of cellsOf(rows[1] ?? "")) aligns.push(alignOf(c));
+  const head = cellsOf(rows[0] ?? "");
+  // Three columns or more draw as cards on a phone held upright (Markdown.css).
+  const cards = stacksToCards(aligns.length) && rows.length > 2;
+  const cardAttr = (i: number): string => {
+    if (!cards) return "";
+    if (i === 0) return ' data-card="title"';
+    const label = labelOf(head[i] ?? "");
+    return label ? ` data-label="${label}"` : "";
+  };
   const row = (line: string, tag: "th" | "td"): string => {
     const cells = cellsOf(line);
     let html = "<tr>";
     for (let i = 0; i < aligns.length; i++) {
       const a = aligns[i];
-      html += `<${tag}${a ? ` data-align="${a}"` : ""}>${renderInline(cells[i] ?? "", opts)}</${tag}>`;
+      const attrs = `${a ? ` data-align="${a}"` : ""}${tag === "td" ? cardAttr(i) : ""}`;
+      html += `<${tag}${attrs}>${renderInline(cells[i] ?? "", opts)}</${tag}>`;
     }
     return `${html}</tr>`;
   };
   let body = "";
   for (let i = 2; i < rows.length; i++) body += row(rows[i] ?? "", "td");
-  return `<table><thead>${row(rows[0] ?? "", "th")}</thead>${body ? `<tbody>${body}</tbody>` : ""}</table>`;
+  return `<table${cards ? ' class="sui-markdown__cards"' : ""}><thead>${row(rows[0] ?? "", "th")}</thead>${body ? `<tbody>${body}</tbody>` : ""}</table>`;
 }
 
 export function renderMarkdownHtml(
@@ -199,7 +229,12 @@ export function renderMarkdownHtml(
         code += `${escapeHtml(next)}\n`;
       }
       const cls = /^[\w+#.-]+$/.test(lang) ? ` class="language-${lang}"` : "";
-      out.push(`<pre><code${cls}>${code}</code></pre>`);
+      const pre = `<pre><code${cls}>${code}</code></pre>`;
+      out.push(
+        opts.copyCode
+          ? `<div class="sui-copy-block">${pre}${copyButton()}</div>`
+          : pre,
+      );
       continue;
     }
     // A GFM table: a pipe row followed by a separator row, then every pipe row after it.
@@ -255,11 +290,21 @@ export const Markdown: Component<MarkdownProps> = (props) => {
     if (props.class) c.push(props.class);
     return c.join(" ");
   };
+  // One delegated handler: the buttons live in innerHTML. The code is the element just before the button.
+  const onClick = (e: MouseEvent) => {
+    const button = (e.target as Element).closest<HTMLElement>("button.sui-copy");
+    if (!button) return;
+    e.preventDefault();
+    e.stopPropagation();
+    copySnippet(button, button.previousElementSibling?.textContent ?? "");
+  };
   return (
     <div
       class={cls()}
+      ref={ownedRef((el: HTMLDivElement) => el.addEventListener("click", onClick))}
       innerHTML={renderMarkdownHtml(props.source, {
         imageOrigins: props.imageOrigins,
+        copyCode: props.copyCode,
       })}
     />
   );

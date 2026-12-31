@@ -28,7 +28,7 @@
   height: 32px;
   background: var(--sui-bg-elevated);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   transition:
     border-color 120ms ease,
     box-shadow 120ms ease;
@@ -40,6 +40,8 @@
 }
 
 .sui-combobox__control--multi {
+  /* It holds rows of chips, so it is a box and not a pill. */
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
@@ -83,7 +85,7 @@
   padding: 4px;
   color: var(--sui-text-secondary);
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
   transition:
     color 120ms ease,
     background 120ms ease;
@@ -120,7 +122,7 @@
   padding: 6px;
   background: var(--sui-bg-secondary, rgba(13, 26, 42, 0.8));
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
 }
 
 /* Spread arrangement composed from SpreadRow (gap 8=sm); only the type styling
@@ -146,7 +148,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
 }
 
 .sui-combobox__chips-clear:hover {
@@ -164,7 +166,7 @@
   padding: 2px 4px 2px 8px;
   background: rgba(var(--sui-accent-rgb, 0, 212, 255), 0.12);
   border: 1px solid var(--sui-border, rgba(var(--sui-accent-rgb), 0.3));
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-badge-radius, var(--sui-radius-sm, 0));
   font-size: 12px;
   color: var(--sui-text-primary);
   max-width: 100%;
@@ -198,7 +200,7 @@
   padding: 2px;
   color: var(--sui-text-secondary);
   cursor: pointer;
-  border-radius: var(--sui-radius-sm, 0);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 0));
 }
 
 .sui-combobox__chip-remove:hover {
@@ -218,9 +220,9 @@
   z-index: 1100;
   min-width: var(--kb-combobox-anchor-width, 200px);
   max-width: min(calc(100vw - 32px), 480px);
-  background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6));
-  border-radius: var(--sui-radius-sm, 0);
+  background: var(--sui-overlay-bg, var(--sui-bg-primary));
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright, rgba(var(--sui-accent-rgb), 0.6)));
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 0));
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
     0 0 20px rgba(var(--sui-accent-rgb, 0, 212, 255), 0.1);

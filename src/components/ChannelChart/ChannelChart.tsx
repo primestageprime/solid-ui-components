@@ -28,8 +28,12 @@
 // ============================================
 import { attrValue, mergeProps, onMount } from "../../internal/solid-compat";
 import { type Component, createMemo, Show } from "solid-js";
+import { Dynamic } from "@solidjs/web";
+import { DOWN_HOST_STYLE } from "../Chart/orientation";
 import { createSignal, onCleanup } from "../../internal/solid-compat";
 import { map } from "../../fn";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
 	AreaSeries,
@@ -45,7 +49,7 @@ import {
 	YAxis,
 } from "../Chart";
 import { MutedEmptyState } from "../Feedback";
-import { FillColumn, GrowFillBox, TightStack } from "../Layout";
+import { FillColumn, GrowFillBox, TightStack, createBox } from "../Layout";
 import { Legend } from "../Legend";
 import { BODY_LABEL_GAP, LABEL_ROW_HEIGHT } from "../Chart/labelPlacement";
 import { measureLabelWidth } from "../ScrubChart/helpers";
@@ -95,6 +99,9 @@ export interface ChannelChartLegend {
 }
 
 export interface ChannelChartProps {
+	/** Which way time runs. Unset: down on a phone (640px and under), right
+	 *  otherwise (the layout law). Down, the two plots stand side by side. */
+	direction?: TimeDirection;
 	/** One entry per period, in order. The x axis is the index. */
 	periods: readonly ChannelPeriod[];
 	/**
@@ -178,12 +185,34 @@ export const ChannelChart: Component<ChannelChartProps> = (raw) => {
 		}),
 	);
 
+	const direction = useTimeDirection(() => props.direction);
+	const down = () => direction() === "down";
 	const share = () => Math.min(0.8, Math.max(0.1, props.divergenceShare));
+	/* The two plots split the box along their value axis: its height, or its
+	   width when time runs down. */
+	const across = () => (down() ? box().width : box().height);
 	const topHeight = () =>
 		props.showDivergence
-			? Math.round(box().height * (1 - share()))
-			: box().height;
-	const bottomHeight = () => box().height - topHeight();
+			? Math.round(across() * (1 - share()))
+			: across();
+	const bottomHeight = () => across() - topHeight();
+	/* Time running down: the plots side by side, each its share of the width,
+	   in a box taller than it is wide. Both settings are curried. */
+	const DownPlots = createBox({
+		grow: true,
+		style: {
+			...DOWN_HOST_STYLE,
+			display: "grid",
+			"grid-template-columns": props.showDivergence
+				? `minmax(0, ${1 - share()}fr) minmax(0, ${share()}fr)`
+				: "minmax(0, 1fr)",
+			"grid-template-rows": "minmax(0, 1fr)",
+		},
+	});
+	const chartBox = (part: number) =>
+		down()
+			? { width: part, height: box().height }
+			: { width: box().width, height: part };
 
 	const tickValues = () => map((t: { i: number }) => t.i, model().xTicks);
 	const tickLabel = (i: number): string =>
@@ -228,14 +257,18 @@ export const ChannelChart: Component<ChannelChartProps> = (raw) => {
 	};
 	const xPerPx = () => {
 		const m = model();
-		const inner = Math.max(1, box().width - m.margin.left - m.margin.right);
+		const along = down() ? box().height : box().width;
+		const inner = Math.max(1, along - m.margin.left - m.margin.right);
 		return (m.xDomain[1] - m.xDomain[0]) / inner;
 	};
 	/* A zero bar is a flat tick ZERO_TICK_HALF_PX*2 px tall. */
 	const halfTick = () => yPerPx() * ZERO_TICK_HALF_PX;
 	/* A bar label's anchor, so the body rung centres it over the bar's end. */
 	const barAnchor = (b: ChannelBar) =>
-		barLabelAnchor(
+		down()
+			? // Down, the ladder seats a label beside the bar's end on the screen.
+				{ x: b.i, y: b.diff }
+			: barLabelAnchor(
 			b,
 			measureLabelWidth(b.label),
 			LABEL_ROW_HEIGHT,
@@ -273,10 +306,11 @@ export const ChannelChart: Component<ChannelChartProps> = (raw) => {
 				when={props.periods.length > 0}
 				fallback={<MutedEmptyState message={props.emptyMessage} />}
 			>
-				<GrowFillBox ref={frame}>
+				<Dynamic component={down() ? DownPlots : GrowFillBox} ref={frame}>
 					<Chart
-						width={box().width}
-						height={topHeight()}
+						direction={direction()}
+						fill={down()}
+						{...chartBox(topHeight())}
 						xDomain={model().xDomain}
 						yDomain={model().yDomain}
 						margin={model().margin}
@@ -359,8 +393,9 @@ export const ChannelChart: Component<ChannelChartProps> = (raw) => {
 					</Chart>
 					<Show when={props.showDivergence}>
 						<Chart
-							width={box().width}
-							height={bottomHeight()}
+							direction={direction()}
+							fill={down()}
+							{...chartBox(bottomHeight())}
 							xDomain={model().xDomain}
 							yDomain={model().divDomain}
 							margin={model().margin}
@@ -405,7 +440,7 @@ export const ChannelChart: Component<ChannelChartProps> = (raw) => {
 							</Show>
 						</Chart>
 					</Show>
-				</GrowFillBox>
+				</Dynamic>
 				<Show when={legendItems().length > 0}>
 					<Legend items={legendItems()} />
 				</Show>

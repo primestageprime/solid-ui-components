@@ -46,6 +46,8 @@ import {
   drawnLabels,
   placeLabels,
 } from "../Chart/labelPlacement";
+import { placeDownLabels } from "../Chart/downLabels";
+import { screenLayerTransform } from "../Chart/orientation";
 import { emphasisClassName } from "./emphasis";
 import type { ScrubChartContext } from "./types";
 
@@ -128,7 +130,39 @@ const hitLeft = (label: DrawnLabel): number =>
 export function ScrubChartLabels<C extends Cell>(
   props: ScrubChartLabelsProps<C>,
 ) {
+  // Running down the frame is turned, so the names are placed in SCREEN pixels
+  // (across = height - y, down = x), where their text takes the room it takes.
+  const down = () => props.ctx.direction === "down";
+  const downLabels = createMemo(() =>
+    map(
+      (l: ChartLabel): ChartLabel => ({
+        ...l,
+        x: props.ctx.height - l.y,
+        y: l.x,
+        placement: l.placement === "below" ? "right" : l.placement,
+      }),
+      props.labels,
+    ),
+  );
   const placed = createMemo(() => {
+    if (down())
+      return drawnLabels(
+        downLabels(),
+        placeDownLabels(
+          downLabels(),
+          {
+            left: props.ctx.height - props.ctx.plotBottom,
+            top: props.ctx.plotLeft,
+            right: props.ctx.height - props.ctx.plotTop,
+            bottom: props.ctx.plotRight,
+          },
+          map(
+            (line: Polyline) =>
+              map((p) => ({ x: props.ctx.height - p.y, y: p.x }), line),
+            props.polylines,
+          ),
+        ),
+      );
     const plot: PlotRect = {
       left: props.ctx.plotLeft,
       top: props.ctx.plotTop,
@@ -152,7 +186,7 @@ export function ScrubChartLabels<C extends Cell>(
   });
   /** The leader of a name at the right, or undefined when it has none. */
   const leaderOf = ({ placed: name }: DrawnLabel): string | undefined => {
-    if (!props.leaderRoom || name.zone !== "right") return undefined;
+    if (down() || !props.leaderRoom || name.zone !== "right") return undefined;
     const source = find((l: ChartLabel) => l.id === name.id, props.labels);
     return source && leaderPath(props.ctx.plotRight, source, name);
   };
@@ -173,7 +207,10 @@ export function ScrubChartLabels<C extends Cell>(
   };
 
   return (
-    <g class={`${props.classPrefix}__labels`}>
+    <g
+      class={[`${props.classPrefix}__labels`, { "sui-scrub-chart__screen": down() }]}
+      transform={screenLayerTransform(down() ? "down" : "right", props.ctx.height)}
+    >
       <For each={placed()}>
         {(label) => (
           <g

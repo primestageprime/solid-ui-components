@@ -120,6 +120,7 @@ const BASE_EXTERNALS: string[] = [
   "@solidjs/signals",
   "katex",
   "d3-dag",
+  "@mediapipe/tasks-vision",
 ];
 
 // Client build: kobalte is external — the host app depends on it directly, so
@@ -171,13 +172,18 @@ export default defineConfig(({ command, mode }) => {
       ? {}
       : isServerBuild
         ? {
-            // SSR build — invoked via `vite build --ssr src/index.ts`.
+            // SSR build — invoked via `vite build --ssr` (the inputs are below).
             // Produce dist/server/ alongside (not replacing) the client dist/index.js.
             emptyOutDir: false,
             ssr: true,
             outDir: "dist",
             rollupOptions: {
-              input: resolve(__dirname, "src/index.ts"),
+              // Every entry a server-rendered app can import. One build for all, so
+              // the modules they share keep every export any of them needs.
+              input: {
+                index: resolve(__dirname, "src/index.ts"),
+                gestures: resolve(__dirname, "src/gestures.ts"),
+              },
               external: SERVER_ROLLUP_EXTERNALS,
               output: {
                 format: "es",
@@ -233,6 +239,8 @@ export default defineConfig(({ command, mode }) => {
               entry: {
                 index: resolve(__dirname, "src/index.ts"),
                 unstable: resolve(__dirname, "src/unstable.ts"),
+                gestures: resolve(__dirname, "src/gestures.ts"),
+                phrase: resolve(__dirname, "src/phrase.ts"),
               },
               name: "SolidUIComponents",
               formats: ["es"],
@@ -251,7 +259,7 @@ export default defineConfig(({ command, mode }) => {
               // to a single-entry build, and the file listing gains exactly
               // two files (unstable.js, unstable.d.ts) — nothing renamed.
               fileName: (_format, entryName) =>
-                entryName === "unstable" ? "unstable.js" : "index.js",
+                ["unstable", "gestures", "phrase"].includes(entryName) ? `${entryName}.js` : "index.js",
               // With a single `lib.entry` string, Vite named the one emitted
               // stylesheet after it (index.css) by inference. Two named
               // entries removed that inference and it fell back to `lib.name`

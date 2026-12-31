@@ -88,7 +88,8 @@ describe("pushStaging", () => {
     expect(stagingLog()).toEqual(["b.txt: mine", "c.txt: race", "a.txt: one"]);
   });
 
-  it("stops after its retries, and never forces", () => {
+  // RETRIES + 1 rounds of real git: about 6 s inside the full suite, over the 5 s default.
+  it("stops after its retries, and never forces", { timeout: 30_000 }, () => {
     commit("mine", "b.txt", "mine");
     const seen: number[] = [];
     const result = run(() => {
