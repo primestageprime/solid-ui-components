@@ -65,6 +65,7 @@ export const ICON_GROUPS = {
     "bell",
     "light-mode",
     "dark-mode",
+    "hud",
     "lock",
     "lock-open",
     "link",
@@ -138,6 +139,7 @@ export type IconName =
   | "bell"
   | "light-mode"
   | "dark-mode"
+  | "hud"
   | "lock"
   | "lock-open"
   | "link"
@@ -542,6 +544,15 @@ export const ICON_PATHS: Record<IconName, { outline: string; solid: string }> =
     "dark-mode": {
       outline: `<path d="M13.5 9.8A5.8 5.8 0 1 1 6.2 2.5a4.6 4.6 0 0 0 7.3 7.3Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/>`,
       solid: `<path d="M13.5 9.8A5.8 5.8 0 1 1 6.2 2.5a4.6 4.6 0 0 0 7.3 7.3Z" fill="currentColor"/>`,
+    },
+
+    // The HUD theme: the four corners of a head-up display and a centre dot, so
+    // a theme switch of icons alone tells it from the sun and the moon.
+    hud: {
+      outline: `<path d="M2 5.5V2h3.5M10.5 2H14v3.5M14 10.5V14h-3.5M5.5 14H2v-3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <circle cx="8" cy="8" r="1.6" fill="currentColor"/>`,
+      solid: `<path d="M2 5.5V2h3.5M10.5 2H14v3.5M14 10.5V14h-3.5M5.5 14H2v-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="8" cy="8" r="2.4" fill="currentColor"/>`,
     },
 
     // === AUTH ICONS ===
