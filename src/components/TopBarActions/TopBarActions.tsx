@@ -43,6 +43,7 @@ import type { PopoverMenuItem } from "../PopoverMenu/PopoverMenu";
 import { useBarExtras } from "../PageShell/barRoom";
 import { BarTooltipIconButton } from "../TooltipIconButton";
 import { BarUserMenu, type UserMenuProps } from "../UserMenu";
+import { themeLed } from "../UserMenu/UserMenu";
 import type { IconName } from "../Icon";
 import type { PageGroup, PageLink } from "../NavTabs";
 import { map } from "../../fn";
@@ -171,7 +172,7 @@ const createTopBarActions = (look: TopBarActionsLook): Component<TopBarActionsPr
       </Show>
       <BarUserMenu
         user={props.user}
-        items={[...(inBar() ? [] : [settingsRow]), ...pageRows(), ...lightDarkRows()]}
+        items={themeLed(lightDarkRows(), [...(inBar() ? [] : [settingsRow]), ...pageRows()])}
         theme={props.theme}
         onSelect={select}
         onSignIn={() => props.onSignIn()}

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- `UserMenu`, `BarUserMenu`, `TopBarActions`: the account menu lists the theme choice first, then Settings, then Sign out. With a theme, rows without a group are headed "Account"
+
 ### Fixed
 
 - `LabeledDivider` and `DateDivider`: a short label such as "or" stays on one line in a narrow, centered column. A long label still wraps, with 16px of line at each side
