@@ -4,6 +4,7 @@
 // runs on the `weekStart` of the localization stub model; give `weekStart` and `onChange`
 // to drive it from the app's own model.
 import type { Component } from "solid-js";
+import { attrValue } from "../../internal/solid-compat";
 import { SegmentedControl, type SegmentOption } from "../SegmentedControl";
 import { SettingRow } from "../SettingsSection";
 import { localizationState, setLocalization, type WeekStart } from "./settingsState";
@@ -32,7 +33,7 @@ export const WeekStartSetting: Component<WeekStartSettingProps> = (props) => {
   return (
     <SettingRow label={LABEL}>
       <SegmentedControl
-        aria-label={LABEL}
+        aria-label={attrValue(LABEL)}
         options={OPTIONS}
         value={String(weekStart())}
         onValueChange={change}
