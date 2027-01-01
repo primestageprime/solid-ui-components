@@ -4,7 +4,9 @@
 // ignoring the setters and passing your own values to the tab components.
 import { createSignal } from "solid-js";
 
-export type LocalizationState = { locale: string; hour12: boolean };
+/** The first day of the week, as `Date.getDay` counts: 0 Sunday, 1 Monday. */
+export type WeekStart = 0 | 1;
+export type LocalizationState = { locale: string; hour12: boolean; weekStart?: WeekStart };
 export type SharingState = { visibility: "private" | "team" | "link"; allowEdit: boolean };
 
 export const LOCALES = ["en-US", "en-GB", "de-DE", "fr-FR"] as const;
@@ -30,7 +32,7 @@ const write = (key: string, value: object): void => {
 const LOCALIZATION_KEY = "sui.settings.localization.v1";
 const SHARING_KEY = "sui.settings.sharing.v1";
 const [localization, setLocalizationSignal] = createSignal<LocalizationState>(
-  read(LOCALIZATION_KEY, { locale: "en-US", hour12: false }),
+  read(LOCALIZATION_KEY, { locale: "en-US", hour12: false, weekStart: 1 }),
 );
 const [sharing, setSharingSignal] = createSignal<SharingState>(
   read(SHARING_KEY, { visibility: "private", allowEdit: false }),

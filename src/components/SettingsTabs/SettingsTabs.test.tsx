@@ -2,11 +2,12 @@ import { fireEvent, render } from "@solidjs/testing-library";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LocalizationSettings, SharingSettings } from "./SettingsTabs";
 import { TimeFormatSetting } from "./TimeFormatSetting";
+import { WeekStartSetting } from "./WeekStartSetting";
 import { localizationState, setLocalization, setSharing, sharingState } from "./settingsState";
 
 beforeEach(() => {
   localStorage.clear();
-  setLocalization({ locale: "en-US", hour12: false });
+  setLocalization({ locale: "en-US", hour12: false, weekStart: 1 });
   setSharing({ visibility: "private", allowEdit: false });
 });
 
@@ -49,6 +50,23 @@ describe("generic settings tabs", () => {
     fireEvent.click(getByText("24-hour"));
     expect(seen).toEqual([false]);
     expect(localizationState().hour12).toBe(false);
+  });
+
+  it("first day of week offers Sunday and Monday and stores the choice", () => {
+    const { getByText } = render(() => <WeekStartSetting />);
+    expect(getByText("Monday").closest("button")?.getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(getByText("Sunday"));
+    expect(localizationState().weekStart).toBe(0);
+    fireEvent.click(getByText("Monday"));
+    expect(localizationState().weekStart).toBe(1);
+  });
+
+  it("first day of week driven by the app leaves the stub model alone", () => {
+    const seen: number[] = [];
+    const { getByText } = render(() => <WeekStartSetting weekStart={0} onChange={(d) => seen.push(d)} />);
+    fireEvent.click(getByText("Monday"));
+    expect(seen).toEqual([1]);
+    expect(localizationState().weekStart).toBe(1);
   });
 
   it("sharing stores the visibility", () => {
