@@ -13,3 +13,5 @@ export {
   sharingState,
 } from "./settingsState";
 export type { LocalizationState, SharingState, WeekStart } from "./settingsState";
+export { IdentitySettings } from "./IdentitySettings";
+export type { IdentitySettingsProps } from "./IdentitySettings";
