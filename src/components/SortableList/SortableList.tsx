@@ -71,6 +71,7 @@ export interface SortableListProps<T> {
 
 // ── Component ─────────────────────────────────────────────────────────────
 
+/** A list whose rows are reordered by dragging. */
 export function SortableList<T>(props: SortableListProps<T>): JSX.Element {
   const label = () => props.label ?? "Sortable list";
   const bare = () => props.rowChrome === "bare" || props.rowChrome === "framed";
