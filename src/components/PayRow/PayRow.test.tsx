@@ -163,6 +163,29 @@ describe("the figures of a two-line row", () => {
     expect(onType).toHaveBeenCalledWith("55");
   });
 
+  it("take a typed total beside it, which goes to onTypeTotal alone", () => {
+    const [onType, onTypeTotal] = [vi.fn(), vi.fn()];
+    const c = row({ each, onType, onTypeTotal });
+    const input = c.querySelector<HTMLInputElement>("[data-row-amount] input")!;
+    expect(input.getAttribute("aria-label")).toBe("Total pay of Crew");
+    fireEvent.focus(input);
+    fireEvent.input(input, { target: { value: "1.5m" } });
+    fireEvent.blur(input);
+    expect(onTypeTotal).toHaveBeenCalledWith("1.5m");
+    expect(onType).not.toHaveBeenCalled();
+  });
+
+  it("send nothing when a field is passed through: what it shows is rounded", () => {
+    const [onType, onTypeTotal] = [vi.fn(), vi.fn()];
+    const c = row({ each, onType, onTypeTotal });
+    c.querySelectorAll("input[type=text]").forEach((input) => {
+      fireEvent.focus(input);
+      fireEvent.blur(input);
+    });
+    expect(onType).not.toHaveBeenCalled();
+    expect(onTypeTotal).not.toHaveBeenCalled();
+  });
+
   it("are one figure, typed itself, on a row with no pay of each", () => {
     const c = row({ onType: () => {} });
     expect(c.querySelector("[data-row-each]")).toBeNull();

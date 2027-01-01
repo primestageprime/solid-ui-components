@@ -123,8 +123,10 @@ export interface PayRowProps {
   onMenu?: (id: string) => void;
   onMove?: (value: number) => void;
   onCommit?: (value: number) => void;
-  /** The typed text of the amount, on Enter or blur. Absent: the amount is plain text. */
+  /** The typed text of the amount, on Enter or blur, when it was changed. Absent: the amount is plain text. */
   onType?: (text: string) => void;
+  /** Two-line row with `each`: the typed text of the total, in the same way. The caller splits it over the heads. */
+  onTypeTotal?: (text: string) => void;
   /** A step of the heads. Absent: the heads are plain text. − at 1 steps to 0,
    *  which is how a role is removed. On a struck two-line row, + steps to 1. */
   onHeads?: (heads: number) => void;
@@ -248,7 +250,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
         <StackedName {...props} />
         <HeadsAndFigures>
           <StackedHeads {...headsProps} />
-          <StackedAmount {...amountProps} {...(props.each === undefined ? {} : { each: props.each })} />
+          <StackedAmount {...amountProps} {...(props.each === undefined ? {} : { each: props.each })} {...(props.onTypeTotal === undefined ? {} : { onTypeTotal: props.onTypeTotal })} />
         </HeadsAndFigures>
         <MenuColumn data-menu-column="" style={faded()}>
           <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />

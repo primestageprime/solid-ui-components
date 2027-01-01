@@ -1,0 +1,2 @@
+- A two-line pay row takes `onTypeTotal`: the total over `each` is then typed too, and the caller splits it over the heads.
+- A typed figure of a pay row that is focused and left as it was no longer sends its rounded text as the new pay.

@@ -33,13 +33,19 @@ export interface AmountProps {
 
 const DeltaBadge: Component<Pick<AmountProps, "delta">> = (p) => <Show when={p.delta}>{(d) => <SmStatusBadge label={d()} />}</Show>;
 
-const TypedAmount: Component<AmountProps> = (p) => (
+/** Sends a text that was changed. A figure is shown rounded ("$1.2M"), so a field that was only passed
+ *  through must not send what it shows as the new pay. */
+const changedFrom = (shown: string, send: ((text: string) => void) | undefined) => (text: string): void => {
+  if (text !== shown) send?.(text);
+};
+
+const TypedAmount: Component<AmountProps & { readonly label?: string }> = (p) => (
   <SliderField
-    label={`Pay of ${p.name}`}
+    label={p.label ?? `Pay of ${p.name}`}
     value={p.amount}
     size="total"
     {...(p.offRange ? { tone: "warning" as const } : {})}
-    onCommit={(text: string) => p.onType?.(text)}
+    onCommit={(text: string) => changedFrom(p.amount, p.onType)(text)}
   />
 );
 
@@ -83,16 +89,20 @@ const Change: Component<{ readonly delta: string | null | undefined }> = (p) => 
 );
 
 /** The two-line row's figures: the amount, and the pay of each under it, each with its change after it.
- *  Typing sets the pay of ONE: the figure under the amount, or the amount of a row that has none. */
-export const StackedAmount: Component<AmountProps & { readonly each?: PayRowEach }> = (p) => {
+ *  `onType` sets the pay of ONE: the figure under the amount, or the amount of a row that has none.
+ *  `onTypeTotal` sets what they all cost together: the amount of a row with a figure under it. */
+export const StackedAmount: Component<AmountProps & { readonly each?: PayRowEach; readonly onTypeTotal?: (text: string) => void }> = (p) => {
   const types = (): boolean => p.onType !== undefined && !p.struck;
+  const typesTotal = (): boolean => p.onTypeTotal !== undefined && !p.struck;
   return (
     <StackedFigures style={fadeOf(p.struck)}>
       <FigureAndChange data-row-amount="">
         <WithAbout about={p.about}>
-          <Show when={types() && p.each === undefined} fallback={<RowFigureText>{p.amount}</RowFigureText>}>
+          <Show when={p.each === undefined ? types() : typesTotal()} fallback={<RowFigureText>{p.amount}</RowFigureText>}>
             <TypedFigureSlot>
-              <TypedAmount {...p} />
+              <Show when={p.each} fallback={<TypedAmount {...p} />}>
+                <TypedAmount name={p.name} amount={p.amount} label={`Total pay of ${p.name}`} onType={(text) => p.onTypeTotal?.(text)} />
+              </Show>
             </TypedFigureSlot>
           </Show>
         </WithAbout>
@@ -109,7 +119,7 @@ export const StackedAmount: Component<AmountProps & { readonly each?: PayRowEach
                   suffix={` ${each().word}`}
                   size="sm"
                   {...(p.offRange ? { tone: "warning" as const } : {})}
-                  onCommit={(text: string) => p.onType?.(text)}
+                  onCommit={(text: string) => changedFrom(each().amount, p.onType)(text)}
                 />
               </TypedFigureSlot>
             </Show>
