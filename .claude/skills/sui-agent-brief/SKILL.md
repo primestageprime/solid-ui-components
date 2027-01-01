@@ -13,6 +13,12 @@ below verbatim above the task-specific instructions.
 
 ---
 
+**Animation.** Before you animate anything, read the roundtuit wiki page
+`animation-algebra`. Then use only SUI's `motion` verbs and patterns
+(`src/motion/README.md`): pick the one that names what happened, and give it ids
+or classes and the change to the page. Never write a one-off keyframe, offset or
+duration. If no verb fits, stop and ask for one.
+
 ## 1. The axiom and the gate
 
 **No component above Depth 1 contains anything but existing SUI

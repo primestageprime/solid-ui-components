@@ -1158,6 +1158,14 @@ Runs time top to bottom at 640px and under; `direction="right"` keeps it rightwa
     });
     ```
 
+## motion
+- **motion** — namespace (`src/motion`), not a component: the animation algebra. Nine verbs that take ids (`"card-7"`) or classes (`".row"`) and the change to the page: `create`, `createIncrementally`, `insert`, `emerge`, `siblingsArrive`, `edit`, `sort`, `remove`, `delete`; `sequence` and `together` combine them. Patterns: `typeIn` (new or live text arrives typed), `reformat`, `derive` (provenance highlight), `queue` (serial reveal). Each verb measures the live elements when it is called, so no caller gives an offset or a duration. Themes `off`, `subtle` (default) and `whimsical` are remembered per user (`motionTheme`, `setMotionTheme`, `setMotionUser`, `MOTION_THEMES`); `prefers-reduced-motion` always plays off. Use for: any animation of cards, rows or panels that appear, move, reorder or leave. Read the wiki page animation-algebra first; the calls and timings are in `src/motion/README.md`.
+  - Example:
+    ```tsx
+    motion.emerge("order-7", ".order-7-line", () => setOpen(true));
+    motion.delete("line-3", ".order-7-line", () => removeLine(3));
+    ```
+
 ## createHighWaterMark
 
 - **createHighWaterMark** — hook (`src/hooks`). An axis ceiling that **rises with the data and falls only on `reset()`**, the fix for a y-axis that re-fits, and so jitters, on every edit. `createHighWaterMark(peak, { transitionMs? })` takes an accessor for the highest value the axis must show right now and returns `{ ceiling, mark, reset }`: `mark()` is the high-water mark itself, `ceiling()` is what to DRAW — the mark, where a rise SNAPS (an eased rise would let the data poke out of the plot) and the fall after `reset()` EASES, with the same exponential approach and default duration (`DEFAULT_Y_FIT_TRANSITION_MS`, 240 ms) `ScrubChart` gives its fitted axis; `false` snaps, and `prefers-reduced-motion` always snaps. Unit-free: cents for `CashflowScrubChart.yMax`, hours for a `Chart`'s `yDomain`. The pure steps are exported and tested: `nextHighWater`, `stepHighWater`, `isHighWaterSettled`. Pair it with an `IconOnlyButton` carrying `Icon name="shrink"` for the reset. Use for: any chart whose values the reader edits live.
