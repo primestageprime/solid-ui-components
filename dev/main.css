@@ -3701,3 +3701,45 @@ th:has(.tf-th-center) .hud-table__header-content {
 .monthly-profit-loss-chart-demo {
   height: 360px;
 }
+
+/* motion showcase: one container and its items, in three layouts. The height
+   is held, so that playing a verb never moves the page. */
+.motion-demo {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 300px;
+  padding: 12px;
+}
+.motion-demo--narrow {
+  max-width: 340px;
+}
+.motion-demo--wide {
+  max-width: 760px;
+}
+.motion-demo--below {
+  flex-direction: column;
+}
+.motion-demo--below .motion-demo__container,
+.motion-demo--below .motion-demo__items,
+.motion-demo--inside .motion-demo__container,
+.motion-demo--beside .motion-demo__items {
+  flex: 1;
+  align-self: stretch;
+}
+.motion-demo--below .motion-demo__container {
+  flex: none;
+}
+.motion-demo__container {
+  flex: none;
+  position: relative;
+}
+.motion-demo__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  align-content: start;
+  gap: 8px;
+}
+.motion-demo--below .motion-demo__items {
+  grid-template-columns: 1fr;
+}

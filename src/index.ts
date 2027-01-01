@@ -108,6 +108,9 @@ export * from "./components/TreeTable";
 // Data-last functional utilities + typed pipe: namespaced (mirrors `fields`).
 // Self-contained, liftable-to-own-package module — see src/fn/README.md.
 export * as fn from "./fn";
+// The animation algebra: namespaced, because its verbs (create, sort, remove)
+// are too common for the root. See src/motion/README.md.
+export * as motion from "./motion";
 // Fields-as-functions table system: namespaced (columnHelpers still owns the
 // bare intCol/textCol/... names until step ③ swaps them out of the barrel).
 export * as fields from "./components/Table/fields";

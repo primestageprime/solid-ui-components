@@ -379,6 +379,9 @@ specification — the same currying principle as visual props: **the
 animation is baked into the component, not passed at the call site**.
 Opt out with `animate={false}`.
 
+Motion between elements (appear, emerge, reorder, leave) is a `motion` verb, not
+a per-component animation. See `src/motion/README.md`.
+
 ## Quality Checks
 
 After every commit, verify:

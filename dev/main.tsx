@@ -130,6 +130,7 @@ import { MutationToolbarShowcase } from "./showcases/mutation-toolbar";
 import { StackedTimelineChartShowcase } from "./showcases/stacked-timeline-chart";
 import { HighWaterMarkShowcase } from "./showcases/high-water-mark";
 import { HotkeyScopeShowcase } from "./showcases/hotkey-scope";
+import { MotionShowcase } from "./showcases/motion";
 import { ThroughputChartShowcase } from "./showcases/throughput-chart";
 import { BandRailShowcase } from "./showcases/band-rail";
 import { MarkedSliderShowcase } from "./showcases/marked-slider";
@@ -1034,6 +1035,12 @@ const items: Item[] = [
     label: "useHotkeys",
     component: HotkeyScopeShowcase,
     tags: ["depth:1", "hook", "keyboard"],
+  },
+  {
+    id: "motion",
+    label: "motion (animation verbs)",
+    component: MotionShowcase,
+    tags: ["depth:1", "hook"],
   },
   {
     id: "high-water-mark",

@@ -120,7 +120,19 @@ default which SUI removes fails the typecheck.
 Selecting an item must not change its size, in any theme. Check this as your
 final pass (SUI's `STYLE_GUIDE.md` § *Selecting something must not change its size*).
 
-## 6. Report
+## 6. Animation
+
+Before you animate anything, read the wiki page `animation-algebra`. Then use
+only SUI's `motion` verbs: `motion.emerge("card-7", ".card-7-line", showLines)`.
+They take ids or classes and measure the page themselves. Do not write a
+keyframe, a transition, an offset or a duration in the app, and do not add an
+animation library. The verbs are in `src/motion/README.md` in this package. If
+no verb fits, follow section 3.
+
+Call `motion.setMotionUser(userId)` on sign-in, so that each person keeps their
+own choice of Off, Subtle or Whimsical.
+
+## 7. Report
 
 When you finish UI work in an app, report:
 

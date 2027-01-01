@@ -361,6 +361,16 @@ directories, so a top-level `*/src` sweep misses them entirely.
 <NarrowTightStack>
 ```
 
+## Animation: use a verb, never a keyframe
+
+Before you animate anything, read the wiki page `animation-algebra`, then
+`src/motion/README.md`. An animation is one of nine `motion` verbs, given ids or
+classes and the change to the page. The verbs measure the live elements, so a
+caller never writes an offset, a duration or a keyframe. A recipe in
+`src/motion/recipes.ts` never holds a pixel value: its tests scale the page to
+prove it. Motion that a component already bakes in (BucketQueue, SlideReveal,
+DigitRoller) stays where it is.
+
 ## Theming
 
 Apps import ONE theme CSS file:
