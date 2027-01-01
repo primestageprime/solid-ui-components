@@ -13,7 +13,7 @@ import { SettingsPageStack } from "../../src/components/Layout";
 import { Picker } from "../../src/components/Picker";
 import { SegmentedControl } from "../../src/components/SegmentedControl";
 import { SettingRow, SettingsSection } from "../../src/components/SettingsSection";
-import { TimeFormatSetting, WeekStartSetting } from "../../src/components/SettingsTabs";
+import { IdentitySettings, TimeFormatSetting, WeekStartSetting } from "../../src/components/SettingsTabs";
 import { CardSurface } from "../../src/components/Surface";
 import {
   CaptionLabel,
@@ -57,8 +57,11 @@ const Settings: Component = () => {
   const [roles, setRoles] = createSignal<Record<string, string>>({ ana: "owner", bo: "member" });
   const [agent, setAgent] = createSignal("");
   const [rotated, setRotated] = createSignal(false);
+  const [name, setName] = createSignal("Dana Whitfield");
+  const [email, setEmail] = createSignal("dana@example.com");
   return (
     <SettingsPageStack>
+      <IdentitySettings displayName={name()} email={email()} onDisplayNameChange={setName} onEmailChange={setEmail} />
       <SettingsSection title="Cash floor">
         <SettingRow
           label="Floor ($)"
