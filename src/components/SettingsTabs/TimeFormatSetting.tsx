@@ -3,6 +3,7 @@
 // settings: 24-hour or AM/PM. A `SettingRow` holding a `SegmentedControl`. Uncontrolled it
 // runs on the `hour12` of the localization stub model; give `hour12` and `onChange` to drive
 // it from the app's own model.
+import { attrValue } from "../../internal/solid-compat";
 import type { Component } from "solid-js";
 import { SegmentedControl, type SegmentOption } from "../SegmentedControl";
 import { SettingRow } from "../SettingsSection";
@@ -32,7 +33,7 @@ export const TimeFormatSetting: Component<TimeFormatSettingProps> = (props) => {
   return (
     <SettingRow label={LABEL}>
       <SegmentedControl
-        aria-label={LABEL}
+        aria-label={attrValue(LABEL)}
         options={OPTIONS}
         value={hour12() ? "h12" : "h23"}
         onValueChange={change}
