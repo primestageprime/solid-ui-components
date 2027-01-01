@@ -13,7 +13,7 @@ import { SettingsPageStack } from "../../src/components/Layout";
 import { Picker } from "../../src/components/Picker";
 import { SegmentedControl } from "../../src/components/SegmentedControl";
 import { SettingRow, SettingsSection } from "../../src/components/SettingsSection";
-import { TimeFormatSetting } from "../../src/components/SettingsTabs";
+import { TimeFormatSetting, WeekStartSetting } from "../../src/components/SettingsTabs";
 import { CardSurface } from "../../src/components/Surface";
 import {
   CaptionLabel,
@@ -88,6 +88,7 @@ const Settings: Component = () => {
           <Picker label="Date format" options={DATE_FORMATS} picked={format()} onPick={setFormat} />
         </SettingRow>
         <TimeFormatSetting hour12={hour12()} onChange={setHour12} />
+        <WeekStartSetting />
         <SettingRow label="Today reads">
           <TextBody>2027-01-31 · Jan 31 without the year</TextBody>
         </SettingRow>

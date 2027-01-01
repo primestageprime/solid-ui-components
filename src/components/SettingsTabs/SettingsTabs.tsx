@@ -11,6 +11,7 @@ import { SegmentedControl } from "../SegmentedControl";
 import { TextLabel } from "../Text";
 import { Toggle } from "../Toggle";
 import { TimeFormatSetting } from "./TimeFormatSetting";
+import { WeekStartSetting } from "./WeekStartSetting";
 import {
   VISIBILITIES,
   localizationState,
@@ -30,7 +31,7 @@ export interface LocalizationSettingsProps {
   onChange?: (patch: Partial<LocalizationState>) => void;
 }
 
-/** The Localization settings tab body: the time format (no locale choice: apps are US only for now), on the persisted stub model or the caller's `value` + `onChange`. */
+/** The Localization settings tab body: the time format and the first day of the week (no locale choice: apps are US only for now), on the persisted stub model or the caller's `value` + `onChange`. */
 export const LocalizationSettings: Component<LocalizationSettingsProps> = (props) => {
   const value = (): LocalizationState => props.value ?? localizationState();
   const change = (patch: Partial<LocalizationState>): void =>
@@ -38,6 +39,7 @@ export const LocalizationSettings: Component<LocalizationSettingsProps> = (props
   return (
     <TightStack>
       <TimeFormatSetting hour12={value().hour12} onChange={(hour12) => change({ hour12 })} />
+      <WeekStartSetting weekStart={value().weekStart ?? 1} onChange={(weekStart) => change({ weekStart })} />
     </TightStack>
   );
 };

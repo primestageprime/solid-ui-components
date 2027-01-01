@@ -103,6 +103,11 @@ describe("cellInRange / cellMatchesBoundary", () => {
 });
 
 describe("getCalendarDays", () => {
+  it("starts the grid on Sunday when asked", () => {
+    const days = getCalendarDays(2026, 0, 0); // Jan 1 2026 is a Thursday → Sun Dec 28 2025.
+    expect([days[0].getDay(), days[0].getDate()]).toEqual([0, 28]);
+  });
+
   it("returns a 42-cell Monday-first grid covering the month", () => {
     const days = getCalendarDays(2026, 0); // January 2026
     expect(days).toHaveLength(42);
