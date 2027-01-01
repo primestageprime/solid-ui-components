@@ -197,15 +197,16 @@ export const AmountColumn = createRow({
 });
 export const BadgeSlot = createRow({ align: "center", justify: "end", style: { width: "40px", flex: "none" } });
 /** A two-line row's figures. */
-const FIGURES_WIDTH = "106px";
+const FIGURES_WIDTH = "94px";
 /** A two-line row's heads and figures, side by side. */
 export const HeadsAndFigures = createRow({ align: "center", gap: "sm", style: { flex: "none" } });
 /** The amount, and under it the pay of each. Both start at one x, and the column always has room for
- *  "$133k each (+39k)", so a change moves nothing (Adlai, 2026-12-31). */
+ *  a change, so one moves nothing (Adlai, 2026-12-31). The widest usual one ("$133k each (+39k)", 101px)
+ *  runs 7px on into the empty space before the dots of the ⋮. A longer change ends in an ellipsis. */
 export const StackedFigures = createStack({ style: { flex: "none", gap: "0", width: FIGURES_WIDTH, "white-space": "nowrap", "font-variant-numeric": "tabular-nums" } });
-export const FigureAndChange = createRow({ align: "center", gap: "xs", style: { "min-width": "0" } });
+export const FigureAndChange = createRow({ align: "center", gap: "xs", style: { "min-width": "0", "margin-right": "-7px" } });
 /** A typed figure starts where a plain one does: `SliderField` keeps 6px before its text. */
-export const TypedFigureSlot = createRow({ align: "center", style: { flex: "none", "margin-left": "-6px", "margin-right": "-4px" } });
+export const TypedFigureSlot = createRow({ align: "center", style: { flex: "none", "margin-left": "-6px", "margin-right": "-6px" } });
 export const FigureSlot = createRow({ align: "center", justify: "end", style: { flex: "1 1 auto", "min-width": "0" } });
 export const HeadsColumn = createRow({
   align: "center",

@@ -71,16 +71,17 @@ export const k = (v: number): string =>
     ? `$${(v / 1_000_000).toFixed(1)}M`
     : `$${Math.round(v / 1000)}k`;
 
-const deltaOf = (now: number, was: number): string => {
+/** `null`: no change. */
+const deltaOf = (now: number, was: number): string | null => {
   const d = Math.round((now - was) / 1000);
-  return d === 0 ? "" : `${d > 0 ? "+" : "−"}${Math.abs(d)}k`;
+  return d === 0 ? null : `${d > 0 ? "+" : "−"}${Math.abs(d)}k`;
 };
 
 /** What the role costs, over the pay of each. One person costs their pay: one figure. A removed role shows its pay. */
 export const figuresOf = (r: DemoRole) => {
   const each = deltaOf(r.pay, r.savedPay);
   return r.heads < 2
-    ? { amount: k(r.pay), delta: each }
+    ? { amount: k(r.pay), delta: r.heads === 0 ? "" : each }
     : {
         amount: k(r.pay * r.heads),
         delta: deltaOf(r.pay * r.heads, r.savedPay * r.savedHeads),

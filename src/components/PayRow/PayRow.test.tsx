@@ -169,6 +169,12 @@ describe("the figures of a two-line row", () => {
     expect(c.querySelector("[data-row-amount] input")).not.toBeNull();
   });
 
+  it("say (–) where a figure did not change, and nothing where there is nothing to compare it with", () => {
+    const c = row({ delta: null, each: { ...each, delta: null } });
+    expect([...c.querySelectorAll("[data-row-delta]")].map((n) => n.textContent)).toEqual(["(–)", "(–)"]);
+    expect(row({ delta: "", each: { amount: "$50k", word: "each" } }).querySelector("[data-row-delta]")).toBeNull();
+  });
+
   it("take no typing on a removed row", () => {
     expect(row({ each, onType: () => {}, struck: true }).querySelector("[data-row-each] input")).toBeNull();
   });

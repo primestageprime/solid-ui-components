@@ -79,8 +79,9 @@ export interface PayRowProps {
   format: (value: number) => string;
   /** The amount column's figure, already formatted. */
   amount: string;
-  /** The change, already formatted ("+4k"); absent or empty draws no badge. */
-  delta?: string;
+  /** The change, already formatted ("+4k"); absent or empty draws none. `null`: the amount did not change,
+   *  which a two-line row says with "(–)", so the change's place is never an empty gap. */
+  delta?: string | null;
   /** Heads. */
   heads: number;
   /** The heads before this change. On a stacked row, a count that differs

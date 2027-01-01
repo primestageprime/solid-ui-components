@@ -22,7 +22,7 @@ import {
 export interface AmountProps {
   readonly name: string;
   readonly amount: string;
-  readonly delta?: string;
+  readonly delta?: string | null;
   readonly struck?: boolean;
   readonly offRange?: boolean;
   readonly onType?: (text: string) => void;
@@ -71,12 +71,13 @@ export interface PayRowEach {
   readonly amount: string;
   /** What the figure is: "each", or "avg" where the heads have several pays. */
   readonly word: string;
-  /** Its change ("+3k"). Absent or empty draws none. */
-  readonly delta?: string;
+  /** Its change ("+3k"). `null`: it did not change, which draws "(–)" in the change's place. Absent or
+   *  empty: there is nothing to compare it with, which draws nothing. */
+  readonly delta?: string | null;
 }
 
-const Change: Component<{ readonly delta: string | undefined }> = (p) => (
-  <Show when={p.delta}>{(d) => <RowPersonLabel data-row-delta="">{`(${d()})`}</RowPersonLabel>}</Show>
+const Change: Component<{ readonly delta: string | null | undefined }> = (p) => (
+  <Show when={p.delta === null ? "–" : p.delta}>{(d) => <RowPersonLabel data-row-delta="">{`(${d()})`}</RowPersonLabel>}</Show>
 );
 
 /** The two-line row's figures: the amount, and the pay of each under it, each with its change after it.
