@@ -10,6 +10,7 @@
 import { type Component, For, Show, createSignal } from "solid-js";
 import {
   ConfirmListDialog,
+  EllipsisText,
   EntityCard,
   FormDialog,
   ManagedListSection,
@@ -22,6 +23,7 @@ import {
   SpacedStack,
   SpreadRow,
   ClusterRow,
+  FlushDivider,
   SubsectionTitle,
   TextBody,
   TextSublabel,
@@ -34,10 +36,10 @@ import {
   APP,
   type Book,
   type Edit,
+  type Rules,
   type People,
   type Person,
   type Sync,
-  apply,
   discard,
   edit,
   open,
@@ -64,15 +66,27 @@ const roleText = (s: People, email: string, place: string): string => {
 };
 
 const statusText = (p: Person): string =>
-  ({ active: "Active", invited: `Invited ${day(p.invited)}`, revoked: "Revoked" })[statusOf(p)];
+  ({
+    active: "Active",
+    invited: `Invited ${day(p.invited)}`,
+    revoked: "Revoked",
+  })[statusOf(p)];
 
 // PROMOTE PersonCard: identity and status on top, address and role under them.
 // An invited person has no name yet, so the address is the identity.
-const PersonCard: Component<{ person: Person; role: string; onClick: () => void }> = (props) => (
+const PersonCard: Component<{
+  person: Person;
+  role: string;
+  onClick: () => void;
+}> = (props) => (
   <EntityCard
     identifier={nameOf(props.person)}
     status={statusText(props.person)}
-    timing={props.person.name ? props.person.email : "No name yet"}
+    timing={
+      <EllipsisText tooltip={props.person.email}>
+        {props.person.name ? props.person.email : "No name yet"}
+      </EllipsisText>
+    }
     counts={props.role}
     muted={statusOf(props.person) === "revoked"}
     onClick={props.onClick}
@@ -90,9 +104,13 @@ const PersonDetail: Component<{
 }> = (props) => {
   const email = () => props.person.email;
   const grants = () =>
-    props.people.grants.filter((g) => g.email === email() && (props.spaces || g.scope === APP));
+    props.people.grants.filter(
+      (g) => g.email === email() && (props.spaces || g.scope === APP),
+    );
   const missing = () =>
-    PLACES.filter((p) => props.spaces && !grants().some((g) => g.scope === p.id));
+    PLACES.filter(
+      (p) => props.spaces && !grants().some((g) => g.scope === p.id),
+    );
   return (
     <SpacedStack>
       <TightStack>
@@ -102,10 +120,14 @@ const PersonDetail: Component<{
         </SpreadRow>
         <SpreadRow>
           <TextSublabel>
-            {props.person.joined ? `Joined ${props.person.joined}` : "Not joined"}
+            {props.person.joined
+              ? `Joined ${props.person.joined}`
+              : "Not joined"}
           </TextSublabel>
           <TextSublabel>
-            {props.person.lastActive ? `Active ${props.person.lastActive}` : "Never active"}
+            {props.person.lastActive
+              ? `Last active ${props.person.lastActive}`
+              : "Never active"}
           </TextSublabel>
         </SpreadRow>
       </TightStack>
@@ -119,13 +141,17 @@ const PersonDetail: Component<{
                   label={`Role in ${placeName(scope)}`}
                   options={ROLE_OPTIONS}
                   picked={grants().find((g) => g.scope === scope)?.role ?? null}
-                  onPick={(role) => props.onEdit({ kind: "role", email: email(), scope, role })}
+                  onPick={(role) =>
+                    props.onEdit({ kind: "role", email: email(), scope, role })
+                  }
                 />
-                <Show when={props.spaces}>
+                <Show when={props.spaces && grants().length > 1}>
                   <TooltipIconButton
                     icon="minus"
                     label={`Remove from ${placeName(scope)}`}
-                    onClick={() => props.onEdit({ kind: "leave", email: email(), scope })}
+                    onClick={() =>
+                      props.onEdit({ kind: "leave", email: email(), scope })
+                    }
                   />
                 </Show>
               </ClusterRow>
@@ -139,7 +165,12 @@ const PersonDetail: Component<{
             options={missing()}
             picked={null}
             onPick={(scope) =>
-              props.onEdit({ kind: "role", email: email(), scope, role: ROLES[ROLES.length - 1] })
+              props.onEdit({
+                kind: "role",
+                email: email(),
+                scope,
+                role: ROLES[ROLES.length - 1],
+              })
             }
           />
         </Show>
@@ -153,12 +184,16 @@ const PersonDetail: Component<{
             <TooltipIconButton
               icon="refresh"
               label="Send the invite again"
-              onClick={() => props.onEdit({ kind: "resend", email: email(), at: TODAY })}
+              onClick={() =>
+                props.onEdit({ kind: "resend", email: email(), at: TODAY })
+              }
             />
             <TooltipIconButton
               icon="log-in"
               label="Prototype only: accept the invite"
-              onClick={() => props.onEdit({ kind: "accept", email: email(), at: TODAY })}
+              onClick={() =>
+                props.onEdit({ kind: "accept", email: email(), at: TODAY })
+              }
             />
           </Show>
           <Show
@@ -167,7 +202,9 @@ const PersonDetail: Component<{
               <TooltipIconButton
                 icon="lock"
                 label="Revoke access"
-                onClick={() => props.onEdit({ kind: "revoke", email: email(), at: TODAY })}
+                onClick={() =>
+                  props.onEdit({ kind: "revoke", email: email(), at: TODAY })
+                }
               />
             }
           >
@@ -180,7 +217,11 @@ const PersonDetail: Component<{
         </ClusterRow>
         <TooltipIconButton
           icon="trash"
-          label={statusOf(props.person) === "invited" ? "Cancel the invite" : "Delete"}
+          label={
+            statusOf(props.person) === "invited"
+              ? "Cancel the invite"
+              : "Delete"
+          }
           onClick={props.onDelete}
         />
       </SpreadRow>
@@ -193,8 +234,6 @@ const PersonDetail: Component<{
 const PeopleSection: Component<{
   people: People;
   spaces: boolean;
-  /** Why the last change was refused, or "". */
-  refused: string;
   /** Applies the change; returns why not, or "". */
   onEdit: (e: Edit) => string;
   /** Present while a change waits to be saved. */
@@ -205,21 +244,32 @@ const PeopleSection: Component<{
   const [openEmail, setOpenEmail] = createSignal<string | null>(null);
   const [deleting, setDeleting] = createSignal<string | null>(null);
   const [inviting, setInviting] = createSignal(false);
+  const [refused, setRefused] = createSignal("");
+  const show = (email: string | null) => {
+    setRefused("");
+    setOpenEmail(email);
+  };
 
   const shownPlace = () => (props.spaces ? place() : ALL);
   const inPlace = (p: Person) =>
     props.people.grants.some(
       (g) =>
         g.email === p.email &&
-        (shownPlace() === ALL ? props.spaces || g.scope === APP : g.scope === shownPlace()),
+        (shownPlace() === ALL
+          ? props.spaces || g.scope === APP
+          : g.scope === shownPlace()),
     );
   const shown = () => {
     const q = words().trim().toLowerCase();
     return props.people.people
-      .filter((p) => inPlace(p) && `${p.name ?? ""} ${p.email}`.toLowerCase().includes(q))
+      .filter(
+        (p) =>
+          inPlace(p) && `${p.name ?? ""} ${p.email}`.toLowerCase().includes(q),
+      )
       .map((p) => p.email);
   };
-  const person = (email: string) => props.people.people.find((p) => p.email === email);
+  const person = (email: string) =>
+    props.people.people.find((p) => p.email === email);
   const cardRole = (email: string) =>
     roleText(props.people, email, props.spaces ? shownPlace() : APP);
   const opened = () => person(openEmail() ?? "");
@@ -233,12 +283,24 @@ const PeopleSection: Component<{
             {(pending) => (
               <>
                 <TextSublabel>Not saved</TextSublabel>
-                <TooltipIconButton icon="undo" label="Discard changes" onClick={pending().onDiscard} />
-                <TooltipIconButton icon="check" label="Save changes" onClick={pending().onSave} />
+                <TooltipIconButton
+                  icon="undo"
+                  label="Discard changes"
+                  onClick={pending().onDiscard}
+                />
+                <TooltipIconButton
+                  icon="check"
+                  label="Save changes"
+                  onClick={pending().onSave}
+                />
               </>
             )}
           </Show>
-          <TooltipIconButton icon="plus" label="Invite by email" onClick={() => setInviting(true)} />
+          <TooltipIconButton
+            icon="plus"
+            label="Invite by email"
+            onClick={() => setInviting(true)}
+          />
         </ClusterRow>
       </SpreadRow>
       <Show when={props.spaces}>
@@ -259,7 +321,16 @@ const PeopleSection: Component<{
       <For each={shown()}>
         {(email) => (
           <Show when={person(email)}>
-            {(p) => <PersonCard person={p()} role={cardRole(email)} onClick={() => setOpenEmail(email)} />}
+            {(p) => (
+              <TightStack>
+                <PersonCard
+                  person={p()}
+                  role={cardRole(email)}
+                  onClick={() => show(email)}
+                />
+                <FlushDivider aria-hidden="true" />
+              </TightStack>
+            )}
           </Show>
         )}
       </For>
@@ -269,7 +340,7 @@ const PeopleSection: Component<{
 
       <LargeSheetModal
         open={opened() !== undefined && deleting() === null}
-        onClose={() => setOpenEmail(null)}
+        onClose={() => show(null)}
         title={opened() ? nameOf(opened()!) : ""}
       >
         <Show when={opened()}>
@@ -278,8 +349,8 @@ const PeopleSection: Component<{
               people={props.people}
               person={p()}
               spaces={props.spaces}
-              refused={props.refused}
-              onEdit={(e) => props.onEdit(e)}
+              refused={refused()}
+              onEdit={(e) => setRefused(props.onEdit(e))}
               onDelete={() => setDeleting(p().email)}
             />
           )}
@@ -293,7 +364,10 @@ const PeopleSection: Component<{
           {
             title: "Loses",
             lines: props.people.grants
-              .filter((g) => g.email === deleting())
+              .filter(
+                (g) =>
+                  g.email === deleting() && (props.spaces || g.scope === APP),
+              )
               .map((g) => `${placeName(g.scope)}: ${g.role}`),
           },
         ]}
@@ -301,9 +375,13 @@ const PeopleSection: Component<{
         onClose={() => setDeleting(null)}
         onConfirm={() => {
           const refused = props.onEdit({ kind: "delete", email: deleting()! });
-          if (refused) return Promise.resolve({ kind: "refused" as const, reason: refused });
+          if (refused)
+            return Promise.resolve({
+              kind: "refused" as const,
+              reason: refused,
+            });
           setDeleting(null);
-          setOpenEmail(null);
+          show(null);
           return Promise.resolve({ kind: "done" as const });
         }}
       />
@@ -314,7 +392,12 @@ const PeopleSection: Component<{
         action="Invite"
         fields={{
           email: { kind: "text", label: "Email" },
-          role: { kind: "choice", label: "Role", options: ROLE_OPTIONS, start: ROLES[ROLES.length - 1] },
+          role: {
+            kind: "choice",
+            label: "Role",
+            options: ROLE_OPTIONS,
+            start: ROLES[ROLES.length - 1],
+          },
           place: {
             kind: "choice",
             label: "Space",
@@ -332,7 +415,11 @@ const PeopleSection: Component<{
             scope: (props.spaces && v.place) || APP,
             at: TODAY,
           });
-          if (refused) return Promise.resolve({ kind: "refused" as const, reason: refused });
+          if (refused)
+            return Promise.resolve({
+              kind: "refused" as const,
+              reason: refused,
+            });
           setInviting(false);
           return Promise.resolve({ kind: "done" as const });
         }}
@@ -343,10 +430,19 @@ const PeopleSection: Component<{
 
 // A stand-in for the app's Auth0 client, so the Sign-in layer can be shown.
 const DEMO_AUTH: AuthApi = {
-  getAuth0User: async () => ({ sub: "google-oauth2|1", name: "Dana Ortiz", email: "dana@acme.co" }),
+  getAuth0User: async () => ({
+    sub: "google-oauth2|1",
+    name: "Dana Ortiz",
+    email: "dana@acme.co",
+  }),
   logout: async () => {},
   getMyIdentities: async () => [
-    { provider: "google-oauth2", user_id: "1", connection: "google-oauth2", isSocial: true },
+    {
+      provider: "google-oauth2",
+      user_id: "1",
+      connection: "google-oauth2",
+      isSocial: true,
+    },
   ],
   linkAnotherMethod: async () => [],
   unlinkMethod: async () => [],
@@ -362,14 +458,15 @@ const PeopleAccessBench: Component = () => {
   const [book, setBook] = createSignal<Book>(open(SAMPLE));
   const [modules, setModules] = createSignal("spaces");
   const [sync, setSync] = createSignal<Sync>("live");
-  const [refused, setRefused] = createSignal("");
+  const rules = (): Rules => ({
+    roles: ROLES,
+    places: modules() === "spaces" ? PLACES : PLACES.slice(0, 1),
+  });
 
   const change = (e: Edit): string => {
-    const result = edit(ROLES, sync(), book(), e);
-    const why = result.ok ? "" : result.refused;
-    setRefused(why);
+    const result = edit(rules(), sync(), book(), e);
     if (result.ok) setBook(result.value);
-    return why;
+    return result.ok ? "" : result.refused;
   };
   const pickSync = (next: string) => {
     setBook(save(book()));
@@ -378,7 +475,10 @@ const PeopleAccessBench: Component = () => {
   const pending = () =>
     book().saved === book().draft
       ? undefined
-      : { onSave: () => setBook(save(book())), onDiscard: () => setBook(discard(book())) };
+      : {
+          onSave: () => setBook(save(book())),
+          onDiscard: () => setBook(discard(book())),
+        };
 
   return (
     <SpacedStack>
@@ -386,6 +486,7 @@ const PeopleAccessBench: Component = () => {
         <SettingRow label="Modules">
           <SmallSegmentedControl
             options={[
+              { value: "signin", label: "Sign-in" },
               { value: "members", label: "Members" },
               { value: "spaces", label: "+ Spaces" },
             ]}
@@ -405,26 +506,27 @@ const PeopleAccessBench: Component = () => {
         </SettingRow>
       </SettingsSection>
 
-      <PeopleSection
-        people={book().draft}
-        spaces={modules() === "spaces"}
-        refused={refused()}
-        onEdit={change}
-        pending={pending()}
-      />
+      <Show when={modules() !== "signin"}>
+        <PeopleSection
+          people={book().draft}
+          spaces={modules() === "spaces"}
+          onEdit={change}
+          pending={pending()}
+        />
 
-      <SettingsSection title="Prototype: what another person sees">
-        <For each={book().saved.people}>
-          {(p) => (
-            <SpreadRow>
-              <TextSublabel>{nameOf(p)}</TextSublabel>
-              <TextSublabel>
-                {`${statusText(p)} · ${roleText(book().saved, p.email, modules() === "spaces" ? ALL : APP)}`}
-              </TextSublabel>
-            </SpreadRow>
-          )}
-        </For>
-      </SettingsSection>
+        <SettingsSection title="Prototype: what another person sees">
+          <For each={book().saved.people}>
+            {(p) => (
+              <SpreadRow>
+                <TextSublabel>{nameOf(p)}</TextSublabel>
+                <TextSublabel>
+                  {`${statusText(p)} · ${roleText(book().saved, p.email, modules() === "spaces" ? ALL : APP)}`}
+                </TextSublabel>
+              </SpreadRow>
+            )}
+          </For>
+        </SettingsSection>
+      </Show>
 
       <ManagedListSection auth={DEMO_AUTH} mergeBeforeLink={async () => {}} />
     </SpacedStack>

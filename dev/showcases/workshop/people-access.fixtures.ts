@@ -10,9 +10,28 @@ export const SPACES = [
 
 export const SAMPLE: People = {
   people: [
-    { email: "dana@acme.co", name: "Dana Ortiz", invited: "2026-10-02", joined: "2026-10-02", lastActive: "2027-01-01" },
-    { email: "lee@acme.co", name: "Lee Park", invited: "2026-11-15", joined: "2026-11-16", lastActive: "2026-12-29" },
-    { email: "sam.whitfield@northharbor.example", name: "Sam Whitfield", invited: "2026-09-01", joined: "2026-09-03", lastActive: "2026-10-12", revoked: "2026-12-01" },
+    {
+      email: "dana@acme.co",
+      name: "Dana Ortiz",
+      invited: "2026-10-02",
+      joined: "2026-10-02",
+      lastActive: "2027-01-01",
+    },
+    {
+      email: "lee@acme.co",
+      name: "Lee Park",
+      invited: "2026-11-15",
+      joined: "2026-11-16",
+      lastActive: "2026-12-29",
+    },
+    {
+      email: "sam.whitfield@northharbor.example",
+      name: "Sam Whitfield",
+      invited: "2026-09-01",
+      joined: "2026-09-03",
+      lastActive: "2026-10-12",
+      revoked: "2026-12-01",
+    },
     { email: "mo@acme.co", invited: "2026-12-28" },
   ],
   grants: [

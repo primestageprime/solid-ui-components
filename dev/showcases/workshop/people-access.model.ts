@@ -16,6 +16,12 @@ export type Grant = { email: string; scope: string; role: string };
 export type People = { people: Person[]; grants: Grant[] };
 export type Status = "invited" | "active" | "revoked";
 export type Sync = "live" | "save";
+/** What the app turns on. `roles[0]` is the owner; `places` is APP alone
+ *  without Spaces, so grants in other places count for nothing. */
+export type Rules = {
+  roles: string[];
+  places: { id: string; label: string }[];
+};
 
 export type Edit =
   | { kind: "invite"; email: string; scope: string; role: string; at: string }
@@ -38,22 +44,24 @@ export const statusOf = (p: Person): Status =>
 const isActive = (s: People, email: string): boolean =>
   s.people.some((p) => p.email === email && statusOf(p) === "active");
 
-/** Is `email` the only active owner of some scope? `roles[0]` is the owner. */
-export const isSoleOwner = (roles: string[], s: People, email: string): boolean => {
-  const owners = (scope: string) =>
-    s.grants.filter((g) => g.scope === scope && g.role === roles[0] && isActive(s, g.email));
-  return s.grants.some((g) => {
-    const found = owners(g.scope);
-    return g.email === email && found.length === 1 && found[0].email === email;
-  });
-};
+const owners = (rules: Rules, s: People, scope: string): Grant[] =>
+  s.grants.filter(
+    (g) =>
+      g.scope === scope && g.role === rules.roles[0] && isActive(s, g.email),
+  );
 
-const ownerlessAfter = (roles: string[], before: People, after: People): boolean =>
-  before.grants.some((g) => {
-    const owned = (s: People) =>
-      s.grants.some((x) => x.scope === g.scope && x.role === roles[0] && isActive(s, x.email));
-    return owned(before) && !owned(after);
-  });
+/** The first enabled place that has an owner `before` and none `after`. */
+const orphanedPlace = (rules: Rules, before: People, after: People) =>
+  rules.places.find(
+    (p) =>
+      owners(rules, before, p.id).length > 0 &&
+      owners(rules, after, p.id).length === 0,
+  );
+
+const onLastPlace = (rules: Rules, s: People, email: string): boolean =>
+  s.grants.filter(
+    (g) => g.email === email && rules.places.some((p) => p.id === g.scope),
+  ).length <= 1;
 
 const patch = (s: People, email: string, change: Partial<Person>): People => ({
   ...s,
@@ -63,9 +71,13 @@ const patch = (s: People, email: string, change: Partial<Person>): People => ({
 const without = (s: People, email: string, scope: string): Grant[] =>
   s.grants.filter((g) => !(g.email === email && g.scope === scope));
 
-const invite = (s: People, e: Extract<Edit, { kind: "invite" }>): Result<People> => {
+const invite = (
+  s: People,
+  e: Extract<Edit, { kind: "invite" }>,
+): Result<People> => {
   const email = e.email.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return no("Not an email address");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return no("Not an email address");
   const known = s.people.find((p) => p.email === email);
   if (known?.revoked) return no("Revoked: restore first");
   if (s.grants.some((g) => g.email === email && g.scope === e.scope))
@@ -83,7 +95,13 @@ const change = (s: People, e: Exclude<Edit, { kind: "invite" }>): People => {
     case "accept":
       return patch(s, e.email, { joined: e.at, lastActive: e.at });
     case "role":
-      return { ...s, grants: [...without(s, e.email, e.scope), { email: e.email, scope: e.scope, role: e.role }] };
+      return {
+        ...s,
+        grants: [
+          ...without(s, e.email, e.scope),
+          { email: e.email, scope: e.scope, role: e.role },
+        ],
+      };
     case "leave":
       return { ...s, grants: without(s, e.email, e.scope) };
     case "revoke":
@@ -98,10 +116,14 @@ const change = (s: People, e: Exclude<Edit, { kind: "invite" }>): People => {
   }
 };
 
-export const apply = (roles: string[], s: People, e: Edit): Result<People> => {
+export const apply = (rules: Rules, s: People, e: Edit): Result<People> => {
   if (e.kind === "invite") return invite(s, e);
   const next = change(s, e);
-  return ownerlessAfter(roles, s, next) ? no("The last owner stays") : yes(next);
+  const orphaned = orphanedPlace(rules, s, next);
+  if (orphaned) return no(`Last owner of ${orphaned.label}`);
+  if (e.kind === "leave" && onLastPlace(rules, s, e.email))
+    return no("Their last place: revoke or delete instead");
+  return yes(next);
 };
 
 // --- Sync: the same edits, published at once or at save --------------------
@@ -112,17 +134,26 @@ export const open = (s: People): Book => ({ saved: s, draft: s });
 export const save = (b: Book): Book => open(b.draft);
 export const discard = (b: Book): Book => open(b.saved);
 
-export const edit = (roles: string[], sync: Sync, b: Book, e: Edit): Result<Book> => {
-  const r = apply(roles, b.draft, e);
+export const edit = (
+  rules: Rules,
+  sync: Sync,
+  b: Book,
+  e: Edit,
+): Result<Book> => {
+  const r = apply(rules, b.draft, e);
   if (!r.ok) return no(r.refused);
-  return yes(sync === "live" ? open(r.value) : { saved: b.saved, draft: r.value });
+  return yes(
+    sync === "live" ? open(r.value) : { saved: b.saved, draft: r.value },
+  );
 };
 
 /** Headless observation: one line per person. */
 export const dump = (s: People): string =>
   s.people
     .map((p) => {
-      const grants = s.grants.filter((g) => g.email === p.email).map((g) => `${g.scope}:${g.role}`);
+      const grants = s.grants
+        .filter((g) => g.email === p.email)
+        .map((g) => `${g.scope}:${g.role}`);
       return `${p.email} | ${statusOf(p)} | ${grants.join(", ")}`;
     })
     .join("\n");
