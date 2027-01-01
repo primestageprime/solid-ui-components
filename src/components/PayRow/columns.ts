@@ -205,6 +205,10 @@ export const HeadsAndFigures = createRow({ align: "center", gap: "sm", style: { 
  *  runs 7px on into the empty space before the dots of the ⋮. A longer change ends in an ellipsis. */
 export const StackedFigures = createStack({ style: { flex: "none", gap: "0", width: FIGURES_WIDTH, "white-space": "nowrap", "font-variant-numeric": "tabular-nums" } });
 export const FigureAndChange = createRow({ align: "center", gap: "xs", style: { "min-width": "0", "margin-right": "-7px" } });
+/** A figure's change. A long one ends in an ellipsis. */
+export const ChangeSlot = createBox({ style: { "min-width": "0", overflow: "hidden" } });
+/** "(–)", where a figure did not change: faint, so the changes stand out (Adlai, 2026-12-31). */
+export const UNCHANGED: JSX.CSSProperties = { opacity: "0.35" };
 /** A typed figure starts where a plain one does: `SliderField` keeps 6px before its text. */
 export const TypedFigureSlot = createRow({ align: "center", style: { flex: "none", "margin-left": "-6px", "margin-right": "-6px" } });
 export const FigureSlot = createRow({ align: "center", justify: "end", style: { flex: "1 1 auto", "min-width": "0" } });

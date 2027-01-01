@@ -11,11 +11,13 @@ import { type About, WithAbout } from "./about";
 import {
   AmountColumn,
   BadgeSlot,
+  ChangeSlot,
   FigureAndChange,
   FigureColumn,
   FigureSlot,
   StackedFigures,
   TypedFigureSlot,
+  UNCHANGED,
   fadeOf,
 } from "./columns";
 
@@ -77,7 +79,7 @@ export interface PayRowEach {
 }
 
 const Change: Component<{ readonly delta: string | null | undefined }> = (p) => (
-  <Show when={p.delta === null ? "–" : p.delta}>{(d) => <RowPersonLabel data-row-delta="">{`(${d()})`}</RowPersonLabel>}</Show>
+  <Show when={p.delta === null ? "–" : p.delta}>{(d) => <ChangeSlot data-row-delta="" style={p.delta === null ? UNCHANGED : {}}><RowPersonLabel>{`(${d()})`}</RowPersonLabel></ChangeSlot>}</Show>
 );
 
 /** The two-line row's figures: the amount, and the pay of each under it, each with its change after it.

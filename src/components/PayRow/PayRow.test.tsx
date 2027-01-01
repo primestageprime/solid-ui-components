@@ -172,6 +172,8 @@ describe("the figures of a two-line row", () => {
   it("say (–) where a figure did not change, and nothing where there is nothing to compare it with", () => {
     const c = row({ delta: null, each: { ...each, delta: null } });
     expect([...c.querySelectorAll("[data-row-delta]")].map((n) => n.textContent)).toEqual(["(–)", "(–)"]);
+    expect([...c.querySelectorAll<HTMLElement>("[data-row-delta]")].every((n) => n.style.opacity !== "")).toBe(true);
+    expect(row().querySelector<HTMLElement>("[data-row-delta]")?.style.opacity).toBe("");
     expect(row({ delta: "", each: { amount: "$50k", word: "each" } }).querySelector("[data-row-delta]")).toBeNull();
   });
 
