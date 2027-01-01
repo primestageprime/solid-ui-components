@@ -3,7 +3,8 @@
 // two things a person can change about who they are, display name and email. Two
 // `SettingRow`s holding a `ThemedInput`. A field saves on Enter or when focus leaves it;
 // a malformed email is not saved and the row says so.
-import { type Component, createSignal } from "solid-js";
+import { attrValue, createSignal } from "../../internal/solid-compat";
+import type { Component } from "solid-js";
 import { ThemedInput } from "../Inputs";
 import { SettingRow, SettingsSection } from "../SettingsSection";
 import { type IdentityField, identityCommit, validIdentity } from "./identityCommit";
