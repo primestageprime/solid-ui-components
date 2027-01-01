@@ -81,15 +81,15 @@ describe("TopBarActions", () => {
     fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
     const rows = screen.getAllByRole("menuitem");
     expect(rows.map((r) => r.textContent?.trim())).toEqual([
+      "Light",
+      "Dark",
       "Settings",
       "Workshop",
       "Cases",
-      "Light",
-      "Dark",
       "Sign out",
     ]);
-    expect(rows.map((r) => r.getAttribute("href"))).toEqual([null, "/workshop", "/cases", null, null, null]);
-    expect(rows.map((r) => r.getAttribute("aria-current"))).toEqual([null, null, "page", "true", null, null]);
+    expect(rows.map((r) => r.getAttribute("href"))).toEqual([null, null, null, "/workshop", "/cases", null]);
+    expect(rows.map((r) => r.getAttribute("aria-current"))).toEqual(["true", null, null, null, "page", null]);
     expect(screen.getByText("Dev")).toBeTruthy();
   });
 
@@ -97,9 +97,9 @@ describe("TopBarActions", () => {
     setup({ menuPages: undefined });
     fireEvent.click(screen.getByRole("button", { name: /Account menu/ }));
     expect(screen.getAllByRole("menuitem").map((r) => r.textContent?.trim())).toEqual([
-      "Settings",
       "Light",
       "Dark",
+      "Settings",
       "Sign out",
     ]);
     expect(screen.getByText("Theme")).toBeTruthy();

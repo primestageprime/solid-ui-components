@@ -161,9 +161,9 @@ describe("UserMenu theme", () => {
     return { onChange, onSelect };
   };
 
-  it("lists the caller's items, the stock themes, then Sign out", () => {
+  it("lists the stock themes, the caller's items, then Sign out", () => {
     setup();
-    expect(itemLabels()).toEqual(["Settings", "HUD", "Material 3", "Material 3 (dark)", "Sign out"]);
+    expect(itemLabels()).toEqual(["HUD", "Material 3", "Material 3 (dark)", "Settings", "Sign out"]);
     expect(document.body.querySelector('[aria-checked="true"]')?.getAttribute("aria-label")).toBe("Material 3");
   });
 
@@ -184,7 +184,13 @@ describe("UserMenu theme", () => {
     fireEvent.keyDown(hud, { key: "ArrowLeft" });
     expect(document.activeElement).toBe(dark);
     fireEvent.keyDown(dark, { key: "ArrowDown" });
-    expect(document.activeElement?.textContent?.trim()).toBe("Sign out");
+    expect(document.activeElement?.textContent?.trim()).toBe("Settings");
+  });
+
+  it("heads the rows under the theme line once, as Account", () => {
+    setup();
+    const headings = [...document.body.querySelectorAll(".sui-popover-menu__group")].map((el) => el.textContent);
+    expect(headings).toEqual(["Theme", "Account"]);
   });
 
   it("reports a picked theme to theme.onChange, and never to onSelect", () => {
