@@ -12,6 +12,7 @@ import { SettingsPageStack } from "../../src/components/Layout";
 import { Picker } from "../../src/components/Picker";
 import { SegmentedControl } from "../../src/components/SegmentedControl";
 import { SettingRow, SettingsSection } from "../../src/components/SettingsSection";
+import { TimeFormatSetting } from "../../src/components/SettingsTabs";
 import { CardSurface } from "../../src/components/Surface";
 import {
   CaptionLabel,
@@ -49,6 +50,7 @@ const Settings: Component = () => {
   const [sync, setSync] = createSignal(true);
   const [format, setFormat] = createSignal("iso");
   const [scale, setScale] = createSignal("month");
+  const [hour12, setHour12] = createSignal(true);
   const [dark, setDark] = createSignal(true);
   const [flags, setFlags] = createSignal<readonly string[]>(["ladders"]);
   const [roles, setRoles] = createSignal<Record<string, string>>({ ana: "owner", bo: "member" });
@@ -84,6 +86,7 @@ const Settings: Component = () => {
         <SettingRow label="Date format" hint="Every date on screen uses it.">
           <Picker label="Date format" options={DATE_FORMATS} picked={format()} onPick={setFormat} />
         </SettingRow>
+        <TimeFormatSetting hour12={hour12()} onChange={setHour12} />
         <SettingRow label="Today reads">
           <TextBody>2027-01-31 · Jan 31 without the year</TextBody>
         </SettingRow>

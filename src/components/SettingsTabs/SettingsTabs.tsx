@@ -10,6 +10,7 @@ import { TightStack } from "../Layout";
 import { SegmentedControl } from "../SegmentedControl";
 import { TextLabel } from "../Text";
 import { Toggle } from "../Toggle";
+import { TimeFormatSetting } from "./TimeFormatSetting";
 import {
   LOCALES,
   VISIBILITIES,
@@ -31,7 +32,7 @@ export interface LocalizationSettingsProps {
   onChange?: (patch: Partial<LocalizationState>) => void;
 }
 
-/** The Localization settings tab body: a locale choice and a 12-hour toggle, on the persisted stub model or the caller's `value` + `onChange`. */
+/** The Localization settings tab body: a locale choice and the time format, on the persisted stub model or the caller's `value` + `onChange`. */
 export const LocalizationSettings: Component<LocalizationSettingsProps> = (props) => {
   const value = (): LocalizationState => props.value ?? localizationState();
   const change = (patch: Partial<LocalizationState>): void =>
@@ -44,11 +45,7 @@ export const LocalizationSettings: Component<LocalizationSettingsProps> = (props
         value={value().locale}
         onValueChange={(locale) => change({ locale })}
       />
-      <Toggle
-        label="12-hour clock"
-        checked={value().hour12}
-        onCheckedChange={(hour12) => change({ hour12 })}
-      />
+      <TimeFormatSetting hour12={value().hour12} onChange={(hour12) => change({ hour12 })} />
     </TightStack>
   );
 };
