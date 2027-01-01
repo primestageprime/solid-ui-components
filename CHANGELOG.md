@@ -13,7 +13,8 @@
 
 ### Added
 
-- `TimeFormatSetting`: the "Time format" settings row, 24-hour or AM/PM. `LocalizationSettings` uses it in place of its "12-hour clock" toggle
+- `TimeFormatSetting`: the "Time format" settings row, 24-hour or AM/PM. `LocalizationSettings` uses it in place of its "12-hour clock" toggle. The row shows the time now in the picked format
+- `LocalizationSettings` no longer offers a locale choice: apps are US only for now
 - `WeekCalendar`: `clock="24h"` reads `7:30` as morning and labels hours `07:00`, `13:00`; `halfHourRows`, `shadeAlternateDays` and `pinnedHeader` props; `parseWeekCalendarClockTime`; variants `DayClockWeekCalendar`, `HalfHourWeekCalendar`, `ShadedDaysWeekCalendar`, `PinnedHeaderWeekCalendar`. Without `clock`, 1–8 are still PM
 
 ## 0.315.0 — 2026-12-25

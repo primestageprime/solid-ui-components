@@ -12,7 +12,6 @@ import { TextLabel } from "../Text";
 import { Toggle } from "../Toggle";
 import { TimeFormatSetting } from "./TimeFormatSetting";
 import {
-  LOCALES,
   VISIBILITIES,
   localizationState,
   setLocalization,
@@ -22,7 +21,6 @@ import {
   type SharingState,
 } from "./settingsState";
 
-const LOCALE_OPTIONS = map((value) => ({ value }), LOCALES);
 const VISIBILITY_OPTIONS = map((value) => ({ value }), VISIBILITIES);
 
 export interface LocalizationSettingsProps {
@@ -32,19 +30,13 @@ export interface LocalizationSettingsProps {
   onChange?: (patch: Partial<LocalizationState>) => void;
 }
 
-/** The Localization settings tab body: a locale choice and the time format, on the persisted stub model or the caller's `value` + `onChange`. */
+/** The Localization settings tab body: the time format (no locale choice: apps are US only for now), on the persisted stub model or the caller's `value` + `onChange`. */
 export const LocalizationSettings: Component<LocalizationSettingsProps> = (props) => {
   const value = (): LocalizationState => props.value ?? localizationState();
   const change = (patch: Partial<LocalizationState>): void =>
     (props.onChange ?? setLocalization)(patch);
   return (
     <TightStack>
-      <TextLabel>Language and region</TextLabel>
-      <SegmentedControl
-        options={LOCALE_OPTIONS}
-        value={value().locale}
-        onValueChange={(locale) => change({ locale })}
-      />
       <TimeFormatSetting hour12={value().hour12} onChange={(hour12) => change({ hour12 })} />
     </TightStack>
   );

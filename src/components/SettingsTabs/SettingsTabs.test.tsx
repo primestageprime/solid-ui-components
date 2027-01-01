@@ -1,5 +1,5 @@
 import { fireEvent, render } from "@solidjs/testing-library";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LocalizationSettings, SharingSettings } from "./SettingsTabs";
 import { TimeFormatSetting } from "./TimeFormatSetting";
 import { localizationState, setLocalization, setSharing, sharingState } from "./settingsState";
@@ -11,21 +11,27 @@ beforeEach(() => {
 });
 
 describe("generic settings tabs", () => {
-  it("driven by value and onChange, the stub model is left alone", () => {
+  it("localization has no region choice, and driven by the app leaves the stub model alone", () => {
     const seen: unknown[] = [];
-    const { getByText } = render(() => (
-      <LocalizationSettings value={{ locale: "fr-FR", hour12: true }} onChange={(p) => seen.push(p)} />
+    const { getByText, queryByText } = render(() => (
+      <LocalizationSettings value={{ locale: "en-US", hour12: true }} onChange={(p) => seen.push(p)} />
     ));
-    fireEvent.click(getByText("en-GB"));
-    expect(seen).toEqual([{ locale: "en-GB" }]);
-    expect(localizationState().locale).toBe("en-US");
+    expect(queryByText("en-GB")).toBeNull();
+    fireEvent.click(getByText("24-hour"));
+    expect(seen).toEqual([{ hour12: false }]);
+    expect(localizationState().hour12).toBe(false);
   });
 
-  it("localization stores the chosen locale and persists it", () => {
-    const { getByText } = render(() => <LocalizationSettings />);
-    fireEvent.click(getByText("de-DE"));
-    expect(localizationState().locale).toBe("de-DE");
-    expect(JSON.parse(localStorage.getItem("sui.settings.localization.v1") ?? "{}").locale).toBe("de-DE");
+  it("time format shows the time now in the picked format, in the given zone", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-09T23:14:00.000Z"));
+    const { getByText } = render(() => <TimeFormatSetting timeZone="America/Los_Angeles" />);
+    expect(getByText("15:14")).toBeTruthy();
+    fireEvent.click(getByText("AM/PM"));
+    expect(getByText("3:14 PM")).toBeTruthy();
+    vi.advanceTimersByTime(60_000);
+    expect(getByText("3:15 PM")).toBeTruthy();
+    vi.useRealTimers();
   });
 
   it("time format offers 24-hour and AM/PM and stores the choice", () => {
