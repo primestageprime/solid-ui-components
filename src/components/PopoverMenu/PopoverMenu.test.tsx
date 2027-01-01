@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render, fireEvent, cleanup } from "@solidjs/testing-library";
+import { createSignal } from "../../internal/solid-compat";
 import { PopoverMenu, RightPopoverMenu, SubHeaderMenu } from "./index";
 import { ICON_PATHS, type IconName } from "../Icon/Icon";
 
@@ -481,5 +482,42 @@ describe("PopoverMenu placement", () => {
     expect(style.top).toBe("130px");
     expect(style.maxHeight).toBe(`${window.innerHeight - 134}px`);
     expect(style.overflowY).toBe("auto");
+  });
+});
+
+describe("PopoverMenu split line: a pick-one toggle", () => {
+  const radios = (): HTMLElement[] => Array.from(document.body.querySelectorAll<HTMLElement>('[role="menuitemradio"]'));
+
+  /** As an app wires its themes: the pick changes state, and the items are rebuilt from it. */
+  const openSplit = async () => {
+    const picked: string[] = [];
+    const [value, setValue] = createSignal("hud");
+    const row = (id: string) => ({ id, label: id, icon: "gear" as const, iconOnly: true, group: "Theme", active: value() === id });
+    const { container } = render(() => (
+      <PopoverMenu
+        trigger="More"
+        items={[row("hud"), row("dark"), row("light")]}
+        onSelect={(id) => {
+          picked.push(id);
+          setValue(id);
+        }}
+      />
+    ));
+    fireEvent.click(container.querySelector(".sui-popover-menu__trigger")!);
+    await frame();
+    return picked;
+  };
+  const frame = () => new Promise<void>((done) => requestAnimationFrame(() => done()));
+
+  it("a pick applies at once, leaves the menu open and keeps focus on the picked icon", async () => {
+    const picked = await openSplit();
+    for (const [at, id] of [[1, "dark"], [2, "light"], [0, "hud"]] as const) {
+      radios()[at].focus();
+      fireEvent.click(radios()[at]);
+      await frame();
+      expect(picked.at(-1)).toBe(id);
+      expect(radios().map((r) => r.getAttribute("aria-checked"))).toEqual([0, 1, 2].map((i) => String(i === at)));
+      expect(document.activeElement).toBe(radios()[at]);
+    }
   });
 });

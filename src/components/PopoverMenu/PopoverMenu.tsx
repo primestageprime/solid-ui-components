@@ -53,7 +53,8 @@ export interface PopoverMenuItem<Id extends string = string> {
   /**
    * Draws this row as an icon button. A run of `iconOnly` items of one group
    * stands side by side on one line, as a split button. `label` is the button's
-   * accessible name and hover text, `active` its checked state. It needs an
+   * accessible name and hover text, `active` its checked state. Picking one
+   * leaves the menu open. It needs an
    * `icon`; `href`, `description` and `disabled` do not apply.
    */
   iconOnly?: boolean;
@@ -323,7 +324,7 @@ export const PopoverMenu = <Id extends string = string>(
               aria-checked={attrValue(item.active === true ? "true" : "false")}
               aria-label={attrValue(item.label)}
               title={item.label}
-              onClick={() => select(item.id)}
+              onClick={(e) => pick(item.id, e.currentTarget)}
               onKeyDown={handleSplitNav}
             >
               <Show when={item.icon}>{(icon) => <InlineIcon name={icon()} size="md" />}</Show>
@@ -389,6 +390,18 @@ export const PopoverMenu = <Id extends string = string>(
     } finally {
       closeToTrigger();
     }
+  };
+
+  /** A pick on a split line is a toggle, not a command: it applies and the menu stays, so choices can be compared.
+   *  The app's new items may redraw the line, so focus goes back by place. */
+  const pick = (id: Id, button: HTMLElement) => {
+    const at = menuItems().indexOf(button);
+    merged.onSelect(id);
+    requestAnimationFrame(() => {
+      if (!open()) return;
+      computePosition();
+      menuItems()[at]?.focus();
+    });
   };
 
   const containerClass = () => {

@@ -1,0 +1,1 @@
+- `PopoverMenu`: a pick on a split line (`iconOnly` items, such as the themes in `UserMenu`) applies at once and leaves the menu open, with focus on the picked icon. Other rows still close the menu.
