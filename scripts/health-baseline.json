@@ -1,7 +1,7 @@
 {
   "bareHexCss": 5,
   "bareHexTsx": 0,
-  "inlineStyleSrc": 74,
+  "inlineStyleSrc": 76,
   "inlineStyleShowcases": 17,
   "dotChains": 8,
   "collectionMethodCalls": 36,
@@ -21,9 +21,9 @@
   "compositesWithOwnCss": 49,
   "_raises": {
     "inlineStyleSrc": {
-      "from": 73,
-      "to": 74,
-      "reason": "ReadoutMarks puts labels, chips and the hover card at points computed from the data; one shared Placed element carries the left and top"
+      "from": 74,
+      "to": 76,
+      "reason": "Long tables set two measured sizes: a gap row's height and a held column width (roundtuit #1042)"
     },
     "collectionMethodCalls": {
       "from": 31,

@@ -14,7 +14,7 @@ import {
   onCleanup,
   untrack,
 } from "solid-js";
-import { map } from "../../fn";
+import { every, filter, find, flatMap, map } from "../../fn";
 import { observeSize } from "../../internal/dom/observeSize";
 import {
   DRAW_ALL_UP_TO,
@@ -60,8 +60,8 @@ export const widest = (
   seen: readonly number[],
 ): readonly number[] => {
   if (held.length !== seen.length) return seen;
-  const next = seen.map((width, i) => Math.max(width, held[i] as number));
-  return next.every((width, i) => width === held[i]) ? held : next;
+  const next = map((width, i) => Math.max(width, held[i] as number), seen);
+  return every((width, i) => width === held[i], next) ? held : next;
 };
 
 export function createTableWindow<T extends object>(deps: {
@@ -101,10 +101,11 @@ export function createTableWindow<T extends object>(deps: {
     const keys = rowKeys();
     const key = focused();
     const at = key === undefined ? -1 : keys.indexOf(key);
-    const near = at < 0 ? [] : keys.slice(Math.max(0, at - 1), at + 2);
+    const near = at < 0 ? [] : filter((_, i) => Math.abs(i - at) <= 1, keys);
     return new Set(
-      [...near, dragged(), keys.at(-1)].filter(
+      filter(
         (k): k is string => k !== undefined,
+        [...near, dragged(), keys[keys.length - 1]],
       ),
     );
   });
@@ -115,8 +116,9 @@ export function createTableWindow<T extends object>(deps: {
   const holdWidths = () => {
     const el = table();
     if (!el || !deps.holdWidths()) return;
-    const row = bodyRows(el).find((r) =>
-      [...r.cells].every((c) => c.colSpan === 1),
+    const row = find(
+      (r: HTMLTableRowElement) => every((c) => c.colSpan === 1, [...r.cells]),
+      bodyRows(el),
     );
     if (!row) return;
     const seen = map(
@@ -161,10 +163,10 @@ export function createTableWindow<T extends object>(deps: {
     if (!rowWindow.windowed()) return deps.rows();
     const rows = deps.rows();
     // A slot can outlive its row for the moment the list is getting shorter.
-    return slots().flatMap((s) => {
+    return flatMap((s) => {
       const row = rows[s.index];
       return row === undefined ? [] : [row];
-    });
+    }, slots());
   });
 
   /** A drawn row's place among all the rows. */
@@ -228,6 +230,7 @@ export function TableGapRow(props: {
 }): JSX.Element {
   return (
     <Show when={props.height > 0}>
+      {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a <tr> takes no focus */}
       <tr class="hud-table__gap" aria-hidden="true">
         <td
           class="hud-table__virtual-spacer-cell"

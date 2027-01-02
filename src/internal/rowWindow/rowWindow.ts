@@ -91,7 +91,7 @@ export const sameSlots = (
       return (
         other != null &&
         other.length === slots.length &&
-        slots.every((slot, i) => sameSlot(slot, other[i]))
+        every((slot, i) => sameSlot(slot, other[i]), slots)
       );
     },
     [...a],

@@ -235,3 +235,15 @@ describe("widest", () => {
     expect(widest(held, [1, 2, 3])).toEqual([1, 2, 3]);
   });
 });
+
+describe("a dragged row", () => {
+  it("stays drawn while it is scrolled away, until the drag ends", () => {
+    const c = show(items(10_000));
+    const row = rows(c)[3]!;
+    fireEvent.dragStart(row);
+    scrollTo(c, 100_000);
+    expect(names(c)).toContain("i3");
+    fireEvent.dragEnd(row);
+    expect(names(c)).not.toContain("i3");
+  });
+});
