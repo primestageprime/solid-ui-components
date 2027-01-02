@@ -156,7 +156,13 @@ try {
   browser = await chromium.launch({
     channel: "chrome",
     headless: !process.argv.includes("--headed"),
-    args: process.argv.includes("--uncapped") ? ["--disable-frame-rate-limit", "--disable-gpu-vsync"] : [],
+    args: [
+      // A window behind others is throttled to a few frames a second.
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding",
+      "--disable-background-timer-throttling",
+      ...(process.argv.includes("--uncapped") ? ["--disable-frame-rate-limit", "--disable-gpu-vsync"] : []),
+    ],
   });
   const url = server.resolvedUrls.local[0];
   const out = { rows };

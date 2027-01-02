@@ -73,6 +73,8 @@ export function createTableWindow<T extends object>(deps: {
   headerRows: Accessor<number>;
   /** Hold column widths across a scroll. Off for a fixed layout. */
   holdWidths: Accessor<boolean>;
+  /** Names the columns drawn: held widths belong to these. */
+  columnsKey: Accessor<string>;
 }) {
   const [table, setTable] = createSignal<HTMLTableElement>();
 
@@ -132,6 +134,11 @@ export function createTableWindow<T extends object>(deps: {
     root: table,
     dom: TABLE_ROW_DOM,
     beforeMove: holdWidths,
+    // Once held, a wider cell that comes into view widens its column for good,
+    // so the rows do not re-wrap back and forth as it comes and goes.
+    afterDraw: () => {
+      if (untrack(widths).length) holdWidths();
+    },
     leaves: createMemo(() =>
       rowKeys().length ? [{ key: BODY, rowKeys: rowKeys() }] : [],
     ),
@@ -152,7 +159,11 @@ export function createTableWindow<T extends object>(deps: {
   });
   createEffect(
     on(
-      [() => deps.holdWidths(), () => rowWindow.windowed()],
+      [
+        () => deps.holdWidths(),
+        () => deps.columnsKey(),
+        () => rowWindow.windowed(),
+      ],
       () => untrack(widths).length && setWidths([]),
       { defer: true },
     ),
@@ -169,9 +180,17 @@ export function createTableWindow<T extends object>(deps: {
     }, slots());
   });
 
+  // By row, not by drawn position: a scroll moves rows on the page but leaves
+  // their place in the data, so nothing a row built from it is built again.
+  const places = createMemo(
+    () =>
+      new Map<T, number>(
+        rowWindow.windowed() ? map((row, i) => [row, i], [...deps.rows()]) : [],
+      ),
+  );
   /** A drawn row's place among all the rows. */
-  const indexOf = (drawnAt: number): number =>
-    rowWindow.windowed() ? (slots()[drawnAt]?.index ?? drawnAt) : drawnAt;
+  const indexOf = (row: T, drawnAt: number): number =>
+    places().get(row) ?? drawnAt;
   const when = <V,>(value: () => V): V | undefined =>
     rowWindow.windowed() ? value() : undefined;
 
@@ -187,13 +206,14 @@ export function createTableWindow<T extends object>(deps: {
     rowCount: (): number | undefined =>
       when(() => deps.headerRows() + deps.rows().length),
     /** `aria-rowindex` on a body <tr>. */
-    rowIndexFor: (drawnAt: number): number | undefined =>
-      when(() => deps.headerRows() + indexOf(drawnAt) + 1),
+    rowIndexFor: (dataIndex: number): number | undefined =>
+      when(() => deps.headerRows() + dataIndex + 1),
     /** `aria-rowindex` on the header <tr> at this depth, from 0. */
     headerIndex: (depth: number): number | undefined => when(() => depth + 1),
     /** Striping by place in the data: the drawn rows' own order moves. */
-    striped: (drawnAt: number): boolean =>
-      rowWindow.windowed() && indexOf(drawnAt) % 2 === 1,
+    // An attribute: a write to `class` would drop a class set beside it.
+    stripe: (dataIndex: number): "" | undefined =>
+      when(() => (dataIndex % 2 === 1 ? ("" as const) : undefined)),
     widths,
     body: {
       onFocusIn: (e: FocusEvent) => setFocused(ownRowKey(e)),

@@ -34,6 +34,11 @@ import {
 /** A list of this many rows or fewer draws them all. */
 export const DRAW_ALL_UP_TO = 100;
 
+/** The most draws measured in a row before the page next moves. A list
+ *  settles in three or four. One whose row heights depend on which rows are
+ *  drawn (a table that re-wraps for a wide cell) never does, and stops here. */
+const SETTLE = 8;
+
 /** How a list marks its parts on the page. */
 export interface RowDom {
   /** Each leaf's body: the box that holds its drawn rows and their gaps. */
@@ -114,6 +119,8 @@ export function createRowWindow(deps: {
   dom: RowDom;
   /** Called on a scroll, before the rows change. */
   beforeMove?: () => void;
+  /** Called after each draw, before its rows are measured. */
+  afterDraw?: () => void;
   /** The open leaves, top to bottom. */
   leaves: Accessor<readonly LeafRows[]>;
   /** Rows to draw wherever they are. */
@@ -156,6 +163,8 @@ export function createRowWindow(deps: {
     { equals: sameSlots },
   );
 
+  // Draws measured since the page last moved.
+  let draws = 0;
   // Styles are slow to read on each scroll, so the list is kept until a resize.
   let clippers: readonly Element[] | undefined;
   const clippersFor = (root: Element) => (clippers ??= clippersOf(root));
@@ -178,11 +187,13 @@ export function createRowWindow(deps: {
     if (!windowed() || !root) return;
     const remeasure = () => {
       clippers = undefined;
+      draws = 0;
       measure();
     };
     const onScroll = (e: Event) => {
       if (!(e.target instanceof Node && e.target.contains(root))) return;
       deps.beforeMove?.();
+      draws = 0;
       measure();
     };
     const last = lastIn.get(outerScroller(root));
@@ -213,10 +224,13 @@ export function createRowWindow(deps: {
   });
 
   // After each draw, before the paint: measure the rows that are new. It ends
-  // because `addReading` returns the same object once nothing is new.
+  // when `addReading` finds nothing new, or at SETTLE draws.
   createEffect(() => {
     slots();
-    if (windowed()) measure();
+    if (!windowed() || draws >= SETTLE) return;
+    draws += 1;
+    deps.afterDraw?.();
+    measure();
   });
 
   return { windowed, slotsIn: (leafKey) => slots().get(leafKey) ?? NO_ROWS };

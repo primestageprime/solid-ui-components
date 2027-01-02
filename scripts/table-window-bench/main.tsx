@@ -23,6 +23,8 @@ const columns = [
   { id: "sensor", header: "Sensor", accessor: "sensor" as const },
   { id: "value", header: "Value", accessor: "value" as const, sortable: true, align: "right" as const },
   { id: "note", header: "Note", accessor: "note" as const },
+  // One cell, mid-table, is far wider than any other: the column grows for it.
+  { id: "code", header: "Code", accessor: (r: Reading) => <span style={{ "white-space": "nowrap" }}>{r.id === "r5000" ? "CALIBRATION-HOLD-NORTH-EAST" : "OK"}</span> },
   { id: "open", header: "", accessor: (r: Reading) => <button type="button">Open {r.id}</button> },
 ];
 

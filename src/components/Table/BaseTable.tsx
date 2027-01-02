@@ -40,6 +40,7 @@ import {
   createTableWindow,
 } from "./createTableWindow";
 import { cardLabel, cardRole, stacksToCards, titleColumn } from "./cards";
+import { join, map } from "../../fn";
 import "./Table.css";
 import "./cards.css";
 import "../../internal/style/dropTarget.css";
@@ -224,6 +225,8 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
     idOf,
     headerRows: () => (columnGroups() ? 2 : 1),
     holdWidths: () => !local.fixedLayout,
+    columnsKey: () =>
+      `${join(",", map((c) => c.id, local.columns))}|${!!local.rowActions}`,
   });
 
   /** Shared body-cell style — width clamp + alignment. */
@@ -446,7 +449,9 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
             >
               <For each={rowWindow.drawn()}>
                 {(row, drawnAt) => {
-                  const rowIndex = () => rowWindow.indexOf(drawnAt());
+                  const rowIndex = createMemo(() =>
+                    rowWindow.indexOf(row, drawnAt()),
+                  );
                   // Per-row tail-collapse: index of the column from which the row
                   // collapses into one spanning cell, or -1 for normal rendering
                   // (no spanRow, returned null, or an unknown fromColumnId).
@@ -471,12 +476,10 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                       />
                       <tr
                         data-row-key={rowWindow.keyFor(row)}
-                        aria-rowindex={rowWindow.rowIndexFor(drawnAt())}
+                        aria-rowindex={rowWindow.rowIndexFor(rowIndex())}
+                        data-stripe={rowWindow.stripe(rowIndex())}
                         class={`hud-table__row ${local.getRowClass?.(row, rowIndex()) || ""}`}
                         classList={{
-                          "hud-table__row--stripe": rowWindow.striped(
-                            drawnAt(),
-                          ),
                           "hud-table__row--highlighted":
                             local.highlighted?.(row, rowIndex()) ?? false,
                           "hud-table__row--selected": selected(),

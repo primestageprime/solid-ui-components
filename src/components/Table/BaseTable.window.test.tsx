@@ -158,7 +158,7 @@ describe("a long table", () => {
     const striped = (name: string) =>
       rows(c)
         .find((r) => r.cells[0]!.textContent === name)!
-        .classList.contains("hud-table__row--stripe");
+        .hasAttribute("data-stripe");
     expect(striped("i5001")).toBe(true);
     expect(striped("i5000")).toBe(false);
   });
@@ -245,5 +245,117 @@ describe("a dragged row", () => {
     expect(names(c)).toContain("i3");
     fireEvent.dragEnd(row);
     expect(names(c)).not.toContain("i3");
+  });
+});
+
+describe("a long table that scrolls", () => {
+  it("leaves a drawn row's actions alone, and focus on them", () => {
+    const calls: number[] = [];
+    const c = show(items(10_000), {
+      rowActions: (r: Item, i: number) => {
+        calls.push(i);
+        return <button type="button">del {r.id}</button>;
+      },
+    });
+    const button = rows(c)[3]!.querySelectorAll("button")[1]!;
+    button.focus();
+    fireEvent.focusIn(button);
+    calls.length = 0;
+    scrollTo(c, 100_000);
+    expect(document.activeElement).toBe(button);
+    expect(calls).not.toContain(3);
+    calls.length = 0;
+    scrollTo(c, 100_040);
+    expect(calls).not.toContain(5000 + 2);
+  });
+
+  it("drops held widths when the columns change", () => {
+    const [cols, setCols] = createSignal(columns);
+    const c = render(() => (
+      <BaseTable<Item> data={items(500)} columns={cols()} maxHeight="200px" />
+    )).container;
+    scrollTo(c, 2000);
+    expect(c.querySelectorAll("col")).toHaveLength(2);
+    setCols([columns[0]!]);
+    expect(c.querySelectorAll("col")).toHaveLength(0);
+    scrollTo(c, 3000);
+    setCols([{ ...columns[1]!, id: "other" }]);
+    expect(c.querySelectorAll("col")).toHaveLength(0);
+  });
+
+  it("keeps a selectable table's stripes when a row is selected", () => {
+    const store = createSelectionStore();
+    const c = render(() => (
+      <SelectableTable<Item>
+        data={items(500)}
+        columns={columns}
+        getRowId={(r) => r.id}
+        selectionStore={store}
+        maxHeight="200px"
+        striped
+      />
+    )).container;
+    const second = () => rows(c)[1]!;
+    expect(second().hasAttribute("data-stripe")).toBe(true);
+    store.setSelected(new Set(["i1"]));
+    expect(second().classList.contains("hud-table__row--selected")).toBe(true);
+    expect(second().hasAttribute("data-stripe")).toBe(true);
+  });
+});
+
+describe("a long table given new row objects on each read", () => {
+  it("still knows each drawn row's place", () => {
+    const store = createSelectionStore();
+    const c = render(() => (
+      <SelectableTable<Item>
+        data={items(500)}
+        columns={columns}
+        getRowId={(r) => r.id}
+        selectionStore={store}
+        maxHeight="200px"
+      />
+    )).container;
+    scrollTo(c, 4000);
+    const row = rows(c).find((r) => r.cells[1]!.textContent === "i200")!;
+    expect(row.getAttribute("aria-rowindex")).toBe("202");
+  });
+});
+
+describe("a long table whose row heights depend on what is drawn", () => {
+  // A much wider cell re-wraps every row, so drawing it moves it out of view
+  // and leaving it out brings it back.
+  it("settles instead of redrawing for ever, and still follows a scroll", () => {
+    const tall = (el: Element) =>
+      el.closest("tbody")!.querySelector('[data-row-key="i200"]') ? 40 : 20;
+    const flips = installRects((el) => {
+      const box = el.closest(".hud-table__scroll");
+      if (!box) return null;
+      if (el === box)
+        return rectOf({ left: 0, top: 0, width: 300, height: VIEW });
+      const size = (e: Element): number =>
+        e.matches(".hud-table__gap")
+          ? heightOf(e)
+          : e.matches("tr")
+            ? tall(e)
+            : [...e.children].reduce((sum, c) => sum + size(c), 0);
+      const above = el.matches("tr")
+        ? [...el.parentElement!.children].slice(
+            0,
+            [...el.parentElement!.children].indexOf(el),
+          )
+        : [];
+      return rectOf({
+        left: 0,
+        top: above.reduce((sum, c) => sum + size(c), 0) - box.scrollTop,
+        width: 300,
+        height: size(el),
+      });
+    });
+    const c = show(items(500));
+    scrollTo(c, 4000);
+    scrollTo(c, 6000);
+    expect(names(c).length).toBeLessThan(60);
+    expect(names(c)).not.toContain("i200");
+    flips();
   });
 });

@@ -28,7 +28,7 @@ import {
   tableContainerStyle,
 } from "./types";
 import { Button } from "../Button/Button";
-import { map, filter } from "../../fn";
+import { map, filter, join } from "../../fn";
 import { cardLabel, cardRole, stacksToCards, titleColumn } from "./cards";
 import {
   TableColumnWidths,
@@ -75,11 +75,14 @@ export function SelectableTable<T extends TableRow>(
 
   const { selected, setSelected } = local.selectionStore;
 
+  // One read for every reader: a `data={rows.map(...)}` prop makes new rows each time.
+  const data = createMemo(() => local.data);
   const rowWindow = createTableWindow<T>({
-    rows: () => local.data,
+    rows: data,
     idOf: (row) => local.getRowId(row),
     headerRows: () => 1,
     holdWidths: () => true,
+    columnsKey: () => join(",", map((c) => c.id, local.columns)),
   });
 
   // Every modifier here is the same class toggle BaseTable applies, against the
@@ -299,7 +302,9 @@ export function SelectableTable<T extends TableRow>(
             <tbody class="hud-table__body" {...rowWindow.body}>
               <For each={rowWindow.drawn()}>
                 {(row, drawnAt) => {
-                  const rowIndex = () => rowWindow.indexOf(drawnAt());
+                  const rowIndex = createMemo(() =>
+                    rowWindow.indexOf(row, drawnAt()),
+                  );
                   return (
                     <>
                       <TableGapRow
@@ -308,12 +313,8 @@ export function SelectableTable<T extends TableRow>(
                       />
                       <tr
                         data-row-key={rowWindow.keyFor(row)}
-                        aria-rowindex={rowWindow.rowIndexFor(drawnAt())}
-                        classList={{
-                          "hud-table__row--stripe": rowWindow.striped(
-                            drawnAt(),
-                          ),
-                        }}
+                        aria-rowindex={rowWindow.rowIndexFor(rowIndex())}
+                        data-stripe={rowWindow.stripe(rowIndex())}
                         class={`hud-table__row ${isRowSelected(row) ? "hud-table__row--selected" : ""} ${local.getRowClass?.(row, rowIndex()) || ""}`}
                         onClick={(e) => handleRowClick(row, rowIndex(), e)}
                         style={clickableCursor(!!local.onRowClick)}
