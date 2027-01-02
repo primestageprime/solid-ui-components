@@ -1,6 +1,6 @@
 {
   "oneButtonKb": 17,
-  "typicalAppKb": 38,
+  "typicalAppKb": 46,
   "mathKb": 266,
   "dagKb": 121,
   "ssrOneButtonKb": 2,
@@ -12,9 +12,9 @@
       "reason": "Button wraps prop (AssemblyTree's long names, a8ec6546): a few bytes of code crossed the 6 KB rounding step (6146 B); building the class list with the fn helpers instead measured larger (6257 B)"
     },
     "typicalAppKb": {
-      "from": 37,
-      "to": 38,
-      "reason": "library refresh: solid-js 1.9.14 to 1.9.21 and seroval 1.5.4 to 1.6.12, about 0.6 KB in each bundle; Adlai's yes, 2026-12-29"
+      "from": 38,
+      "to": 46,
+      "reason": "Long tables draw only the rows on screen (roundtuit #1042): the row window, its size observer and the spacer rows join every bundle that holds a table, +8.7 KB minified (38018 to 46784 B)"
     },
     "ssrOneButtonKb": {
       "from": 1,
