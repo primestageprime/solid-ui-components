@@ -3,6 +3,9 @@
   "skeleton": [
     "shows:placeholder"
   ],
+  "loading": [
+    "shows:placeholder"
+  ],
   "actions bar": [
     "shows:toolbar",
     "does:bulk",

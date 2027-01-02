@@ -1,6 +1,6 @@
 // ============================================
 // FieldTableSkeleton — Composite (Depth 3)
-// Tags: shows:placeholder, shows:table, does:view, data:table, role:panel
+// Tags: shows:placeholder, shows:table, does:view, role:panel
 // Zero CSS. Composes FieldTable and SkeletonLine.
 //
 // `TableSkeleton` for a `FieldTable`: give it the same fields, registry and

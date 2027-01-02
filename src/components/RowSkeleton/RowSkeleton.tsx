@@ -1,6 +1,6 @@
 // ============================================
 // RowSkeleton — Composite (Depth 2)
-// Tags: shows:placeholder, does:view, data:scalar, role:row
+// Tags: shows:placeholder, shows:list, does:view, role:row
 // Zero CSS. Composes BaselineSpreadRow (Layout), TextBody and SkeletonLine.
 //
 // One list row while its data loads: a name at the left, a figure at the right,

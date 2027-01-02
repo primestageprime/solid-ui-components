@@ -1,6 +1,6 @@
 // ============================================
 // CardSkeleton — Composite (Depth 2)
-// Tags: shows:placeholder, shows:card, does:view, data:scalar, role:panel
+// Tags: shows:placeholder, shows:card, does:view, role:panel
 // Zero CSS. Composes CardSurface, NarrowStack (Layout), Text and SkeletonLine.
 //
 // A card while its data loads: the real card surface at once, with a title and

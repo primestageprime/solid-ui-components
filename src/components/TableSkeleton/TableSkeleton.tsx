@@ -1,6 +1,6 @@
 // ============================================
 // TableSkeleton — Composite (Depth 2)
-// Tags: shows:placeholder, shows:table, does:view, data:table, role:panel
+// Tags: shows:placeholder, shows:table, does:view, role:panel
 // Zero CSS. Composes BaseTable (or the table you name) and SkeletonLine.
 //
 // A table while its rows load. It IS the real table, with the real columns, and

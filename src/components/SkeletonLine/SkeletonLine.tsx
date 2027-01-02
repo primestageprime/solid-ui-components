@@ -1,6 +1,6 @@
 // ============================================
 // SkeletonLine — Atomic (Depth 1)
-// Tags: shows:placeholder, does:view, data:scalar, role:inline
+// Tags: shows:placeholder, role:inline
 // Owns SkeletonLine.css; no component imports.
 //
 // The bar that stands where a line of text will be while its data loads. Put it
@@ -38,7 +38,7 @@ export interface SkeletonCoverProps {
   align?: "left" | "center" | "right";
 }
 
-/** A bar over content made from a sample. The content is unseen, and it gives
+/** A bar over a sample. The sample is unseen, and it gives
  *  the bar its width and the line its height. For a part whose height comes from
  *  what it draws: a table cell, a status pill. */
 export const SkeletonCover: Component<SkeletonCoverProps> = (props) => (

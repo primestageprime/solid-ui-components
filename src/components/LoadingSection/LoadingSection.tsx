@@ -1,6 +1,6 @@
 // ============================================
 // LoadingSection — Atomic (Depth 1)
-// Tags: shows:placeholder, does:view, does:layout, data:scalar, role:section
+// Tags: shows:placeholder, does:view, role:section
 // Owns LoadingSection.css; no component imports.
 //
 // One section of a page that fills when ITS data arrives: the skeleton until

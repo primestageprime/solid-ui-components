@@ -1,6 +1,6 @@
 // ============================================
 // PageSkeleton — Composite (Depth 3)
-// Tags: shows:placeholder, does:view, data:scalar, role:page
+// Tags: shows:placeholder, does:view, role:page
 // Zero CSS. Composes CardSkeleton, TableSkeleton, Layout, Text and SkeletonLine.
 //
 // A page whose code is still on its way: a title, a row of cards and a table.
