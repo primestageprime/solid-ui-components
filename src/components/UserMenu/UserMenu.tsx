@@ -7,9 +7,17 @@
 //
 // The account slot at the end of an app header: an avatar that opens a
 // right-aligned menu. The menu's header line is the signed-in email, or "Not
-// signed in"; the caller's own items (Settings, …) come next; the LAST item
+// signed in"; the theme line and the caller's own items (Settings, …) come
+// next; the LAST item
 // is always Sign in or Sign out, chosen from whether `user` is present, so a
 // caller never assembles that pair itself and can never show both.
+//
+// `theme` is the app's theme choice: the stock themes as rows under a Theme
+// heading, first in the menu, above the caller's items and Sign in / Sign out
+// (Peter, 2027-01-01: "theme, then settings, then logout"). An app with no
+// Settings sheet uses this menu as its settings menu (Peter, 2026-12-30;
+// STYLE_GUIDE.md, "The theme choice lives in Settings"). The app owns the theme:
+// a pick only reports it.
 //
 // `status` is an optional second header line. An app bar folds its status
 // chip into this menu at phone width (AppBar does) rather than letting it
@@ -31,6 +39,9 @@ import { SmAvatar } from "../ParticipantAvatar/variants";
 import { TightClusterRow, TightStack } from "../Layout/variants";
 import { TextBody, TextSublabel } from "../Text/variants";
 import { useBarFolded } from "../PageShell/barRoom";
+import { map } from "../../fn";
+import type { ThemeId } from "../../themes/manifest";
+import { themeOfRow, themeRows } from "./themeRows";
 
 export interface UserMenuUser {
   /** Display name — the avatar's initials come from it. */
@@ -41,12 +52,22 @@ export interface UserMenuUser {
   imageSrc?: string;
 }
 
+/** The app's theme choice. */
+export interface UserMenuTheme {
+  /** The theme in use. One that is not a stock theme marks no row. */
+  value: ThemeId;
+  /** Fires with the picked theme. The app loads and stores it. */
+  onChange: (id: ThemeId) => void;
+}
+
 export interface UserMenuProps {
   /** The signed-in user. Omitted => signed out: "?" avatar, "Not signed in", Sign in. */
   user?: UserMenuUser;
   /** The caller's own items, listed above Sign in / Sign out. */
   items?: readonly PopoverMenuItem[];
-  /** Fires with the id of one of `items`. Never fires for Sign in / Sign out. */
+  /** The theme choice, listed before `items`. Omitted => no theme rows. */
+  theme?: UserMenuTheme;
+  /** Fires with the id of one of `items`. Never for a theme or Sign in / Sign out. */
   onSelect?: (id: string) => void;
   /** Fires when the signed-out menu's Sign in is chosen. */
   onSignIn: () => void;
@@ -106,6 +127,19 @@ export const userMenuItems = (
   return items.length === 0 ? [signItem] : [items[0], ...items.slice(1), signItem];
 };
 
+/** The theme rows, then the rest. A row with no group goes under "Account",
+ *  so that it does not read as a part of the theme's group. */
+export const themeLed = (
+  theme: readonly PopoverMenuItem[],
+  rest: readonly PopoverMenuItem[],
+): PopoverMenuItem[] =>
+  theme.length === 0
+    ? [...rest]
+    : [
+        ...theme,
+        ...map((item: PopoverMenuItem) => ({ ...item, group: item.group ?? ACCOUNT_GROUP }), [...rest]),
+      ];
+
 /** The static look, locked when a variant is defined. */
 type UserMenuLook = Pick<PopoverMenuProps, "triggerStyle">;
 
@@ -113,7 +147,9 @@ const createUserMenu = (look: UserMenuLook): Component<UserMenuProps> => (props)
   const folded = useBarFolded();
   const status = children(() => props.status ?? folded());
   const select = (id: string): void => {
-    if (id === USER_MENU_SIGN_IN) props.onSignIn();
+    const theme = themeOfRow(id);
+    if (theme) props.theme?.onChange(theme);
+    else if (id === USER_MENU_SIGN_IN) props.onSignIn();
     else if (id === USER_MENU_SIGN_OUT) props.onSignOut();
     else props.onSelect?.(id);
   };
@@ -140,7 +176,7 @@ const createUserMenu = (look: UserMenuLook): Component<UserMenuProps> => (props)
         </TightStack>
       }
       footer={props.footer}
-      items={userMenuItems(props.items ?? [], props.user !== undefined)}
+      items={userMenuItems(themeLed(props.theme ? themeRows(props.theme.value) : [], props.items ?? []), props.user !== undefined)}
       onSelect={select}
     />
   );

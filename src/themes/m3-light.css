@@ -1,5 +1,5 @@
 /* ============================================
-   Material 3 Theme — M3 colour roles from seed #6750a4
+   Material 3 Theme — M3 colour roles from seed #2f6690
    ============================================
    GENERATED, do not edit. Written by src/themes/m3/generate.ts
    from the "m3-light" record in src/themes/m3/specs.ts
@@ -55,54 +55,82 @@ html {
 :root {
   /* ---- M3 colour roles ---- */
   /* The contract. Names: m3.material.io/styles/color/roles. */
-  --sui-primary: #65558f;
+  --sui-primary: #2d628b;
   --sui-on-primary: #ffffff;
-  --sui-primary-container: #e9ddff;
-  --sui-on-primary-container: #4d3d75;
-  --sui-inverse-primary: #cfbdfe;
-  --sui-secondary: #625b71;
+  --sui-primary-container: #cde5ff;
+  --sui-on-primary-container: #094a72;
+  --sui-inverse-primary: #99ccfa;
+  --sui-secondary: #51606f;
   --sui-on-secondary: #ffffff;
-  --sui-secondary-container: #e8def8;
-  --sui-on-secondary-container: #4a4458;
-  --sui-tertiary: #7e5260;
+  --sui-secondary-container: #d4e4f6;
+  --sui-on-secondary-container: #394857;
+  --sui-tertiary: #67587a;
   --sui-on-tertiary: #ffffff;
-  --sui-tertiary-container: #ffd9e3;
-  --sui-on-tertiary-container: #633b48;
+  --sui-tertiary-container: #eddcff;
+  --sui-on-tertiary-container: #4f4061;
   --sui-error: #ba1a1a;
   --sui-on-error: #ffffff;
   --sui-error-container: #ffdad6;
   --sui-on-error-container: #93000a;
-  --sui-background: #fdf7ff;
-  --sui-on-background: #1d1b20;
-  --sui-surface: #fdf7ff;
-  --sui-on-surface: #1d1b20;
-  --sui-surface-variant: #e7e0eb;
-  --sui-on-surface-variant: #49454e;
-  --sui-surface-dim: #ded8e0;
-  --sui-surface-bright: #fdf7ff;
+  --sui-background: #f7f9ff;
+  --sui-on-background: #181c20;
+  --sui-surface: #f7f9ff;
+  --sui-on-surface: #181c20;
+  --sui-surface-variant: #dee3eb;
+  --sui-on-surface-variant: #42474e;
+  --sui-surface-dim: #d7dadf;
+  --sui-surface-bright: #f7f9ff;
   --sui-surface-container-lowest: #ffffff;
-  --sui-surface-container-low: #f8f2fa;
-  --sui-surface-container: #f2ecf4;
-  --sui-surface-container-high: #ece6ee;
-  --sui-surface-container-highest: #e6e0e9;
-  --sui-inverse-surface: #322f35;
-  --sui-inverse-on-surface: #f5eff7;
-  --sui-outline: #7a757f;
-  --sui-outline-variant: #cac4cf;
+  --sui-surface-container-low: #f1f4f9;
+  --sui-surface-container: #ebeef3;
+  --sui-surface-container-high: #e6e8ee;
+  --sui-surface-container-highest: #e0e2e8;
+  --sui-inverse-surface: #2d3135;
+  --sui-inverse-on-surface: #eef1f6;
+  --sui-outline: #72787e;
+  --sui-outline-variant: #c2c7ce;
   --sui-shadow: #000000;
   --sui-scrim: #000000;
-  --sui-surface-tint: #65558f;
+  --sui-surface-tint: #2d628b;
 
   /* ---- M3 shape scale ---- */
   --sui-radius-xs: 4px;
   --sui-radius-sm: 8px;
-  --sui-radius-md: 12px;
-  --sui-radius-lg: 16px;
-  --sui-radius-xl: 28px;
+  --sui-radius-md: 20px;
+  --sui-radius-lg: 20px;
+  --sui-radius-xl: 20px;
   --sui-radius-full: 9999px;
 
   /* ---- Treatment: how surfaces are drawn ---- */
-  /* src/themes/treatment.ts, M3_TREATMENT: filled tonal containers, no outlines. */
+  /* src/themes/treatment.ts, m3Treatment: filled tonal containers, no outlines. */
+  --sui-card-line: transparent;
+  --sui-item-line: transparent;
+  --sui-table-line: transparent;
+  --sui-overlay-line: transparent;
+  --sui-card-radius: 20px;
+  --sui-card-pad: 12px;
+  --sui-panel-radius: 20px;
+  --sui-tray-radius: 20px;
+  --sui-table-radius: 20px;
+  --sui-table-clip: inset(0 round 20px);
+  --sui-table-clip-top: inset(0 round 20px 20px 0 0);
+  --sui-table-clip-bottom: inset(0 round 0 0 20px 20px);
+  --sui-item-radius: 8px;
+  --sui-tile-radius: 8px;
+  --sui-btn-radius: var(--sui-radius-full);
+  --sui-nav-radius: var(--sui-radius-full);
+  --sui-tab-radius: var(--sui-radius-full);
+  --sui-tab-foot-radius: var(--sui-radius-full);
+  --sui-field-radius: var(--sui-radius-full);
+  --sui-badge-radius: var(--sui-radius-full);
+  --sui-small-frame-radius: var(--sui-radius-full);
+  --sui-small-chip-radius: var(--sui-radius-full);
+  --sui-segment-radius: var(--sui-radius-full);
+  --sui-segment-end-corner: var(--sui-radius-full);
+  --sui-segment-corner: var(--sui-radius-full);
+  --sui-segment-chip-frame-radius: var(--sui-radius-full);
+  --sui-segment-chip-end-radius: var(--sui-radius-full);
+  --sui-segment-chip-radius: var(--sui-radius-full);
   --sui-corner-scale: 1;
   --sui-cut-shape: initial;
   --sui-panel-cut: initial;
@@ -132,49 +160,45 @@ html {
   --sui-btn-bg: transparent;
   --sui-btn-border: var(--sui-outline);
   --sui-btn-ink: var(--sui-primary);
-  --sui-btn-radius: var(--sui-radius-full);
   --sui-btn-weight: 600;
-  --sui-nav-radius: var(--sui-radius-full);
   --sui-nav-line: 0px;
   --sui-nav-weight: 600;
   --sui-nav-active-bg: var(--sui-secondary-container);
   --sui-nav-active-ink: var(--sui-on-secondary-container);
-  --sui-segment-radius: var(--sui-radius-md);
   --sui-segment-outline: var(--sui-border);
   --sui-segment-seam: transparent;
   --sui-segment-ridge: transparent;
   --sui-segment-selected-bg: var(--sui-accent-fill, var(--sui-accent));
   --sui-segment-selected-ink: var(--sui-on-accent);
   --sui-segment-mark: none;
-  --sui-segment-end-corner: var(--sui-radius-sm);
-  --sui-segment-corner: var(--sui-radius-sm);
   --sui-segment-inset: 2px;
   --sui-segment-chip-bg: var(--sui-bg-deep);
   --sui-segment-chip-outline: var(--sui-border);
   --sui-segment-chip-seam: none;
-  --sui-segment-chip-frame-radius: var(--sui-radius-md);
-  --sui-segment-chip-end-radius: var(--sui-radius-sm);
-  --sui-segment-chip-radius: var(--sui-radius-sm);
   --sui-panel-bg: var(--sui-surface-container);
-  --sui-panel-radius: var(--sui-radius-xl);
-  --sui-panel-border-width: 0px;
+  --sui-panel-border-width: 1px;
+  --sui-panel-glow: none;
+  --sui-stack-bg: var(--sui-surface-container-highest);
+  --sui-card-bg: var(--sui-surface-container);
+  --sui-overlay-bg: var(--sui-surface-container-high);
+  --sui-item-bg: var(--sui-surface-container-high);
+  --sui-item-glow: none;
+  --sui-item-edge: transparent;
+  --sui-selected-bg: var(--sui-secondary-container);
+  --sui-selected-line: transparent;
   --sui-panel-scope-share: 7%;
   --sui-tile-bg: var(--sui-surface-container-lowest);
-  --sui-tile-radius: 20px;
   --sui-tile-border-width: 0px;
   --sui-label-transform: uppercase;
   --sui-label-tracking: 0.06em;
   --sui-display-weight: 800;
   --sui-display-stretch: 112%;
-  --sui-tab-radius: var(--sui-radius-full);
-  --sui-tab-foot-radius: var(--sui-radius-full);
   --sui-tab-height: 32px;
   --sui-tab-border-width: 0px;
   --sui-tab-line: 0px;
   --sui-tab-dot-radius: 50%;
   --sui-tab-scope-share: 18%;
   --sui-tab-scope-ground: var(--sui-surface);
-  --sui-tray-radius: var(--sui-radius-xl);
   --sui-tray-scope-share: 7%;
   --sui-tray-scope-ground: var(--sui-surface-container);
   --sui-gauge-lit-alpha: 0.55;
@@ -185,10 +209,6 @@ html {
   --sui-chart-focus-line: 2px;
   --sui-chart-focus-dash: none;
   --sui-chart-context-dash: 3 2;
-  --sui-table-radius: var(--sui-radius-lg);
-  --sui-table-clip: inset(0 round var(--sui-radius-lg));
-  --sui-table-clip-top: inset(0 round var(--sui-radius-lg) var(--sui-radius-lg) 0 0);
-  --sui-table-clip-bottom: inset(0 round 0 0 var(--sui-radius-lg) var(--sui-radius-lg));
   --sui-table-ring: "";
   --sui-table-toolbar-foot: 1px;
   --sui-table-control-radius: var(--sui-radius-sm);
@@ -220,8 +240,8 @@ html {
   /* ---- Legacy names: accent and danger, as roles ---- */
   /* --sui-accent-dim: primary's palette, fitted as text on a 12% primary wash. */
   --sui-accent: var(--sui-primary);
-  --sui-accent-rgb: 101, 85, 143;
-  --sui-accent-dim: #594982;
+  --sui-accent-rgb: 45, 98, 139;
+  --sui-accent-dim: #1d567e;
   --sui-on-accent: var(--sui-on-primary);
   --sui-danger: var(--sui-error);
   --sui-danger-rgb: 186, 26, 26;
@@ -230,12 +250,12 @@ html {
   /* Sources harmonized to the seed; tone fitted to clear 4.6:1 on every surface. */
   --sui-success: #006d43;
   --sui-success-rgb: 0, 109, 67;
-  --sui-warning: #914c00;
-  --sui-warning-rgb: 145, 76, 0;
+  --sui-warning: #775a00;
+  --sui-warning-rgb: 119, 90, 0;
   --sui-on-warning: #ffffff;
   --sui-highlight: #00696c;
   --sui-highlight-rgb: 0, 105, 108;
-  --sui-change: #6b44c5;
+  --sui-change: #4d4dcd;
   --sui-on-change: #ffffff;
 
   /* ---- Profit and loss, cash flow, and categories ---- */
@@ -259,6 +279,36 @@ html {
   --sui-category-4: var(--sui-series-3);
   --sui-category-5: var(--sui-series-4);
   --sui-category-6: var(--sui-text-muted);
+
+  /* ---- Swimlane charts ---- */
+  /* SwimlaneChart, SwimlaneChartStatic, LinearFlowSwimlaneChart. Dark keeps the charts' own colours. */
+  --sui-swimlane-text: var(--sui-on-surface);
+  --sui-swimlane-text-soft: var(--sui-on-surface-variant);
+  --sui-swimlane-line: var(--sui-outline);
+  --sui-swimlane-fill: var(--sui-surface-container-low);
+  --sui-swimlane-raised: var(--sui-surface-container-high);
+
+  /* ---- Text and lines that components draw pale on a dark page ---- */
+  /* Light only: a dark theme keeps each component's own fallback. */
+  --sui-text: var(--sui-text-primary);
+  --sui-text-quiet: var(--sui-text-muted);
+  --sui-chart-title-color: var(--sui-text-primary);
+  --sui-bg: var(--sui-bg-primary);
+  --sui-bg-inset: var(--sui-bg-tertiary);
+  --sui-bg-hover: rgba(127, 127, 127, 0.08);
+  --sui-border-subtle: var(--sui-border);
+  --sui-border-strong: var(--sui-border-bright);
+  --sui-color-accent: var(--sui-accent);
+  --sui-color-on-accent: var(--sui-on-accent);
+  --sui-info: var(--sui-series-1);
+  --status-info: var(--sui-info);
+  --sui-trend-up: var(--sui-success);
+  --sui-trend-down: var(--sui-danger);
+  --sui-trend-flat: var(--sui-text-muted);
+  --sui-cashflow-marker: var(--sui-warning);
+  --sui-scrub-chart-window-stroke: var(--sui-accent);
+  --sui-chart-edge-share: 90%;
+  --sui-wpc-closed-opacity: 0.8;
 
   /* ---- Colorblind modifier hooks ---- */
   /* Okabe-Ito sources, not harmonized; tone fitted like the custom colours. */
@@ -286,14 +336,25 @@ html {
   --sui-series-7: #767d00;
   --sui-series-8: #8f7065;
 
+  /* ---- Client tag slots ---- */
+  /* ClientTag: monochrome, the tag's name tells them apart. */
+  --sui-client-1: var(--sui-text-secondary);
+  --sui-client-2: var(--sui-text-secondary);
+  --sui-client-3: var(--sui-text-secondary);
+  --sui-client-4: var(--sui-text-secondary);
+  --sui-client-5: var(--sui-text-secondary);
+  --sui-client-6: var(--sui-text-secondary);
+  --sui-client-7: var(--sui-text-secondary);
+  --sui-client-8: var(--sui-text-secondary);
+
   /* ---- Chart semantics ---- */
   --chart-violation-band: rgba(186, 26, 26, 0.12);
   --chart-violation-band-border: rgba(186, 26, 26, 0.4);
   --chart-threshold: var(--sui-error);
-  --chart-warmup: rgba(122, 117, 127, 0.14);
-  --chart-warmup-border: rgba(122, 117, 127, 0.35);
-  --chart-shutdown: rgba(122, 117, 127, 0.14);
-  --chart-shutdown-border: rgba(122, 117, 127, 0.35);
+  --chart-warmup: rgba(114, 120, 126, 0.14);
+  --chart-warmup-border: rgba(114, 120, 126, 0.35);
+  --chart-shutdown: rgba(114, 120, 126, 0.14);
+  --chart-shutdown-border: rgba(114, 120, 126, 0.35);
   --chart-series-1: var(--sui-series-1);
   --chart-series-2: var(--sui-series-2);
   --chart-series-3: var(--sui-series-3);

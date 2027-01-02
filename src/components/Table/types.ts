@@ -13,6 +13,9 @@ export interface TableColumn<T> {
   id: string;
   /** Header content — plain text or any JSX (e.g. a select-all checkbox). Rendered directly by every table renderer. */
   header: string | JSX.Element;
+  /** Its place on the card a phone held upright shows: the card's title (top
+   *  left, the first column when unset) or the row's actions (top right). */
+  card?: "title" | "actions";
   accessor: keyof T | ((row: T) => JSX.Element | string | number);
   width?: string;
   /** Column floor under auto layout (the width-model min; width is the max). */

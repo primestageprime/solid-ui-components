@@ -30,6 +30,7 @@
 //
 // Keyboard: the grip is a `slider`; ArrowUp/ArrowDown report `value ± step`
 // through `onDragEnd`, the same exit a drag takes.
+import { claimTouch } from "./claimTouch";
 import { Index, type JSX, createSignal } from "solid-js";
 import { useChart } from "./context";
 
@@ -77,12 +78,18 @@ export interface ValueHandleProps<T> {
 export function ValueHandle<T>(props: ValueHandleProps<T>): JSX.Element {
   const ctx = useChart();
 
-  /** Client y → data y, through the svg's on-screen box (viewBox-safe). */
-  const dataY = (el: Element, clientY: number): number => {
+  /** Pointer → data y, through the svg's on-screen box (viewBox-safe). */
+  const dataY = (
+    el: Element,
+    e: { clientX: number; clientY: number },
+  ): number => {
     const svg = el instanceof SVGSVGElement ? el : (el as SVGElement).ownerSVGElement;
     const box = svg?.getBoundingClientRect();
-    const scale = box && box.height > 0 ? ctx.height() / box.height : 1;
-    const py = (clientY - (box?.top ?? 0)) * scale - ctx.margin().top;
+    const scale = box && box.height > 0 ? ctx.screenHeight() / box.height : 1;
+    const py = ctx.plot().toPlot(
+      (e.clientX - (box?.left ?? 0)) * scale,
+      (e.clientY - (box?.top ?? 0)) * scale,
+    ).y;
     return ctx.yScale().invert(py);
   };
 
@@ -117,7 +124,7 @@ export function ValueHandle<T>(props: ValueHandleProps<T>): JSX.Element {
           };
           const move = (e: PointerEvent) => {
             if (!dragging) return;
-            props.onDrag?.(d(), i, dataY(e.currentTarget as Element, e.clientY));
+            props.onDrag?.(d(), i, dataY(e.currentTarget as Element, e));
           };
           const up = (e: PointerEvent) => {
             if (!dragging) return;
@@ -125,7 +132,7 @@ export function ValueHandle<T>(props: ValueHandleProps<T>): JSX.Element {
             setHeld(false);
             const el = e.currentTarget as Element;
             if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId);
-            props.onDragEnd?.(d(), i, dataY(el, e.clientY));
+            props.onDragEnd?.(d(), i, dataY(el, e));
           };
           const key = (e: KeyboardEvent) => {
             const dir = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0;
@@ -139,6 +146,9 @@ export function ValueHandle<T>(props: ValueHandleProps<T>): JSX.Element {
           };
           return (
             <g
+              ref={(el) =>
+                claimTouch(el, () => ctx.plot().direction === "down")
+              }
               class="sui-chart__value-handle"
               onPointerEnter={() => setHovered(true)}
               onPointerLeave={() => setHovered(false)}

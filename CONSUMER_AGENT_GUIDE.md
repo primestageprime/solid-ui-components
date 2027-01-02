@@ -111,16 +111,44 @@ The app imports one SUI theme CSS file at its root. That import is the only
 SUI CSS the app touches. To change a colour, a font or a spacing value,
 change the theme in SUI.
 
-An app that lets people pick a theme offers every entry of `THEMES`, SUI's one
-list of themes. Take each theme's name from `displayName` and its light or dark
-from `mode`. Do not keep a list of theme ids in the app: it goes out of date
-when SUI adds or removes a theme. Type a theme choice as `ThemeId`, so that a
+The theme choice lives in Settings, and Settings opens from the profile icon
+(Peter, 2026-12-30). Put no other visible theme control or Settings button in the
+bar, the nav or a page; keyboard shortcuts are allowed. An app with its own
+Settings sheet may open it from the profile icon and hold the choice there, with
+one button per entry of `STOCK_THEMES`. Otherwise pass `theme` to `UserMenu`,
+`BarUserMenu` or `TopBarActions`, which list `STOCK_THEMES`.
+
+```tsx
+const [theme, setTheme] = createSignal(getPersistedTheme());
+createEffect(() => loadTheme(theme()));
+const pickTheme = (id: ThemeId) => {
+  persistTheme(id);
+  setTheme(id);
+};
+<UserMenu theme={{ value: theme(), onChange: pickTheme }} /* user, items, … */ />
+```
+
+Do not keep a list of theme ids in the app: it goes out of date when SUI adds or
+removes a theme. `THEMES` is the full registry, for tools that work on themes. Type a theme choice as `ThemeId`, so that a
 default which SUI removes fails the typecheck.
 
 Selecting an item must not change its size, in any theme. Check this as your
 final pass (SUI's `STYLE_GUIDE.md` § *Selecting something must not change its size*).
 
-## 6. Report
+## 6. Animation
+
+Before you animate anything, read the wiki page `animation-algebra`. Then use
+only SUI's `motion` verbs: `motion.emerge("card-7", ".card-7-line", showLines)`.
+They take ids or classes and measure the page themselves. Text that arrives
+or is reformatted uses `motion.typeIn` or `motion.reformat`. Do not write a
+keyframe, a transition, an offset or a duration in the app, and do not add an
+animation library. The verbs are in `src/motion/README.md` in this package. If
+no verb fits, follow section 3.
+
+Call `motion.setMotionUser(userId)` on sign-in, so that each person keeps their
+own choice of Off, Subtle or Whimsical.
+
+## 7. Report
 
 When you finish UI work in an app, report:
 

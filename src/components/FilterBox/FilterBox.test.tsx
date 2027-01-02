@@ -94,6 +94,18 @@ describe("FilterBox", () => {
     expect(options()).toEqual([]);
   });
 
+  it("leaves the list closed when the cross clears the words, until the next press", () => {
+    const { box, type, options, words } = mount();
+    fireEvent.click(box);
+    type("truck");
+    fireEvent.click(screen.getByRole("button", { name: /clear/i }));
+    expect(words()).toBe("");
+    expect(options()).toEqual([]);
+    expect(document.activeElement).toBe(box);
+    fireEvent.click(box);
+    expect(options()).toHaveLength(6);
+  });
+
   it("picks with the arrow keys and Enter", () => {
     const { key, marked, picks, type } = mount();
     key("ArrowDown");

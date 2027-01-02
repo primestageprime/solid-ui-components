@@ -1,0 +1,1 @@
+- `ShareBarList`: a part can hold `parts` of its own, to any depth. Its row opens on a click, on the scale and total of the whole list. A long name takes another line instead of being cut off.

@@ -4,20 +4,24 @@ import { type Component, createMemo, createSignal, For, Show } from "solid-js";
 import {
   createRoleLift,
   LaterRolesRow,
+  PayRowHeadings,
   PayRowIndent,
   PayRowList,
   RolePeopleDialog,
   RowNameField,
+  RowPersonField,
   StackedGroupPayRow,
   StackedRolePayRow,
 } from "../../src/components/PayRow";
+import { RoundIconButton } from "../../src/components/Button";
+import { Icon } from "../../src/components/Icon";
 import { Stack } from "../../src/components/Layout/Stack";
-import { MutedBody, SectionTitle } from "../../src/components/Text";
+import { MutedBody, SectionTitle, TextSublabel } from "../../src/components/Text";
 import {
   AXIS,
   type DemoGroup,
   type DemoRole,
-  deltaOf,
+  figuresOf,
   groupStats,
   k,
   LATER_ROLES,
@@ -28,24 +32,54 @@ import {
   SAMPLE_ROLES,
 } from "./pay-row-stacked.data";
 
-/** One role with three people. The ⋮ menu opens their names. */
+/** One role with one person: the name under the role renames in place. Below it, one with three people. */
 const PeopleDemo: Component = () => {
   const [names, setNames] = createSignal<readonly string[]>(["Alice Novak", "Bob Tanaka", ""]);
   const [open, setOpen] = createSignal(true);
   const [naming, setNaming] = createSignal(false);
+  const [head, setHead] = createSignal("Grace Lindqvist");
+  /** The person whose name is a field now: the head, or one of the three. */
+  const [editing, setEditing] = createSignal<"head" | number | null>(null);
+  const fieldFor = (who: "head" | number, Field: typeof RowNameField, name: string, save: (next: string) => void) =>
+    editing() === who ? (
+      <Field
+        name={name}
+        onSave={(next) => {
+          setEditing(null);
+          save(next);
+        }}
+        onCancel={() => setEditing(null)}
+      />
+    ) : undefined;
+  const setName = (at: number, name: string) => setNames(names().map((was, i) => (i === at ? name : was)));
+  /** Which of the three stands at `at` among those with a name. */
+  const named = () => names().flatMap((name, i) => (name === "" ? [] : [{ name, i }]));
   const pays = [134_000, 122_000, 118_000];
   const range = [105_000, 150_000] as const;
   const shared = { range, axis: AXIS, format: k };
   const mean = pays.reduce((sum, pay) => sum + pay, 0) / pays.length;
   return (
     <PayRowList class="pay-row-phone" levels={1}>
+      <StackedRolePayRow
+        {...shared}
+        name="Head of engineering"
+        value={148_000}
+        amount={k(148_000)}
+        heads={1}
+        people={[head()]}
+        onRenamePerson={() => setEditing("head")}
+        personEditor={fieldFor("head", RowPersonField, head(), setHead)}
+      />
       <StackedGroupPayRow
         {...shared}
         name="Engineer"
         value={mean}
-        amount={k(mean)}
+        amount={k(mean * pays.length)}
+        each={{ amount: k(mean), word: "avg" }}
         heads={pays.length}
-        people={open() ? [] : names().filter((name) => name !== "")}
+        people={open() ? [] : named().map(({ name }) => name)}
+        onRenamePerson={(at) => setEditing(named()[at]?.i ?? null)}
+        personEditor={open() ? undefined : named().flatMap(({ name, i }) => fieldFor(i, RowPersonField, name, (next) => setName(i, next)) ?? [])[0]}
         expanded={open()}
         onToggle={() => setOpen(!open())}
         menu={[{ id: "names", label: "People's names…" }]}
@@ -53,7 +87,7 @@ const PeopleDemo: Component = () => {
       />
       <Show when={open()}>
         <PayRowIndent>
-          <For each={pays}>{(pay, i) => <StackedRolePayRow {...shared} name={names()[i()] || "No name"} value={pay} amount={k(pay)} heads={1} />}</For>
+          <For each={pays}>{(pay, i) => <StackedRolePayRow {...shared} name={names()[i()] || "No name"} onRename={() => setEditing(i())} nameEditor={fieldFor(i(), RowNameField, names()[i()] || "No name", (next) => setName(i(), next))} value={pay} amount={k(pay)} heads={1} />}</For>
         </PayRowIndent>
       </Show>
       <RolePeopleDialog
@@ -74,6 +108,7 @@ const PeopleDemo: Component = () => {
 /** What to try, one line each. */
 const TRY = [
   "Tap a role's name, or Office, to rename it. Enter or a tap elsewhere saves. Escape cancels.",
+  "Tap a person's name, under a role or on a row of their own, to rename them the same way.",
   "Press − and +. A head count that changed is underlined.",
   "Press − at 1 to remove a role. Press + to bring it back.",
   "Tap a group's round button, its bar or an empty part of its row to open or close it.",
@@ -135,8 +170,7 @@ export const PayRowStackedShowcase: Component = () => {
         axis={AXIS}
         format={k}
         step={1000}
-        amount={k(role().pay)}
-        delta={deltaOf(role())}
+        {...figuresOf(role())}
         heads={role().heads}
         savedHeads={role().savedHeads}
         changed={
@@ -173,7 +207,8 @@ export const PayRowStackedShowcase: Component = () => {
           range={stats().range}
           axis={AXIS}
           format={k}
-          amount={k(stats().mean)}
+          amount={k(stats().mean * stats().heads)}
+          each={{ amount: k(stats().mean), word: "avg" }}
           heads={stats().heads}
           savedHeads={stats().savedHeads}
           expanded={isOpen()}
@@ -202,6 +237,17 @@ export const PayRowStackedShowcase: Component = () => {
             <For each={TRY}>{(line) => <MutedBody>{line}</MutedBody>}</For>
           </Stack>
           <PayRowList class="pay-row-phone">
+            <PayRowHeadings
+              heads="People"
+              amount="Cost"
+              actions={
+                <RoundIconButton aria-label="Add a role" title="Add a role">
+                  <Icon name="plus" size="sm" />
+                </RoundIconButton>
+              }
+            >
+              <TextSublabel>{`${k(roles().reduce((sum, r) => sum + r.pay * r.heads, 0))} a year · ${roles().reduce((sum, r) => sum + r.heads, 0)} people`}</TextSublabel>
+            </PayRowHeadings>
             <For each={SAMPLE_GROUPS}>{(g) => <Group group={g} />}</For>
             <LaterRolesRow roles={later()} onPick={startNow} />
           </PayRowList>

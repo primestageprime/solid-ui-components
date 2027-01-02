@@ -88,6 +88,14 @@ test at `__tests__/contract.test.ts` fails if any are missing.
 | `--sui-text-primary` | Body text |
 | `--sui-text-secondary` | Subdued labels |
 | `--sui-text-muted` | Captions, hints |
+| `--sui-text`, `--sui-text-quiet`, `--sui-chart-title-color` | Optional, for a light theme. Text that a component draws near-white by default. Point them at `--sui-text-primary` and `--sui-text-muted`. |
+
+A light theme also declares the other names that components draw pale by default
+(`--sui-bg`, `--sui-border-strong`, `--sui-info`, `--sui-trend-*` and more): the
+list is `LIGHT_INK` in `m3/generate.ts`. A dark theme declares none of them and
+keeps each component's fallback. `__tests__/undefinedTokens.test.ts` fails when
+a component reads a name that no theme defines, or when a read lands on a fixed
+colour in a light theme.
 
 ### Borders
 | Token | Purpose |

@@ -1,0 +1,1 @@
+- A two-line pay row takes `delta: null`, on the amount and on `each`: it says a faint "(–)" in the change's place, for a figure that did not change. Its heads and figures also stand 12px closer to the ⋮.

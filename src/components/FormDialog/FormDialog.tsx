@@ -32,6 +32,7 @@ import { fieldsIn } from "../../internal/dom/nameField";
 import { type SubmitOutcome, createSubmission } from "../../internal/submission";
 import { SmallGhostButton, SmallOutlinedButton } from "../Button";
 import { ClusterRow, DialogFixRow, DialogNoteBox, FieldMessageBox, SpacedStack } from "../Layout";
+import { type Phrase, PhraseText } from "../PhraseText";
 import { TextSublabel } from "../Text";
 import { FormFieldRow } from "./fieldRow";
 import {
@@ -59,13 +60,14 @@ export interface FormDialogProps<R extends FormFields> {
   open: boolean;
   /** e.g. "Add a service". */
   title: string;
-  subtitle?: string;
+  /** Names in it can stand out: see `phrase`. */
+  subtitle?: Phrase;
   /** The questions, in order. They are read once, when the dialog opens; the
    *  options of a choice stay live. */
   fields: R & StartsOnOwnOption<R>;
   /** One or two sentences under the fields, or words made from the answer so
    *  far. A field that cannot be used yet is undefined there. */
-  note?: string | ((draft: FormDraft<R>) => string);
+  note?: Phrase | ((draft: FormDraft<R>) => Phrase);
   /** A rule between fields: the reason the answer can't be sent, or undefined.
    *  e.g. "Sell at least one licence." It is pure, and runs only when every
    *  field can be used. */
@@ -218,10 +220,10 @@ const OpenFormDialog = (props: FormDialogProps<FormFields>): JSX.Element => {
           {(words) => (
             <Show
               when={typeof props.note === "function"}
-              fallback={<TextSublabel>{words()}</TextSublabel>}
+              fallback={<TextSublabel><PhraseText of={words()} /></TextSublabel>}
             >
               <DialogNoteBox>
-                <TextSublabel>{words()}</TextSublabel>
+                <TextSublabel><PhraseText of={words()} /></TextSublabel>
               </DialogNoteBox>
             </Show>
           )}

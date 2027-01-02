@@ -152,6 +152,56 @@
   text-align: right;
 }
 
+/* A phone held upright: each row of a wide table is a card, its first cell the
+   title and the rest labelled beneath (the rule of Table/cards.css; post text
+   has nowhere else to be read, so the title wraps instead of truncating). */
+@media (max-width: 640px) and (orientation: portrait) {
+  .sui-markdown table.sui-markdown__cards,
+  .sui-markdown__cards tbody {
+    display: block;
+  }
+
+  .sui-markdown__cards thead {
+    display: none;
+  }
+
+  .sui-markdown__cards tr {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+    row-gap: 4px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--sui-border);
+    border-radius: 4px;
+  }
+
+  .sui-markdown__cards td {
+    display: block;
+    padding: 0;
+    border: none;
+    overflow-wrap: anywhere;
+  }
+
+  .sui-markdown__cards td[data-align] {
+    text-align: left;
+  }
+
+  .sui-markdown__cards td[data-card="title"] {
+    flex-basis: 100%;
+    font-weight: 600;
+  }
+
+  .sui-markdown__cards td[data-label]::before {
+    content: attr(data-label);
+    margin-inline-end: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sui-text-secondary, inherit);
+  }
+}
+
 .sui-markdown pre {
   margin: 0 0 0.8em 0;
   padding: 8px 10px;

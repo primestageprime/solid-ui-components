@@ -19,7 +19,8 @@
   display: flex;
   flex-direction: column;
   flex: none; /* height is set inline from the water-fill allocation */
-  border: 1px solid var(--sui-border);
+  background: var(--sui-card-bg, transparent);
+  border: 1px solid var(--sui-card-line, var(--sui-border));
   /* A dense theme sets `1px 0` (top/bottom only, flush sides). */
   border-width: var(--sui-dense-bucket-border, 1px);
   border-radius: var(--sui-dense-item-radius, var(--sui-radius-md, 4px));

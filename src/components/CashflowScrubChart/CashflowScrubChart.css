@@ -524,3 +524,19 @@ polyline.sui-cashflow-scrub-chart__line--opening {
 polyline.sui-cashflow-scrub-chart__line--floor {
   stroke-dasharray: 4 3;
 }
+
+/* Time running down: a day is a row of the ribbon's column. */
+.sui-scrub-chart--down .sui-cashflow-cell {
+  width: 100%;
+  height: 56px;
+}
+
+/* Running down, a rule's name stands clear of the rule itself: a date rule is a
+   level line, an amount rule an upright one. */
+.sui-scrub-chart--down svg .sui-cashflow-scrub-chart__rule-label {
+  transform: rotate(-90deg) translate(0, 9px);
+}
+
+.sui-scrub-chart--down svg .sui-cashflow-scrub-chart__hrule-label {
+  transform: rotate(-90deg) translate(calc(50% + 6px), 0);
+}

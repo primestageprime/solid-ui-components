@@ -107,6 +107,12 @@ task: design or mock a screen; change a theme, `Text.css` or
 component preview; or publish a copy to a Claude account. The full guide is
 `docs/design-system.md`.
 
+### Animation
+
+Before you animate anything, read the wiki page `animation-algebra`, then use the
+`motion` verbs (`src/motion/README.md`). Never write a one-off keyframe, offset or
+duration.
+
 ### Issue tracker
 
 Tasks are tracked ad hoc in-session for now — there is no external tracker

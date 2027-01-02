@@ -14,7 +14,8 @@
 //     In a plan …
 //
 // A press opens the list of every filter. Words narrow the page as they are
-// typed, and they close the list, so it never covers what is found. The filters
+// typed, and they close the list, so it never covers what is found. The cross
+// that clears them leaves it closed. The filters
 // that the words name are offered at the right end of the box instead. A picked
 // filter is a tag in the box, one for each kind. Its cross takes it out, and so
 // does Backspace in front of the words. The box never changes its height.
@@ -250,7 +251,11 @@ export const FilterBox: Component<FilterBoxProps> = (props) => {
             props.onWords(e.currentTarget.value);
             setOpen(true);
           }}
-          onClear={() => props.onWords("")}
+          onClear={() => {
+            // Whoever clears the words wants the page back, not the list over it.
+            props.onWords("");
+            close();
+          }}
           onKeyDown={onKeyDown}
         />
         <Show when={isShown() && isTyping()}>

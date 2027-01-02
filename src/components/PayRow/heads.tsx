@@ -8,6 +8,7 @@ import { type Component, type JSX, Show } from "solid-js";
 import { TonalStepButton } from "../Button";
 import { Icon } from "../Icon";
 import { ChangedRowFigureText, CountText, RowFigureText } from "../Text";
+import { type About, WithAbout } from "./about";
 import {
   CountColumn,
   CountSlot,
@@ -15,6 +16,7 @@ import {
   HeadsColumn,
   MinusSlot,
   PlusSlot,
+  STEPPER_CAPSULE,
   StackedHeadsColumn,
   StepperGhost,
 } from "./columns";
@@ -26,6 +28,7 @@ export interface HeadsProps {
   readonly savedHeads?: number;
   readonly struck?: boolean;
   readonly onHeads?: (heads: number) => void;
+  readonly about?: About;
 }
 
 /** The count differs from the saved one. With no saved count, it never does. */
@@ -78,7 +81,7 @@ const Ghost = (): JSX.Element => (
   </StepperGhost>
 );
 
-const Count: Component<Pick<HeadsProps, "heads" | "savedHeads" | "struck">> = (
+const Count: Component<Pick<HeadsProps, "heads" | "savedHeads" | "struck" | "about">> = (
   p,
 ) => (
   <CountSlot
@@ -86,12 +89,14 @@ const Count: Component<Pick<HeadsProps, "heads" | "savedHeads" | "struck">> = (
     data-heads-changed={headsChanged(p.heads, p.savedHeads) ? "" : undefined}
     style={fadeOf(p.struck)}
   >
-    <Show
-      when={headsChanged(p.heads, p.savedHeads)}
-      fallback={<RowFigureText>{p.heads}</RowFigureText>}
-    >
-      <ChangedRowFigureText>{p.heads}</ChangedRowFigureText>
-    </Show>
+    <WithAbout about={p.about}>
+      <Show
+        when={headsChanged(p.heads, p.savedHeads)}
+        fallback={<RowFigureText>{p.heads}</RowFigureText>}
+      >
+        <ChangedRowFigureText>{p.heads}</ChangedRowFigureText>
+      </Show>
+    </WithAbout>
   </CountSlot>
 );
 
@@ -102,7 +107,7 @@ export const StackedHeads: Component<HeadsProps> = (p) => {
   const steps = (): boolean => p.onHeads !== undefined;
   const heads = (): number => (steps() && p.struck ? 0 : p.heads);
   return (
-    <StackedHeadsColumn data-heads="" data-aligned={steps() ? undefined : ""}>
+    <StackedHeadsColumn data-heads="" data-aligned={steps() ? undefined : ""} style={steps() ? STEPPER_CAPSULE : {}}>
       <Show when={steps()} fallback={<Ghost />}>
         <MinusSlot>
           <TonalStepButton
@@ -114,7 +119,7 @@ export const StackedHeads: Component<HeadsProps> = (p) => {
           </TonalStepButton>
         </MinusSlot>
       </Show>
-      <Count heads={heads()} savedHeads={p.savedHeads} struck={p.struck} />
+      <Count heads={heads()} savedHeads={p.savedHeads} struck={p.struck} about={p.about} />
       <Show when={steps()} fallback={<Ghost />}>
         <PlusSlot>
           <TonalStepButton

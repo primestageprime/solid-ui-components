@@ -137,3 +137,47 @@ export const laneChartHeight = (rows: readonly LaneRow[]): number => {
 /** The y of the top of a mark at `bottom` with height `h` inside `row`. */
 export const laneY = (row: LaneRow, bottom: number, h: number): number =>
 	row.top + row.height - bottom - h;
+
+/** The month column left of the lanes when time runs down, in px. */
+export const LANE_MONTH_WIDTH = 34;
+/** How long the track is when time runs down, in px. */
+export const LANE_DOWN_TRACK = 480;
+
+/** How stacked lanes stand as columns when time runs down. */
+export interface LaneDown {
+	/** The first column's left edge, px. */
+	readonly x0: number;
+	/** The track's top, under the column names, px. */
+	readonly y0: number;
+	/** Lane units (row px) to column px. */
+	readonly ky: number;
+	/** The characters of a name that fit each row's column. */
+	readonly chars: readonly number[];
+}
+
+/** The columns that fit `boxWidth`, and the head room their names need.
+ *  `names` are the rows' own, the Unmatched one first. */
+export const laneDownLayout = (
+	rows: readonly LaneRow[],
+	names: readonly string[],
+	boxWidth: number,
+): LaneDown => {
+	const stack = laneChartHeight(rows) - LANE_HEAD_HEIGHT;
+	const room = boxWidth - LANE_MONTH_WIDTH - LANE_RIGHT;
+	const ky = room > 0 && stack > 0 ? room / stack : 1;
+	const chars = map(
+		(r: LaneRow) => Math.max(1, Math.floor((r.height * ky - 2) / 7)),
+		rows,
+	);
+	const lines = map(
+		(r: LaneRow, i: number) =>
+			r.height > 0 ? laneNameLines(names[i] ?? "", chars[i]).length + 1 : 0,
+		rows,
+	);
+	return {
+		x0: LANE_MONTH_WIDTH,
+		y0: Math.max(1, ...lines) * LANE_LINE_HEIGHT + LANE_LINE_HEIGHT / 2,
+		ky,
+		chars,
+	};
+};

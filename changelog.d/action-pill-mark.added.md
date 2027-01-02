@@ -1,0 +1,1 @@
+- `ActionPill`: `onRemoveAim` says when the pointer or the focus is on the cross, and `mark` outlines a pill that leaves with it (`"leaves"`) or dims one that stays (`"stays"`). A row of changes can show what goes together before the press.

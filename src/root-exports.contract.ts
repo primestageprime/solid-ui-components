@@ -72,6 +72,19 @@ type Root = typeof sui;
 // ── components and factories that must resolve from the root ────────────
 // Each entry fails to compile if the name is missing or is not callable.
 const _rootFunctions = [
+  // TaskStatusRow and its pure row model (diddit HUD task 5, #4633)
+  sui.TaskStatusRow,
+  sui.taskKind,
+  sui.durationLine,
+  sui.formatTaskDuration,
+  sui.timesTooltip,
+  // ClientTag and its pure companion (diddit HUD task 4, #4628)
+  sui.ClientTag,
+  sui.clientSlot,
+  // CalendarDayGrid and its pure companion (diddit HUD task 8, #4634)
+  sui.CalendarDayGrid,
+  sui.cellState,
+  sui.normalizeClientSlug,
   // The hotkey registry (#53325) — Part 2 (thorcasting-ui Import) imports these
   sui.useHotkey,
   sui.useHotkeyLayer,
@@ -87,6 +100,21 @@ const _rootFunctions = [
   sui.HotkeySecondaryButton,
   sui.HotkeyDefaultButton,
   sui.HotkeySmallPrimaryButton,
+  // the animation algebra (namespaced)
+  sui.motion.create,
+  sui.motion.createIncrementally,
+  sui.motion.insert,
+  sui.motion.emerge,
+  sui.motion.siblingsArrive,
+  sui.motion.edit,
+  sui.motion.sort,
+  sui.motion.remove,
+  sui.motion.delete,
+  sui.motion.sequence,
+  sui.motion.together,
+  sui.motion.motionTheme,
+  sui.motion.setMotionTheme,
+  sui.motion.setMotionUser,
   // DateAxis family (explicit re-export list in src/index.ts)
   sui.DateAxis,
   sui.DailyDateAxis,
@@ -98,6 +126,18 @@ const _rootFunctions = [
   sui.monthlyCells,
   sui.hourlyCells,
   sui.isSameCalendarDay,
+  // Loading skeletons (roundtuit #1040) — every app's page fill uses these
+  sui.LoadingSection,
+  sui.FillLoadingSection,
+  sui.TableSkeleton,
+  sui.FieldTableSkeleton,
+  sui.CardSkeleton,
+  sui.RowSkeleton,
+  sui.PageSkeleton,
+  sui.FillSkeletonLine,
+  sui.MediumSkeletonLine,
+  sui.ShortSkeletonLine,
+  sui.SkeletonCover,
   // NotificationCenter + prefab actions
   sui.NotificationCenter,
   sui.CountBadge,

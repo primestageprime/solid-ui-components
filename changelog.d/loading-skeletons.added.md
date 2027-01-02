@@ -1,0 +1,2 @@
+- **`LoadingSection`, `FillLoadingSection`** — a section of a page that shows a skeleton until its own `data` arrives, then the content, with no layout jump.
+- **`TableSkeleton`, `FieldTableSkeleton`, `CardSkeleton`, `RowSkeleton`, `PageSkeleton`, `FillSkeletonLine`, `MediumSkeletonLine`, `ShortSkeletonLine`, `SkeletonCover`** — loading skeletons. Their bars stay unseen for the first second, so quick data never makes them flash.

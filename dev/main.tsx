@@ -78,12 +78,15 @@ import { StatsTableShowcase } from "./showcases/stats-table";
 import { StatusBadgeShowcase } from "./showcases/status-badge";
 import { TextShowcase } from "./showcases/text";
 import { ThemedNumberInputShowcase } from "./showcases/themed-number-input";
+import { ThemePickerShowcase } from "./showcases/theme-picker";
+import { TimeDirectionDefaultShowcase } from "./showcases/time-direction-default";
 import { CurrencyInputShowcase } from "./showcases/currency-input";
 import { StripsShowcase } from "./showcases/strips";
 import { PayrollStripsShowcase } from "./showcases/payroll-strips";
 import { IntervalInputShowcase } from "./showcases/interval-input";
 import { DirtyComboBoxShowcase } from "./showcases/dirty-combo-box";
 import { SlideRevealShowcase } from "./showcases/slide-reveal";
+import { CollapsibleShowcase } from "./showcases/collapsible";
 import { ReservedWidthShowcase } from "./showcases/reserved-width";
 import { TruthIndicatorShowcase } from "./showcases/truth-indicator";
 import { QuickFilterAtomShowcase } from "./showcases/quickfilter-atom";
@@ -109,6 +112,10 @@ import { SplitQueueListShowcase } from "./showcases/split-queue-list";
 import { BucketQueueShowcase } from "./showcases/bucket-queue";
 import { GroupedBucketQueueShowcase } from "./showcases/grouped-bucket-queue";
 import { SortableListShowcase } from "./showcases/sortable-list";
+import { CountFilterShowcase } from "./showcases/count-filter";
+import { WeekBoardShowcase } from "./showcases/week-board";
+import { RankedTableShowcase } from "./showcases/ranked-table";
+import { AssigneeToggleShowcase } from "./showcases/assignee-toggle";
 import { ActionListShowcase } from "./showcases/action-list";
 import { MutableListShowcase } from "./showcases/mutable-list";
 import { RecentStarredShowcase } from "./showcases/recent-starred";
@@ -130,6 +137,7 @@ import { MutationToolbarShowcase } from "./showcases/mutation-toolbar";
 import { StackedTimelineChartShowcase } from "./showcases/stacked-timeline-chart";
 import { HighWaterMarkShowcase } from "./showcases/high-water-mark";
 import { HotkeyScopeShowcase } from "./showcases/hotkey-scope";
+import { MotionShowcase } from "./showcases/motion";
 import { ThroughputChartShowcase } from "./showcases/throughput-chart";
 import { BandRailShowcase } from "./showcases/band-rail";
 import { MarkedSliderShowcase } from "./showcases/marked-slider";
@@ -226,6 +234,17 @@ import { GeneratedVariantsShowcase } from "./showcases/generated-variants";
 import { FixedOptionVariantsShowcase } from "./showcases/fixed-option-variants";
 
 // Generated components (npm run new:component) — appended below, do not reorder.
+import { PhraseTextShowcase } from "./showcases/phrase-text";
+import { GestureVocabularyShowcase } from "./showcases/gesture-vocabulary";
+import { ModeLineShowcase } from "./showcases/mode-line";
+import { TargetShareBarShowcase } from "./showcases/target-share-bar";
+import { FillVesselShowcase } from "./showcases/fill-vessel";
+import { PageSkeletonShowcase } from "./showcases/page-skeleton";
+import { CardSkeletonShowcase } from "./showcases/card-skeleton";
+import { TableSkeletonShowcase } from "./showcases/table-skeleton";
+import { RowSkeletonShowcase } from "./showcases/row-skeleton";
+import { LoadingSectionShowcase } from "./showcases/loading-section";
+import { SkeletonLineShowcase } from "./showcases/skeleton-line";
 import { LetterReportShowcase } from "./showcases/letter-report";
 import { MonthlyProfitLossChartShowcase } from "./showcases/monthly-profit-loss-chart";
 import { KeepClearPopoverShowcase } from "./showcases/keep-clear-popover";
@@ -261,6 +280,7 @@ import { DatedChoiceCardsShowcase } from "./showcases/dated-choice-cards";
 import { ChoiceStacksShowcase } from "./showcases/choice-stacks";
 import { ActionPillShowcase } from "./showcases/action-pill";
 import { FilterBoxShowcase } from "./showcases/filter-box";
+import { TableSiftShowcase } from "./showcases/table-sift";
 import { CashflowCompareCardShowcase } from "./showcases/cashflow-compare-card";
 import { ChoiceCardsShowcase } from "./showcases/choice-cards";
 import { OutcomeCardsShowcase } from "./showcases/outcome-cards";
@@ -309,6 +329,7 @@ import { BalanceTileShowcase } from "./showcases/balance-tile";
 import { StatHeadlineShowcase } from "./showcases/stat-headline";
 import { ProportionBarShowcase } from "./showcases/proportion-bar";
 import { SignedTextShowcase } from "./showcases/signed-text";
+import { ActivityChipShowcase } from "./showcases/activity-chip";
 import { WeightedGroupCardShowcase } from "./showcases/weighted-group-card";
 import { FixedCardShowcase } from "./showcases/fixed-card";
 import { SlotStackChartShowcase } from "./showcases/slot-stack-chart";
@@ -736,6 +757,18 @@ const items: Item[] = [
     tags: ["depth:0", "text"],
   },
   {
+    id: "theme-picker",
+    label: "ThemePicker",
+    component: ThemePickerShowcase,
+    tags: ["depth:2", "form"],
+  },
+  {
+    id: "time-direction-default",
+    label: "TimeDirectionDefault",
+    component: TimeDirectionDefaultShowcase,
+    tags: ["depth:1", "layout"],
+  },
+  {
     id: "themed-number-input",
     label: "ThemedNumberInput",
     component: ThemedNumberInputShowcase,
@@ -775,6 +808,12 @@ const items: Item[] = [
     id: "slide-reveal",
     label: "SlideReveal",
     component: SlideRevealShowcase,
+    tags: ["depth:1", "layout"],
+  },
+  {
+    id: "collapsible",
+    label: "Collapsible",
+    component: CollapsibleShowcase,
     tags: ["depth:1", "layout"],
   },
   {
@@ -1036,6 +1075,12 @@ const items: Item[] = [
     tags: ["depth:1", "hook", "keyboard"],
   },
   {
+    id: "motion",
+    label: "motion (animation verbs)",
+    component: MotionShowcase,
+    tags: ["depth:1", "hook"],
+  },
+  {
     id: "high-water-mark",
     label: "createHighWaterMark",
     component: HighWaterMarkShowcase,
@@ -1106,6 +1151,30 @@ const items: Item[] = [
     label: "SortableList",
     component: SortableListShowcase,
     tags: ["depth:1", "list", "form", "container"],
+  },
+  {
+    id: "week-board",
+    label: "WeekBoard",
+    component: WeekBoardShowcase,
+    tags: ["depth:2", "time", "data", "container"],
+  },
+  {
+    id: "count-filter",
+    label: "CountFilter",
+    component: CountFilterShowcase,
+    tags: ["depth:2", "list", "navigation", "form"],
+  },
+  {
+    id: "ranked-table",
+    label: "RankedTable",
+    component: RankedTableShowcase,
+    tags: ["depth:2", "list", "data", "container"],
+  },
+  {
+    id: "assignee-toggle",
+    label: "AssigneeToggle",
+    component: AssigneeToggleShowcase,
+    tags: ["depth:1", "form"],
   },
   {
     id: "action-list",
@@ -2080,6 +2149,12 @@ const items: Item[] = [
     tags: ["depth:2"],
   },
   {
+    id: "table-sift",
+    label: "SiftedTable",
+    component: TableSiftShowcase,
+    tags: ["depth:3"],
+  },
+  {
     id: "choice-stacks",
     label: "ChoiceStacks",
     component: ChoiceStacksShowcase,
@@ -2276,6 +2351,78 @@ const items: Item[] = [
     label: "LetterReport",
     component: LetterReportShowcase,
     tags: ["depth:1"],
+  },
+  {
+    id: "activity-chip",
+    label: "ActivityChip",
+    component: ActivityChipShowcase,
+    tags: ["depth:1", "indicator", "chart"],
+  },
+  {
+    id: "mode-line",
+    label: "ModeLine",
+    component: ModeLineShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "gesture-vocabulary",
+    label: "GestureVocabulary",
+    component: GestureVocabularyShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "phrase-text",
+    label: "PhraseText",
+    component: PhraseTextShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "fill-vessel",
+    label: "FillVessel",
+    component: FillVesselShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "target-share-bar",
+    label: "TargetShareBar",
+    component: TargetShareBarShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "skeleton-line",
+    label: "SkeletonLine",
+    component: SkeletonLineShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "loading-section",
+    label: "LoadingSection",
+    component: LoadingSectionShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "row-skeleton",
+    label: "RowSkeleton",
+    component: RowSkeletonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "table-skeleton",
+    label: "TableSkeleton",
+    component: TableSkeletonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "card-skeleton",
+    label: "CardSkeleton",
+    component: CardSkeletonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "page-skeleton",
+    label: "PageSkeleton",
+    component: PageSkeletonShowcase,
+    tags: ["depth:3"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

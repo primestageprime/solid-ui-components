@@ -1,5 +1,11 @@
 {
   "$comment": "Builder phrasings → tags from scripts/tags-vocabulary.json, read by scripts/find.mjs (phrases match on word stems, longest phrase first; a vocabulary word in the need already maps to itself, so only synonyms belong here). Tuned against the tuning split of scripts/find-bench.json only; never add a phrase just to make a held-out need pass. Generic words only: no app nouns.",
+  "skeleton": [
+    "shows:placeholder"
+  ],
+  "loading": [
+    "shows:placeholder"
+  ],
   "actions bar": [
     "shows:toolbar",
     "does:bulk",

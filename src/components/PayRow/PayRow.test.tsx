@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { render, fireEvent, screen } from "@solidjs/testing-library";
-import { RolePayRow, GroupPayRow, PayRowIndent, PayRowList, StackedRolePayRow, StackedGroupPayRow } from "./index";
+import { cleanup, render, fireEvent, screen } from "@solidjs/testing-library";
+import { type PayRowDataProps, PayRowHeadings, RolePayRow, GroupPayRow, PayRowIndent, PayRowList, StackedRolePayRow, StackedGroupPayRow } from "./index";
 
 const k = (v: number) => `$${Math.round(v / 1000)}k`;
 
@@ -130,6 +130,112 @@ describe("StackedRolePayRow", () => {
     // The slider's column is a direct child of the frame, after the top line.
     expect(slider?.closest("[data-layout='stacked'] > *")).toBe(frame?.lastElementChild);
     expect(frame?.firstElementChild?.textContent).toContain("Ana");
+  });
+});
+
+describe("the figures of a two-line row", () => {
+  const each = { amount: "$50k", word: "each", delta: "+2k" };
+  const row = (more: Partial<PayRowDataProps> = { each }) => render(() => (
+    <StackedRolePayRow name="Crew" value={50_000} range={null} format={k} amount="$1.2M" delta="+48k" heads={24} {...more} />
+  )).container;
+  const text = (c: HTMLElement, part: string) => c.querySelector(`[data-row-${part}]`)?.textContent;
+
+  it("are what the heads cost together and the pay of each, each with its change after it", () => {
+    const c = row();
+    expect(text(c, "amount")).toBe("$1.2M(+48k)");
+    expect(text(c, "each")).toBe("$50k each(+2k)");
+  });
+
+  it("come after the heads", () => {
+    const c = row({ each, onHeads: () => {} });
+    const heads = c.querySelector("[data-heads]")!;
+    expect(heads.compareDocumentPosition(c.querySelector("[data-row-amount]")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("take a typed pay in the pay of each, never in the total", () => {
+    const onType = vi.fn();
+    const c = row({ each, onType });
+    expect(c.querySelector("[data-row-amount] input")).toBeNull();
+    const input = c.querySelector<HTMLInputElement>("[data-row-each] input")!;
+    fireEvent.focus(input);
+    fireEvent.input(input, { target: { value: "55" } });
+    fireEvent.blur(input);
+    expect(onType).toHaveBeenCalledWith("55");
+  });
+
+  it("take a typed total beside it, which goes to onTypeTotal alone", () => {
+    const [onType, onTypeTotal] = [vi.fn(), vi.fn()];
+    const c = row({ each, onType, onTypeTotal });
+    const input = c.querySelector<HTMLInputElement>("[data-row-amount] input")!;
+    expect(input.getAttribute("aria-label")).toBe("Total pay of Crew");
+    fireEvent.focus(input);
+    fireEvent.input(input, { target: { value: "1.5m" } });
+    fireEvent.blur(input);
+    expect(onTypeTotal).toHaveBeenCalledWith("1.5m");
+    expect(onType).not.toHaveBeenCalled();
+  });
+
+  it("send nothing when a field is passed through: what it shows is rounded", () => {
+    const [onType, onTypeTotal] = [vi.fn(), vi.fn()];
+    const c = row({ each, onType, onTypeTotal });
+    c.querySelectorAll("input[type=text]").forEach((input) => {
+      fireEvent.focus(input);
+      fireEvent.blur(input);
+    });
+    expect(onType).not.toHaveBeenCalled();
+    expect(onTypeTotal).not.toHaveBeenCalled();
+  });
+
+  it("are one figure, typed itself, on a row with no pay of each", () => {
+    const c = row({ onType: () => {} });
+    expect(c.querySelector("[data-row-each]")).toBeNull();
+    expect(c.querySelector("[data-row-amount] input")).not.toBeNull();
+  });
+
+  it("say (–) where a figure did not change, and nothing where there is nothing to compare it with", () => {
+    const c = row({ delta: null, each: { ...each, delta: null } });
+    expect([...c.querySelectorAll("[data-row-delta]")].map((n) => n.textContent)).toEqual(["(–)", "(–)"]);
+    expect([...c.querySelectorAll<HTMLElement>("[data-row-delta]")].every((n) => n.style.opacity !== "")).toBe(true);
+    expect(row().querySelector<HTMLElement>("[data-row-delta]")?.style.opacity).toBe("");
+    expect(row({ delta: "", each: { amount: "$50k", word: "each" } }).querySelector("[data-row-delta]")).toBeNull();
+  });
+
+  it("take no typing on a removed row", () => {
+    expect(row({ each, onType: () => {}, struck: true }).querySelector("[data-row-each] input")).toBeNull();
+  });
+});
+
+describe("PayRowHeadings", () => {
+  it("says what the list comes to and names the two columns, with the list's buttons and menu after them", () => {
+    const { container } = render(() => (
+      <PayRowHeadings heads="People" amount="Cost" actions={<button type="button">Add</button>} menu={<button type="button">More</button>}>$2.8M a year</PayRowHeadings>
+    ));
+    expect(container.textContent).toBe("$2.8M a yearPeopleCostAddMore");
+  });
+});
+
+describe("more about a figure of a two-line row", () => {
+  const row = () => render(() => (
+    <StackedRolePayRow name="Ana" value={63_000} range={[55_000, 70_000]} format={k} amount="$63k" heads={2} onHeads={() => {}} onType={() => {}}
+      aboutAmount={() => "Worked out"} aboutHeads={() => "Assumed"} />
+  ));
+  /** What opens from a figure once the pointer has rested on it. */
+  const opened = async (figure: Element | null): Promise<string> => {
+    fireEvent.pointerEnter(figure!);
+    await vi.waitFor(() => expect(document.querySelector(".sui-tooltip__content")).not.toBeNull());
+    return document.querySelector(".sui-tooltip__content")!.textContent ?? "";
+  };
+
+  it("opens from the count and from the amount, each with its own", async () => {
+    expect(await opened(row().container.querySelector("[data-heads-count] > .sui-tooltip__trigger"))).toContain("Assumed");
+    cleanup();
+    expect(await opened(row().container.querySelector("[data-row-amount] .sui-tooltip__trigger"))).toContain("Worked out");
+  });
+
+  it("opens nothing from the slider or the name, and the amount is still typed in place", () => {
+    const { container, getByLabelText } = row();
+    expect(container.querySelector(".sui-pay-slider")?.closest("[class*=tooltip]")).toBeNull();
+    expect(getByLabelText("Pay of Ana", { selector: "input" })).toBeTruthy();
   });
 });
 
@@ -323,15 +429,16 @@ describe("a two-line row's widths", () => {
     expect(nameColumn(group).style.cssText).toBe(nameColumn(role).style.cssText);
   });
 
-  it("always keeps the change badge's room, so the name's width does not change with it", () => {
+  it("always keeps a change's room, so the name's width does not change with it", () => {
     const [delta, setDelta] = createSignal("");
     const { container } = render(() => <StackedRolePayRow name="Ana" {...base} delta={delta()} onType={() => {}} />);
-    const slot = () => container.querySelector("[data-row-delta]")!;
-    const before = slot();
-    expect(before.textContent).toBe("");
+    const figures = () => container.querySelector<HTMLElement>("[data-row-amount]")!.parentElement!;
+    const [before, width] = [figures(), figures().style.width];
+    expect(width).toMatch(/px$/);
     setDelta("+4k");
-    expect(slot()).toBe(before);
-    expect(before.textContent).toBe("+4k");
+    expect(figures()).toBe(before);
+    expect(figures().style.width).toBe(width);
+    expect(container.querySelector("[data-row-delta]")?.textContent).toBe("(+4k)");
   });
 });
 

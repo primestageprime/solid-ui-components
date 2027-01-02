@@ -2183,7 +2183,7 @@
 }
 .swimlane-node-card-demo__intro {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.7));
   max-width: 640px;
 }
 .work-progress-card-demo__grid {
@@ -2283,7 +2283,7 @@
 }
 .animated-swimlane-demo__intro {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--sui-swimlane-text-soft, rgba(255, 255, 255, 0.7));
   max-width: 780px;
 }
 .animated-swimlane-demo__code {
@@ -3700,4 +3700,123 @@ th:has(.tf-th-center) .hud-table__header-content {
 /* MonthlyProfitLossChart showcase: a page's chart height. */
 .monthly-profit-loss-chart-demo {
   height: 360px;
+}
+/* Ghost Line Chart bench: a sized box so `fill` has a height to take. */
+.ghost-line-chart-bench__box {
+  height: 120px;
+  max-width: 720px;
+  border: 1px solid var(--sui-border);
+  border-radius: var(--sui-radius-md);
+  padding: var(--sui-space-1);
+}
+.ghost-line-chart-bench__box--short {
+  height: 40px; /* below the chart's minimum: the chart holds ~70px and overflows the box */
+}
+.ghost-line-chart-bench__legend {
+  font-size: var(--sui-control-font-size);
+  color: var(--sui-text-secondary);
+}
+.ghost-line-chart-bench__band-key {
+  display: inline-block;
+  width: var(--sui-space-3);
+  height: var(--sui-space-2);
+  background: var(--sui-text-secondary);
+  opacity: 0.25;
+}
+
+/* RankedTable showcase: a phone's width, where the rows stack. */
+.ranked-table-demo--narrow { width: 360px; max-width: 100%; }
+
+/* WeekBoard showcase: a phone's width, where one day shows. */
+.week-board-demo--narrow { width: 360px; max-width: 100%; }
+
+/* CountFilter showcase: the rail it was drawn for, and a phone. */
+.count-filter-demo--rail { width: 190px; }
+.count-filter-demo--phone { width: 360px; max-width: 100%; }
+
+/* Planning View bench: the mockup's page, a 190px rail beside the list. */
+.planning-demo { container-type: inline-size; max-width: 1288px; }
+.planning-demo__lower { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 14px; }
+@container (max-width: 760px) { .planning-demo__lower { grid-template-columns: minmax(0, 1fr); } }
+
+/* CompactCalendarAccordion showcase: a phone's width. */
+.compact-calendar-demo { width: 390px; max-width: 100%; }
+
+/* The desktop week beside it: the width of the HUD's calendar column. */
+.desktop-calendar-demo { width: 560px; max-width: 100%; }
+
+/* ActivityChip showcase demo frame: the three states side by side. */
+.activity-chip-demo {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* ModeLine showcase: the line at a phone's width. */
+.mode-line-demo {
+  width: 320px;
+  max-width: 100%;
+}
+
+/* motion showcase: one container and its items, in three layouts. The height
+   is held, so that playing a verb never moves the page. */
+.motion-demo {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 300px;
+  padding: 12px;
+}
+.motion-demo--narrow {
+  max-width: 340px;
+}
+.motion-demo--wide {
+  max-width: 760px;
+}
+.motion-demo--below {
+  flex-direction: column;
+}
+.motion-demo--below .motion-demo__container,
+.motion-demo--below .motion-demo__items,
+.motion-demo--inside .motion-demo__container,
+.motion-demo--beside .motion-demo__items {
+  flex: 1;
+  align-self: stretch;
+}
+.motion-demo--below .motion-demo__container {
+  flex: none;
+}
+.motion-demo__container {
+  flex: none;
+  position: relative;
+}
+.motion-demo__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  align-content: start;
+  gap: 8px;
+}
+.motion-demo--below .motion-demo__items {
+  grid-template-columns: 1fr;
+}
+
+/* FillVessel showcase demo frame — scaffolded by npm run new:component. */
+.fill-vessel-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  padding: 16px;
+}
+
+/* TargetShareBar showcase demo frame — scaffolded by npm run new:component. */
+.target-share-bar-demo {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  padding: 16px;
+}
+
+/* LoadingSection showcase: a panel of a stated height, for FillLoadingSection. */
+.loading-section-fill-demo {
+  height: 240px;
 }

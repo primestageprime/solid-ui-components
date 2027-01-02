@@ -1,4 +1,5 @@
 // The data that a page gives DatedChoiceCards.
+import type { JSX } from "solid-js";
 import type { DragSource } from "../../hooks/createDragTransfer";
 import type { ChoicePanelData } from "../ChoiceStacks/types";
 
@@ -70,6 +71,9 @@ export interface DatedChoice {
   /** `drag.source(choice, choice.name)`, with `drag` from
    *  `createDragTransfer`. */
   readonly drag?: DragSource;
+  /** More about it, for a reader who rests the pointer on its line or moves the
+   *  keyboard there, such as where it comes from. It takes no room. */
+  readonly about?: () => JSX.Element;
 }
 
 /** A start, and what can start then. */

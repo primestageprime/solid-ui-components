@@ -1,0 +1,1 @@
+- `./gestures` tells the right hand from the left. Hold both hands up, fingers spread, to set them; they stay right when the hands cross. Events carry `hand`, and a command can be bound to one hand (`right-pinch`). See `docs/hand-gestures.md`.

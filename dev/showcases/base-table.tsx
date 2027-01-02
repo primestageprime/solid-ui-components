@@ -277,6 +277,61 @@ const CrossHighlightExample: Component = () => {
   );
 };
 
+interface Reading {
+  id: string;
+  sensor: string;
+  value: number;
+  note: string;
+}
+
+// Every seventh note is long, so row heights differ.
+const readings: Reading[] = Array.from({ length: 10_000 }, (_, i) => ({
+  id: `r${i + 1}`,
+  sensor: `Sensor ${(i % 40) + 1}`,
+  value: (i * 37) % 1000,
+  note:
+    i % 7 === 0
+      ? "Recalibrated after the night shift reported a drift against the reference probe"
+      : "Nominal",
+}));
+
+const readingColumns: TableColumn<Reading>[] = [
+  { id: "id", header: "Reading", accessor: (r) => r.id },
+  {
+    id: "sensor",
+    header: "Sensor",
+    accessor: (r) => r.sensor,
+    sortable: true,
+    sortValue: (r) => r.sensor,
+  },
+  {
+    id: "value",
+    header: "Value",
+    accessor: (r) => r.value,
+    sortable: true,
+    sortValue: (r) => r.value,
+    align: "right",
+  },
+  { id: "note", header: "Note", accessor: (r) => r.note },
+  {
+    id: "open",
+    header: "",
+    accessor: (r) => <TextButton>Open {r.id}</TextButton>,
+  },
+];
+
+const LongTableExample: Component = () => {
+  const [selected, setSelected] = createSignal<string | null>(null);
+  return (
+    <CompactLabelTable
+      data={readings}
+      columns={readingColumns}
+      selectedId={selected()}
+      onSelect={setSelected}
+    />
+  );
+};
+
 export const BaseTableShowcase: Component = () => {
   return (
     <div class="component-section">
@@ -382,16 +437,21 @@ export const BaseTableShowcase: Component = () => {
             <div>
               <CompactLabelTable data={sampleData} columns={columns} />
               <div class="text-meta">
-                CompactLabelTable — CompactTable whose first column is a name, so it keeps the body font
+                CompactLabelTable — CompactTable whose first column is a name,
+                so it keeps the body font
               </div>
             </div>
             <div>
               <DenseLabelTable data={sampleData} columns={columns} />
-              <div class="text-meta">DenseLabelTable — DenseTable whose first column is a name</div>
+              <div class="text-meta">
+                DenseLabelTable — DenseTable whose first column is a name
+              </div>
             </div>
             <div>
               <StripedLabelTable data={sampleData} columns={columns} />
-              <div class="text-meta">StripedLabelTable — StripedTable whose first column is a name</div>
+              <div class="text-meta">
+                StripedLabelTable — StripedTable whose first column is a name
+              </div>
             </div>
             <div>
               <StripedTable data={sampleData} columns={columns} />
@@ -446,6 +506,13 @@ export const BaseTableShowcase: Component = () => {
         table does not own.
       </p>
       <CrossHighlightExample />
+
+      <h2 class="showcase-heading-gap--lg">10,000 rows</h2>
+      <p class="text-meta">
+        Over 100 rows a table draws only the rows near the visible part. Nothing
+        to set.
+      </p>
+      <LongTableExample />
 
       <h2 class="showcase-heading-gap--lg">Column Groups</h2>
       <p class="text-meta">

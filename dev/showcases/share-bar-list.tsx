@@ -13,7 +13,25 @@ const IN = [
   { label: "A stream with a long name", size: 5, value: "$5k", share: "10%" },
 ];
 const OUT = [
-  { label: "Payroll", size: 31, value: "$31k", share: "76%" },
+  {
+    label: "Payroll",
+    size: 31,
+    value: "$31k",
+    share: "76%",
+    parts: [
+      {
+        label: "Crews",
+        size: 24,
+        value: "$24k",
+        share: "59%",
+        parts: [
+          { label: "Field crew", size: 16, value: "$16k", share: "39%" },
+          { label: "Shop crew", size: 8, value: "$8k", share: "20%" },
+        ],
+      },
+      { label: "Taxes and benefits", size: 7, value: "$7k", share: "17%" },
+    ],
+  },
   { label: "Rent", size: 10, value: "$10k", share: "24%" },
 ];
 

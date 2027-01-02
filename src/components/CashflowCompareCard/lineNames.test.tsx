@@ -105,7 +105,10 @@ describe("the names of the lines, by the chart's width", () => {
       "Scenario mid$2,000",
     ]);
     const labels = [...root.querySelectorAll("[data-readout-label]")];
-    expect(labels.map((el) => el.textContent)).toEqual(["+$2,000", "+$1,000"]);
+    expect(labels.map((el) => el.textContent)).toEqual([
+      "$2,000 below highest",
+      "$1,000 below lowest",
+    ]);
   });
 
   it("has one case for every chart on a lock with shared names", async () => {

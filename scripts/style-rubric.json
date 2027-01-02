@@ -175,6 +175,9 @@
     "src/components/Table/BaseTable.tsx": [
       "columnar"
     ],
+    "src/components/Table/createTableWindow.tsx": [
+      "measured"
+    ],
     "src/components/Table/GapCell.tsx": [
       "proportion"
     ],

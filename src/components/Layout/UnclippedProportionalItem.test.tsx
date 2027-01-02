@@ -15,4 +15,15 @@ describe("UnclippedProportionalItem", () => {
     expect(unclipped.classList.contains("proportional-item--scroll")).toBe(false);
     expect(unclipped.getAttribute("style")).toBe(scrolls.getAttribute("style"));
   });
+
+  it("keeps the least width it is given, and is free to go to nothing without one", () => {
+    const { container } = render(() => (
+      <>
+        <UnclippedProportionalItem minWidthPx={84}>folds</UnclippedProportionalItem>
+        <UnclippedProportionalItem>goes</UnclippedProportionalItem>
+      </>
+    ));
+    const widths = Array.from(container.children).map((el) => (el as HTMLElement).style.minWidth);
+    expect(widths).toEqual(["84px", ""]);
+  });
 });

@@ -1,0 +1,1 @@
+On a phone, time now runs top to bottom in `CashflowScrubChart`, `CashflowCompareCard`, `LevelsTimeline` and `MonthlyProfitLossChart`, and charts that share a plot lock turn together. `direction="right"` keeps the old drawing. `ScrubChart` and `DateAxis` take `direction="down"`.

@@ -105,6 +105,9 @@ export const joinLockedAxis = (
 	natural: Accessor<PlotInsets>,
 	box: Accessor<{ readonly width: number }>,
 	host: () => HTMLElement | undefined,
+	/** Time runs down: the member's box starts at its top, and `box` is its
+	 *  logical box, whose width lies along time. */
+	down?: Accessor<boolean>,
 ): Accessor<PlotInsets> => {
 	const member = lock?.join();
 	if (member === undefined) return natural;
@@ -112,8 +115,9 @@ export const joinLockedAxis = (
 	createEffect(() =>
 		member.report({
 			natural: natural(),
-			origin: host()?.getBoundingClientRect().left ?? 0,
-			width: box().width,
+			origin: (down?.() ? host()?.getBoundingClientRect().top : host()?.getBoundingClientRect().left) ?? 0,
+			stacked: down?.(),
+			width: down?.() ? (host()?.getBoundingClientRect().height ?? box().width) : box().width,
 		}),
 	);
 	return createMemo(() => member.insets() ?? natural());

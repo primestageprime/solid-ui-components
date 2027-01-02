@@ -1,0 +1,35 @@
+/* LoadingSection — one grid cell that holds the skeleton and the content, so it
+   is as tall as the taller of the two (ReservedWidth does this for a width). */
+.sui-loading-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sui-loading-section > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* It keeps its room and draws nothing. */
+.sui-loading-section__skeleton[data-done] {
+  visibility: hidden;
+}
+
+/* The parent states the height, as a block or as a flex column. */
+.sui-loading-section--fill {
+  flex: 1 1 0;
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* A column, so content that grows or scrolls has a height to do it in. */
+.sui-loading-section--fill > * {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sui-loading-section--fill > .sui-loading-section__skeleton {
+  overflow: hidden;
+}

@@ -1,0 +1,1 @@
+- **`FilterBox`**: the cross that clears the words leaves the list of filters closed. It opened over the rows that had just come back. A press on the box opens it, as before.

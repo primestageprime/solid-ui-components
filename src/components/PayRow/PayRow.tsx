@@ -24,14 +24,16 @@
 //   plain count.
 // * A CHANGED ROW takes the secondary container; a delta badge ("+4k") shares
 //   the amount's column. An off-range pay draws its amount in the warning
-//   colour. A struck (removed) row is dimmed and still restorable through its
+//   colour. On a two-line row the change stands after its figure in parentheses, and
+//   the heads come before the money (Adlai, 2026-12-31). A struck (removed) row is dimmed and still restorable through its
 //   menu.
 // ============================================
 import { type Component, type JSX, Show, mergeProps } from "solid-js";
 import type { PopoverMenuItem } from "../PopoverMenu";
 import { createPaySlider } from "../PaySlider";
-import { type AmountProps, LineAmount, StackedAmount } from "./amounts";
+import { type AmountProps, LineAmount, type PayRowEach, StackedAmount } from "./amounts";
 import {
+  HeadsAndFigures,
   MenuColumn,
   RowFrame,
   StackedFrame,
@@ -45,6 +47,7 @@ import {
   stackedFrameStyleOf,
   type PayRowFrameState,
 } from "./columns";
+import type { About } from "./about";
 import type { GroupDropHandle, RoleLiftHandle } from "./createRoleLift";
 import { type HeadsProps, LineHeads, StackedHeads } from "./heads";
 import { LiftCopy } from "./liftCopy";
@@ -61,6 +64,9 @@ export interface PayRowProps {
   /** Two-line role row: the names of the heads that have one, under the role's name. As many as fit
    *  are shown, then "+2" for the heads that are not. With no name the row keeps its height. */
   people?: readonly string[];
+  /** Two-line row: `amount` is then what all the heads cost together, and this, under it, what one of them
+   *  is paid ("$94k each"). `onType` types this figure. Absent, `amount` is the pay itself. */
+  each?: PayRowEach;
   /** The pay a head now (a group: the mean). */
   value: number;
   /** The pay before this change. */
@@ -73,8 +79,9 @@ export interface PayRowProps {
   format: (value: number) => string;
   /** The amount column's figure, already formatted. */
   amount: string;
-  /** The change, already formatted ("+4k"); absent or empty draws no badge. */
-  delta?: string;
+  /** The change, already formatted ("+4k"); absent or empty draws none. `null`: the amount did not change,
+   *  which a two-line row says with "(–)", so the change's place is never an empty gap. */
+  delta?: string | null;
   /** Heads. */
   heads: number;
   /** The heads before this change. On a stacked row, a count that differs
@@ -103,6 +110,11 @@ export interface PayRowProps {
   /** Stands in the name's place while renaming: a `RowNameField` on a
    *  two-line row. */
   nameEditor?: JSX.Element;
+  /** Two-line role row: each name in `people` is a button that calls this with
+   *  its place in `people`. Absent, or on a struck row, the names are plain text. */
+  onRenamePerson?: (at: number) => void;
+  /** Stands in the place of the names while one is renamed: a `RowPersonField`. */
+  personEditor?: JSX.Element;
   /** A status badge after the name, already worded ("New" for a role this
    *  change adds). Absent or empty draws none. */
   badge?: string;
@@ -111,11 +123,18 @@ export interface PayRowProps {
   onMenu?: (id: string) => void;
   onMove?: (value: number) => void;
   onCommit?: (value: number) => void;
-  /** The typed text of the amount, on Enter or blur. Absent: the amount is plain text. */
+  /** The typed text of the amount, on Enter or blur, when it was changed. Absent: the amount is plain text. */
   onType?: (text: string) => void;
+  /** Two-line row with `each`: the typed text of the total, in the same way. The caller splits it over the heads. */
+  onTypeTotal?: (text: string) => void;
   /** A step of the heads. Absent: the heads are plain text. − at 1 steps to 0,
    *  which is how a role is removed. On a struck two-line row, + steps to 1. */
   onHeads?: (heads: number) => void;
+  /** Two-line row: more about the amount, such as where it comes from, for a
+   *  reader who rests the pointer on it. It takes no room. */
+  aboutAmount?: About;
+  /** The same for the count of heads. */
+  aboutHeads?: About;
   /** Two-line role row: hold the name to lift the row onto another group
    *  (`createRoleLift().role(…)`). A short tap still renames. The ⋯ menu stays
    *  the keyboard's way to move a role. */
@@ -214,6 +233,7 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     get savedHeads() { return props.savedHeads; },
     get struck() { return props.struck; },
     get onHeads() { return props.onHeads; },
+    get about() { return props.aboutHeads; },
   };
   const amountProps: AmountProps = {
     get name() { return props.name; },
@@ -222,13 +242,16 @@ export const PayRow: Component<PayRowProps> = (raw) => {
     get struck() { return props.struck; },
     get offRange() { return props.offRange; },
     get onType() { return props.onType; },
+    get about() { return props.aboutAmount; },
   };
   return props.layout === "stacked" ? (
     <Frame>
       <TopLine>
         <StackedName {...props} />
-        <StackedAmount {...amountProps} />
-        <StackedHeads {...headsProps} />
+        <HeadsAndFigures>
+          <StackedHeads {...headsProps} />
+          <StackedAmount {...amountProps} {...(props.each === undefined ? {} : { each: props.each })} {...(props.onTypeTotal === undefined ? {} : { onTypeTotal: props.onTypeTotal })} />
+        </HeadsAndFigures>
         <MenuColumn data-menu-column="" style={faded()}>
           <RowMenu menu={props.menu} onMenu={props.onMenu} name={props.name} />
         </MenuColumn>

@@ -22,6 +22,9 @@
 // Composes the Chart family (Grid / axes / AreaSeries / LineSeries / BarSeries /
 // ReferenceLine / Crosshair / ChartTooltip) + Legend.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { createMemo, createSignal, onCleanup, onMount, Show } from "solid-js";
 import {
   Chart,
@@ -53,6 +56,9 @@ export interface CompletionPoint {
 }
 
 export interface ThroughputChartProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   // ---- RATE mode (default) ----
   /** Rows/min series. Optional only so COMPLETION mode can omit it. */
   dataPoints?: ThroughputPoint[];
@@ -116,6 +122,7 @@ export function ThroughputChart(props: ThroughputChartProps) {
 // ---------------------------------------------------------------------------
 
 function RateChart(props: ThroughputChartProps) {
+  const direction = useTimeDirection(() => props.direction);
   const windowHours = () => props.windowHours ?? 8;
   const data = () => props.dataPoints ?? [];
 
@@ -174,8 +181,9 @@ function RateChart(props: ThroughputChartProps) {
         </span>
       </SpreadRow>
       <Chart
+        direction={direction()}
         width={800}
-        height={props.height ?? 260}
+        height={props.height ?? directedHeight(260, direction())}
         xDomain={[timeRange().start, timeRange().end]}
         yDomain={[0, yMax()]}
         margin={{ top: 8, right: 20, bottom: 28, left: 50 }}
@@ -240,7 +248,8 @@ interface HourBucket {
 }
 
 function CompletionView(props: ThroughputChartProps) {
-  const height = () => props.height ?? 200;
+  const direction = useTimeDirection(() => props.direction);
+  const height = () => props.height ?? directedHeight(200, direction());
   const windowHours = () => props.windowHours ?? 48;
   const now = () => props.now ?? Date.now();
 
@@ -332,6 +341,7 @@ function CompletionView(props: ThroughputChartProps) {
         orientation="horizontal"
       />
       <Chart
+        direction={direction()}
         width={width()}
         height={height()}
         xDomain={xDomain()}

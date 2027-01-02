@@ -11,8 +11,8 @@
    non-geometry chrome (bg/border/clip-path corners) remains here. */
 .hud-table {
   position: relative;
-  background: var(--sui-bg-secondary);
-  border: 1px solid var(--sui-border);
+  background: var(--sui-card-bg, var(--sui-bg-secondary));
+  border: 1px solid var(--sui-table-line, var(--sui-border));
   border-radius: var(--sui-table-radius, 0);
   /* The corner is a treatment (themes/treatment.ts): cut at the top left and
      bottom right, or round. A round one is a clip-path too: `overflow` would
@@ -27,6 +27,15 @@
   ));
 }
 
+/* A table inside a card is an item of it. In a theme that sets no item corner,
+   each of these is invalid, so the table keeps its own. */
+:is(.surface, .sui-panel) :is(.hud-table, .hud-table-quickfilter) {
+  --sui-table-radius: var(--sui-item-radius);
+  --sui-table-clip: inset(0 round var(--sui-item-radius));
+  --sui-table-clip-top: inset(0 round var(--sui-item-radius) var(--sui-item-radius) 0 0);
+  --sui-table-clip-bottom: inset(0 round 0 0 var(--sui-item-radius) var(--sui-item-radius));
+}
+
 /* A round outline, over the cells: their square fills would cover its curve. A
    theme that cuts the corner draws none. */
 .hud-table::after {
@@ -34,7 +43,7 @@
   position: absolute;
   inset: -1px;
   z-index: 11;
-  border: 1px solid var(--sui-border);
+  border: 1px solid var(--sui-table-line, var(--sui-border));
   border-radius: inherit;
   pointer-events: none;
 }
@@ -220,7 +229,7 @@
 
 /* Body */
 .hud-table__body {
-  background-color: var(--sui-bg-secondary);
+  background-color: var(--sui-card-bg, var(--sui-bg-secondary));
 }
 
 .hud-table__row {
@@ -310,8 +319,10 @@
   gap: 4px;
 }
 
-/* Striped variant */
-.hud-table--striped .hud-table__row:nth-child(even) {
+/* Striped variant. A long table draws only some rows, so it stripes by each
+   row's place in the data, not by its place on the page. */
+.hud-table--striped:not(.hud-table--windowed) .hud-table__row:nth-child(even),
+.hud-table--striped .hud-table__row[data-stripe] {
   background-color: rgba(var(--sui-accent-rgb), 0.02);
 }
 
@@ -328,6 +339,11 @@
 .hud-table__virtual-spacer-cell {
   padding: 0;
   border: none;
+}
+
+/* The browser must not anchor its scroll on a gap: its height is an estimate. */
+.hud-table__gap {
+  overflow-anchor: none;
 }
 
 /* Column Group Headers (two-row thead) */

@@ -29,7 +29,7 @@
   align-items: stretch;
   gap: 6px;
   border: 1px solid var(--sui-border, hsl(240 5% 84%));
-  border-radius: var(--sui-radius-sm, 6px);
+  border-radius: var(--sui-card-radius, var(--sui-radius-sm, 6px));
   padding: 10px 12px;
   background-color: var(--sui-bg-elevated);
   color: var(--sui-text-primary);

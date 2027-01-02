@@ -200,6 +200,42 @@ describe("PopoverTooltip", () => {
     });
   });
 
+  describe("where focus goes", () => {
+    const settle = () => new Promise((r) => setTimeout(r, 60));
+    const draw = () =>
+      render(() => (
+        <PopoverTooltip content={<button type="button">inside</button>} triggerAs="span" closeDelay={5}>
+          <button type="button">more</button>
+        </PopoverTooltip>
+      )).container.querySelector<HTMLElement>(".sui-popover-tooltip__trigger")!;
+
+    it("stays where it is when hover opens and closes it, so it stays closed", async () => {
+      const trigger = draw();
+      fireEvent.pointerEnter(trigger);
+      await settle();
+      expect(content()).toBeTruthy();
+      expect(document.activeElement).toBe(document.body);
+      fireEvent.pointerLeave(trigger);
+      for (const _ of [1, 2, 3]) {
+        await settle();
+        expect(content()).toBeNull();
+        expect(document.activeElement).toBe(document.body);
+      }
+    });
+
+    it("goes in after a tap, and comes back after Escape without opening it again", async () => {
+      const trigger = draw();
+      fireEvent.click(trigger);
+      await settle();
+      expect(document.activeElement?.textContent).toBe("inside");
+      fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+      await settle();
+      expect(content()).toBeNull();
+      await settle();
+      expect(content()).toBeNull();
+    });
+  });
+
   it("renders the trigger as the element the caller names via triggerAs", () => {
     const { container } = render(() => (
       <PopoverTooltip content="c" triggerAs="span">

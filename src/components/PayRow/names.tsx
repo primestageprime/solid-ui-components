@@ -16,7 +16,6 @@ import { PopoverMenu, type PopoverMenuItem } from "../PopoverMenu";
 import { RowNameLabel, StruckRowNameLabel } from "../Text";
 import type { PayRowProps } from "./PayRow";
 import { BadgeText, FITTED_BADGE, NameBadgeSlot, nameBadgeStyleOf, nameStyleOf, GroupNameColumn, NameColumn, BadgedNameEditorSlot, NameEditorSlot, NameSlot, StackedNameColumn, StackedNameLine, StackedNameSlot, StackedNames } from "./columns";
-import { StackedDelta } from "./amounts";
 import { bindGrip } from "./createRoleLift";
 import { RowPeople } from "./RowPeople";
 
@@ -32,8 +31,9 @@ type NameProps = Pick<
   | "struck"
   | "menu"
   | "onMenu" | "lift"
-  | "delta"
   | "people"
+  | "onRenamePerson"
+  | "personEditor"
   | "heads"
 >;
 
@@ -179,9 +179,12 @@ export const StackedName: Component<NameProps> = (p) => {
           )}
         </Show>
         <NameBadge badge={p.badge} layout="stacked" />
-        <StackedDelta delta={p.delta} />
       </StackedNameLine>
-      <RowPeople people={p.people ?? []} heads={p.heads} />
+      <RowPeople
+        people={p.people ?? []}
+        heads={p.heads}
+        {...(p.struck ? {} : { onRename: p.onRenamePerson, editor: p.personEditor })}
+      />
     </StackedNames>
   </StackedNameColumn>
   );

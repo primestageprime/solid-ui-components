@@ -25,6 +25,10 @@
 // at the plot edge (`ExactPlotClip`). `markerCaptions: "above"` seats marker
 // labels above the plot, clear of the data.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
+import { find } from "../../fn";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import {
   For,
   type JSX,
@@ -84,6 +88,9 @@ export interface BandedMarker {
 }
 
 export interface BandedSeriesChartProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   series: readonly BandedSeries[];
   /** The x window drawn. Points outside it are clipped. */
   xDomain: [number, number];
@@ -143,6 +150,7 @@ export interface BandedSeriesChartOverrides {
   fill?: boolean;
   fixedHeight?: boolean;
   titleSize?: "md" | "sm";
+  direction?: TimeDirection;
 }
 
 export type BandedSeriesChartDataProps = Omit<
@@ -154,6 +162,8 @@ const SPARK_MARGIN: Margin = { top: 3, right: 1, bottom: 3, left: 1 };
 const AXES_MARGIN: Margin = { top: 14, right: 16, bottom: 26, left: 58 };
 /** Extra top margin for marker captions seated above the plot. */
 const CAPTION_ABOVE_ROOM = 10;
+/** Running down, marker labels stand right of the plot and need this much. */
+const DOWN_MARKER_ROOM = 72;
 const BAND_FILL = "var(--sui-success)";
 const SERIES_FALLBACK = "var(--sui-accent)";
 const MARKER_STROKE = "var(--sui-text-muted)";
@@ -166,6 +176,7 @@ const xOf = (p: { x: number }) => p.x;
 const yOf = (p: BandedPoint) => p.y;
 
 export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
+  const direction = useTimeDirection(() => props.direction ?? (props.axes ? undefined : "right"));
   const props = mergeProps(
     { width: 320, height: 64, axes: false, strokeWidth: 1.25 },
     raw,
@@ -186,11 +197,18 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
       props.axes && props.markerCaptions === "above"
         ? { top: base.top + CAPTION_ABOVE_ROOM }
         : {};
-    return { ...base, ...above, ...props.margin };
+    const beside =
+      direction() === "down" && find((m: BandedMarker) => m.label !== undefined, props.markers ?? [])
+        ? { top: DOWN_MARKER_ROOM }
+        : {};
+    return { ...base, ...above, ...beside, ...props.margin };
   };
   const colorOf = (s: BandedSeries, i: number) =>
     s.color ?? (i === 0 ? SERIES_FALLBACK : `var(--sui-series-${(i % 8) + 1})`);
   const first = () => local.series[0];
+  // Running down, a preset's short height is all the room time has: double it.
+  const tall = () =>
+    directedHeight(props.height, direction(), Math.max(props.height * 2, 320));
   /** With `offScaleMarks`, children end exactly at the plot edge, where the triangles' bases sit. */
   const Clipped = (p: { children: JSX.Element }) => (
     <Show when={props.offScaleMarks} fallback={p.children}>
@@ -200,18 +218,20 @@ export const BandedSeriesChart: Component<BandedSeriesChartProps> = (raw) => {
 
   return (
     <Chart
+      direction={direction()}
       responsive={!props.fill && !props.fixedHeight}
       fill={props.fill || props.fixedHeight}
-      style={props.fixedHeight ? { height: `${props.height}px` } : undefined}
+      style={props.fixedHeight ? { height: `${tall()}px` } : undefined}
       width={props.width}
-      height={props.height}
+      height={props.fill ? props.height : tall()}
       xDomain={local.xDomain}
       yDomain={yDomain()}
       margin={margin()}
       title={props.title}
       titleAlign="start"
       titleSize={props.titleSize}
-      class={props.class}
+      // A brush drags along time, which is then the page's scroll.
+      class={`${props.onSelectRange ? "sui-chart--brush " : ""}${props.class ?? ""}`}
       onPick={props.onPick ? (x) => props.onPick?.(Number(x)) : undefined}
     >
       <For each={props.spans ?? []}>

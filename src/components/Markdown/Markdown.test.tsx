@@ -77,3 +77,20 @@ describe("MarkdownEditor", () => {
     expect(onChange).toHaveBeenCalledWith("new");
   });
 });
+
+describe("tables on a phone", () => {
+  it("marks a wide table for cards, labelling each field from its header", () => {
+    const html = renderMarkdownHtml("| File | **Change** | By |\n|---|---|---|\n| a | b | c |");
+    expect(html).toContain('<table class="sui-markdown__cards">');
+    expect(html).toContain('<td data-card="title">a</td><td data-label="Change">b</td><td data-label="By">c</td>');
+  });
+  it("leaves a two-column table as a table", () => {
+    const html = renderMarkdownHtml("| Field | Value |\n|---|---|\n| a | b |");
+    expect(html).not.toContain("data-");
+    expect(html).not.toContain("sui-markdown__cards");
+  });
+  it("keeps a header's markup and quotes out of the label attribute", () => {
+    const html = renderMarkdownHtml('| a | `b" <i>` | c |\n|---|---|---|\n| 1 | 2 | 3 |');
+    expect(html).toContain('data-label="b&quot; &lt;i&gt;"');
+  });
+});

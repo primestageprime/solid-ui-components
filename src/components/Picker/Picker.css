@@ -28,7 +28,7 @@
   padding: 0 12px;
   background: var(--sui-here-control-bg, var(--sui-page-control-bg));
   border: 1px solid var(--sui-here-control-border, var(--sui-page-control-border));
-  border-radius: var(--sui-radius-sm, 4px);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm, 4px));
   color: var(--sui-text-primary);
   font-family: var(--sui-font-family, inherit);
   font-size: var(--sui-control-font-size, 0.875rem);

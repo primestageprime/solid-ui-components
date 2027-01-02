@@ -2,7 +2,7 @@
 // lastReviewedBy: adlai.arnold
 // ============================================
 // DateRangePicker/CalendarGrid — Internal (Depth 1) (not exported from library root).
-// 42-cell (6-week) day grid with Monday-first week; handles range highlight,
+// 42-cell (6-week) day grid, Monday-first unless the settings say Sunday; handles range highlight,
 // pending-start hover preview, today marker, and max-range disabled state.
 //
 // Cell `Date` objects are browser-local wall-clock midnight constructions
@@ -21,8 +21,9 @@ import {
   isOutOfMaxRange,
   isSameDay,
 } from "./calendarUtils";
+import { localizationState } from "../SettingsTabs/settingsState";
 
-const WEEKDAY_LABELS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] as const;
+const SUNDAY_FIRST_LABELS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] as const;
 
 export interface CalendarGridProps {
   year: Accessor<number>;
@@ -84,7 +85,9 @@ const buildDayClass = (
 };
 
 export const CalendarGrid: Component<CalendarGridProps> = (props) => {
-  const days = createMemo(() => getCalendarDays(props.year(), props.month()));
+  const weekStart = (): 0 | 1 => localizationState().weekStart ?? 1;
+  const labels = () => [...SUNDAY_FIRST_LABELS.slice(weekStart()), ...SUNDAY_FIRST_LABELS.slice(0, weekStart())];
+  const days = createMemo(() => getCalendarDays(props.year(), props.month(), weekStart()));
   const today = new Date();
 
   const isDayDisabled = (day: Date): boolean => {
@@ -99,7 +102,7 @@ export const CalendarGrid: Component<CalendarGridProps> = (props) => {
   return (
     <div class="sui-drp__calendar-grid">
       <div class="sui-drp__weekday-row">
-        <For each={[...WEEKDAY_LABELS]}>
+        <For each={labels()}>
           {(label) => <div class="sui-drp__weekday-cell">{label}</div>}
         </For>
       </div>

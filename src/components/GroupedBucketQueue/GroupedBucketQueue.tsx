@@ -42,9 +42,10 @@ import {
   type FlatGroupHeader,
   type GroupCollapseOverrides,
 } from "./groupTree";
-import { createRowWindow } from "./createRowWindow";
+import { createRowWindow } from "../../internal/rowWindow/createRowWindow";
+import { QUEUE_ROW_DOM } from "./rowDom";
 import { RowsInOrder } from "./rowOrder";
-import type { RowSlot } from "./rowWindow";
+import type { RowSlot } from "../../internal/rowWindow/rowWindow";
 import type { GroupedBucketQueueProps } from "./types";
 
 export type { GroupedBucketQueueProps } from "./types";
@@ -174,13 +175,14 @@ export function GroupedBucketQueue<T>(
     onFocusChange: (key) => props.onFocusChange?.(key),
   });
 
-  // A long list draws only the rows near the visible part (./rowWindow). Some
+  // A long list draws only the rows near the visible part (internal/rowWindow). Some
   // rows stay drawn wherever they are: the tab stop, so Tab and the arrow keys
   // find it; the row that holds focus, so a scroll does not drop focus; and
   // `scrollToKey`, so there is a row to scroll to.
   const [focusWithin, setFocusWithin] = createSignal<string>();
   const rowWindow = createRowWindow({
     root: () => rootRef,
+    dom: QUEUE_ROW_DOM,
     leaves: createMemo(() =>
       pipe(
         flat(),

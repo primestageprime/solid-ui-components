@@ -52,6 +52,33 @@
   max-height: 100vh;
 }
 
+/* `narrow="sheet"`: a phone's bottom sheet. The doubled class outranks the
+   theme's own `.sui-modal` corners and entrance. */
+@media (max-width: 760px) {
+  .sui-modal-overlay:has(> .sui-modal--narrow-sheet) {
+    align-items: flex-end;
+  }
+  .sui-modal.sui-modal--narrow-sheet {
+    box-sizing: border-box;
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-width: 1px 0 0;
+    border-radius: var(--sui-radius-lg) var(--sui-radius-lg) 0 0;
+    animation: sui-modal-sheet-in 0.2s ease;
+  }
+}
+@keyframes sui-modal-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .sui-modal.sui-modal--narrow-sheet {
+    animation: none;
+  }
+}
+
 /* Constant-height mode: the modal holds a fixed viewport fraction instead of
    sizing to content, so switching tabs/content never resizes it. The body
    (below) scrolls internally to absorb whatever doesn't fit. */

@@ -1,0 +1,1 @@
+- **`ChoiceStacks`** and **`DatedChoiceCards`**: the filter and the menus over the cards are small controls (28px, was 43px), as over a table.

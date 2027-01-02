@@ -8,13 +8,13 @@ afterEach(cleanup);
 const open = (root: HTMLElement): void => {
   fireEvent.click(root.querySelector(".sui-popover-menu__trigger")!);
 };
+/** A row's text, or an icon button's accessible name. */
+const itemName = (el: Element): string => el.getAttribute("aria-label") ?? el.textContent?.trim() ?? "";
 const itemLabels = (): string[] =>
-  [...document.body.querySelectorAll(".sui-popover-menu__item")].map(
-    (el) => el.textContent?.trim() ?? "",
-  );
+  [...document.body.querySelectorAll('[role^="menuitem"]')].map(itemName);
 const clickItem = (label: string): void => {
-  const el = [...document.body.querySelectorAll<HTMLElement>(".sui-popover-menu__item")].find(
-    (one) => one.textContent?.trim() === label,
+  const el = [...document.body.querySelectorAll<HTMLElement>('[role^="menuitem"]')].find(
+    (one) => itemName(one) === label,
   );
   fireEvent.click(el!);
 };
@@ -140,6 +140,64 @@ describe("UserMenu", () => {
     expect(document.body.querySelector('[data-testid="status"]')?.textContent).toBe(
       "3 open",
     );
+  });
+});
+
+describe("UserMenu theme", () => {
+  const setup = () => {
+    const onChange = vi.fn();
+    const onSelect = vi.fn();
+    const { container } = render(() => (
+      <UserMenu
+        user={ADA}
+        items={[{ id: "settings", label: "Settings" }]}
+        theme={{ value: "m3-light", onChange }}
+        onSelect={onSelect}
+        onSignIn={() => {}}
+        onSignOut={() => {}}
+      />
+    ));
+    open(container);
+    return { onChange, onSelect };
+  };
+
+  it("lists the stock themes, the caller's items, then Sign out", () => {
+    setup();
+    expect(itemLabels()).toEqual(["HUD", "Material 3", "Material 3 (dark)", "Settings", "Sign out"]);
+    expect(document.body.querySelector('[aria-checked="true"]')?.getAttribute("aria-label")).toBe("Material 3");
+  });
+
+  it("puts the three themes side by side in one group named Theme", () => {
+    setup();
+    const group = document.body.querySelector('[role="group"][aria-label="Theme"]')!;
+    expect([...group.children].map((el) => el.getAttribute("title"))).toEqual(["HUD", "Material 3", "Material 3 (dark)"]);
+    expect(group.textContent?.trim()).toBe("");
+  });
+
+  it("steps along the theme line with Left and Right, wrapping at its ends", () => {
+    setup();
+    const [hud, light, dark] = [...document.body.querySelectorAll<HTMLElement>('[role="menuitemradio"]')];
+    hud.focus();
+    fireEvent.keyDown(hud, { key: "ArrowRight" });
+    expect(document.activeElement).toBe(light);
+    fireEvent.keyDown(light, { key: "ArrowLeft" });
+    fireEvent.keyDown(hud, { key: "ArrowLeft" });
+    expect(document.activeElement).toBe(dark);
+    fireEvent.keyDown(dark, { key: "ArrowDown" });
+    expect(document.activeElement?.textContent?.trim()).toBe("Settings");
+  });
+
+  it("heads the rows under the theme line once, as Account", () => {
+    setup();
+    const headings = [...document.body.querySelectorAll(".sui-popover-menu__group")].map((el) => el.textContent);
+    expect(headings).toEqual(["Theme", "Account"]);
+  });
+
+  it("reports a picked theme to theme.onChange, and never to onSelect", () => {
+    const { onChange, onSelect } = setup();
+    clickItem("Material 3 (dark)");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("m3-dark");
+    expect(onSelect).not.toHaveBeenCalled();
   });
 });
 

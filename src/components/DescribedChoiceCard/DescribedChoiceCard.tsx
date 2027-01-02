@@ -18,8 +18,8 @@ const PickSurface = createSurface({
   padding: "sm",
   radius: "sm",
   interactive: true,
-  bg: "rgba(var(--sui-accent-rgb), 0.02)",
-  borderColor: "rgba(var(--sui-accent-rgb), 0.3)",
+  bg: "var(--sui-item-bg, rgba(var(--sui-accent-rgb), 0.02))",
+  borderColor: "var(--sui-item-line, rgba(var(--sui-accent-rgb), 0.3))",
   style: { width: "16rem", "box-sizing": "border-box" },
 });
 const CardStack = createStack({

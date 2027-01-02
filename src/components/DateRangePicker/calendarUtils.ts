@@ -128,18 +128,19 @@ export const cellInRange = (
 
 /**
  * Returns 42 Date objects (6 weeks) for a calendar grid.
- * Week starts on Monday. Pads leading/trailing days from adjacent months.
+ * Week starts on Monday unless `weekStart` is 0 (Sunday). Pads leading/trailing days from adjacent months.
  * Inputs are calendar-coordinate; TZ does not apply here (the grid is the
  * requested month in abstract, not a conversion of a particular instant).
  *
  * @param year  Full year (e.g. 2026).
  * @param month 0-indexed month (0 = January, 11 = December).
+ * @param weekStart The first column: 0 Sunday, 1 Monday.
  */
-export const getCalendarDays = (year: number, month: number): Date[] => {
+export const getCalendarDays = (year: number, month: number, weekStart: 0 | 1 = 1): Date[] => {
   const firstOfMonth = new Date(year, month, 1);
   // JS Date.getDay(): 0 = Sun … 6 = Sat. Monday-first offset: Sun → 6, Mon → 0.
   const dayOfWeek = firstOfMonth.getDay();
-  const startOffset = (dayOfWeek + 6) % 7;
+  const startOffset = (dayOfWeek - weekStart + 7) % 7;
   const gridStart = new Date(year, month, 1 - startOffset);
   return Array.from(
     { length: 42 },

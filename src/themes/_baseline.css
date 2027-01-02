@@ -58,6 +58,45 @@
   --sui-letter-expense-8: #bc6c25;
   --sui-letter-expense-9: #1baf7a;
 }
+/* ============================================
+   Colour opt-in: monochrome by default (diddit 4675)
+   ============================================
+   Peter's rule: displays are monochromatic unless he calls out a colour. The
+   brand tokens (--sui-accent, --sui-warning, --sui-danger, --sui-success) stay
+   as they are for buttons, focus rings and explicit status variants. Status
+   and progress paint that used to borrow them now reads these TONE tokens,
+   which rest on the theme's text tokens, i.e. shades of the theme's own
+   foreground hue (diddit #4681: hud's text is its cyan, so a resting tone is
+   a cyan shade, not white or grey), and become the real hue only under a
+   `data-sui-color="on"` attribute, on <html>, on any ancestor, or on the
+   component's own root (the `colored` prop). Custom properties inherit, so
+   the attribute colours exactly the subtree it sits on. The theme files do
+   the same for --sui-series-1..8 and --sui-client-1..8.
+   ============================================ */
+:root {
+  /* Text tiers (diddit #4687; Peter: "headings in the bright cyan, all other
+     text in the muted cyan"). A heading (a Text title variant or any Text
+     rendered as h1-h6, an Accordion section name, a card name, a chart title,
+     the calendar's today letter) reads --sui-text-heading; everything else
+     reads the body tokens. By default the heading IS the body colour, so a
+     theme that says nothing renders exactly as before; hud sets it apart. */
+  --sui-text-heading: var(--sui-text-primary);
+  --sui-chart-title-color: var(--sui-text-heading);
+  --sui-tone-accent: var(--sui-text-primary);
+  --sui-tone-accent-dim: var(--sui-text-secondary);
+  --sui-tone-accent-wash: color-mix(in srgb, var(--sui-text-primary) 12%, transparent);
+  --sui-tone-warning: var(--sui-text-primary);
+  --sui-tone-danger: var(--sui-text-primary);
+  --sui-tone-success: var(--sui-text-secondary);
+}
+[data-sui-color="on"] {
+  --sui-tone-accent: var(--sui-accent);
+  --sui-tone-accent-dim: var(--sui-accent-dim);
+  --sui-tone-accent-wash: rgba(var(--sui-accent-rgb), 0.14);
+  --sui-tone-warning: var(--sui-warning);
+  --sui-tone-danger: var(--sui-danger);
+  --sui-tone-success: var(--sui-success);
+}
 
 /* Body defaults */
 body {
@@ -207,8 +246,8 @@ body {
 
 /* ---- Panel ---- */
 .sui-panel {
-  background: var(--sui-bg-secondary);
-  border: 1px solid var(--sui-border);
+  background: var(--sui-card-bg, var(--sui-bg-secondary));
+  border: 1px solid var(--sui-card-line, var(--sui-border));
   border-radius: var(--sui-radius-lg);
 }
 
@@ -242,47 +281,47 @@ body {
 }
 
 .sui-panel--corners-bracket::before {
-  border-top: 1px solid var(--sui-border-bright);
-  border-left: 1px solid var(--sui-border-bright);
+  border-top: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-left: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-top-left-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket::after {
-  border-top: 1px solid var(--sui-border-bright);
-  border-right: 1px solid var(--sui-border-bright);
+  border-top: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-right: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-top-right-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket .sui-panel__corner-bl {
-  border-bottom: 1px solid var(--sui-border-bright);
-  border-left: 1px solid var(--sui-border-bright);
+  border-bottom: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-left: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-bottom-left-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--corners-bracket .sui-panel__corner-br {
-  border-bottom: 1px solid var(--sui-border-bright);
-  border-right: 1px solid var(--sui-border-bright);
+  border-bottom: 1px solid var(--sui-card-line, var(--sui-border-bright));
+  border-right: 1px solid var(--sui-card-line, var(--sui-border-bright));
   border-bottom-right-radius: var(--sui-radius-sm);
 }
 
 .sui-panel--glow-subtle {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--sui-panel-glow, 0 1px 3px rgba(0, 0, 0, 0.2));
 }
 
 .sui-panel--glow-medium {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--sui-panel-glow, 0 2px 8px rgba(0, 0, 0, 0.25));
 }
 
 .sui-panel--glow-strong {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--sui-panel-glow, 0 4px 16px rgba(0, 0, 0, 0.3));
 }
 
 .sui-panel--edge-accents::before {
-  background: var(--sui-border-bright);
+  background: var(--sui-card-line, var(--sui-border-bright));
 }
 
 .sui-panel--primary {
-  border-color: var(--sui-accent);
+  border-color: var(--sui-card-line, var(--sui-accent));
 }
 .sui-panel--danger {
   border-color: var(--sui-danger);
@@ -727,7 +766,7 @@ body {
 
 .sui-modal {
   background: var(--sui-bg-primary);
-  border: 1px solid var(--sui-border-bright);
+  border: 1px solid var(--sui-overlay-line, var(--sui-border-bright));
   border-radius: var(--sui-radius-lg);
   animation: sui-modal-scale-in 0.3s ease;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -771,7 +810,7 @@ body {
 .sui-modal__close {
   background: none;
   border: 1px solid var(--sui-border);
-  border-radius: var(--sui-radius-sm);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm));
   color: var(--sui-text-secondary);
   font-size: 18px;
 }
@@ -873,16 +912,16 @@ body {
 
 .sui-tabs--pill {
   background: var(--sui-bg-secondary);
-  border-radius: var(--sui-radius-md);
+  border-radius: var(--sui-field-radius, var(--sui-radius-md));
 }
 
 .sui-tabs--pill .sui-tab {
-  border-radius: var(--sui-radius-sm);
+  border-radius: var(--sui-field-radius, var(--sui-radius-sm));
 }
 
 .sui-tabs--pill .sui-tab--active {
   background: var(--sui-accent);
-  color: #ffffff;
+  color: var(--sui-on-primary, #ffffff);
 }
 
 .sui-tab__status {
@@ -1037,4 +1076,15 @@ body {
 }
 .sui-dag__node-border--pending {
   fill: var(--sui-accent);
+}
+
+/* The one reveal duration and easing (HeightReveal, Collapsible). Instant under reduced motion. */
+:root {
+  --sui-duration-reveal: 180ms;
+  --sui-ease: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sui-duration-reveal: 0ms;
+  }
 }

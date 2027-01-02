@@ -2,8 +2,10 @@
 // ConnectionBar — Composite (Depth 2)
 // Tags: shows:notice, shows:status, shows:button, does:view, does:click, data:scalar, role:section
 //
-// The state of the connection, pinned to the bottom of the window over
-// everything, for as long as the state holds. It has no dismiss: a reader who
+// The state of the connection, pinned to the foot of the window over
+// everything, for as long as the state holds. Under a full-window shell with a
+// `ModeLine` it sits directly above the line, so both stay readable. It is a
+// layer, so nothing shifts when it comes or goes. It has no dismiss: a reader who
 // closed "you are disconnected" would no longer see something that is still true.
 //
 // Always mount it, and pass `null` while all is well. A screen reader announces

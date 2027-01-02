@@ -34,13 +34,17 @@ import {
 	onMount,
 } from "solid-js";
 import { map } from "../../fn";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
 import { observeSize } from "../../internal/dom/observeSize";
 import { Chart } from "../Chart";
 import { HatchPattern } from "../SvgMarks";
 import {
+	LANE_DOWN_TRACK,
 	LANE_NAME_WIDTH,
 	LANE_RIGHT,
 	laneChartHeight,
+	laneDownLayout,
 	laneRows,
 	laneScale,
 	scaleLanes,
@@ -54,9 +58,12 @@ import {
 	runLaneReplay,
 } from "./laneReplay";
 import { stackLanes } from "./laneStack";
-import type { LaneChartData, LaneGhostSlot } from "./types";
+import type { Lane, LaneChartData, LaneGhostSlot } from "./types";
 
 export interface LaneChartProps {
+	/** Which way time runs. Unset: down on a phone (640px and under), right
+	 *  otherwise (the layout law). Down, the lanes stand as columns. */
+	readonly direction?: TimeDirection;
 	readonly data: LaneChartData;
 	/** The key of the bar or layer to edge in accent (the hovered payment). */
 	readonly hotKey?: string;
@@ -81,7 +88,11 @@ export interface LaneChartProps {
 	readonly replay?: LaneReplay;
 }
 
+/** What an unmeasured downward chart draws at: a narrow phone. */
+const LANE_DOWN_WIDTH = 328;
+
 export const LaneChart: Component<LaneChartProps> = (props) => {
+	const direction = useTimeDirection(() => props.direction);
 	const hatchId = createUniqueId();
 	const dotsId = createUniqueId();
 	// A class names this chart's box: Chart takes no ref and no id.
@@ -97,11 +108,14 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 		);
 	});
 	const stacked = createMemo(() => stackLanes(props.data));
-	const data = createMemo(() =>
-		scaleLanes(stacked(), laneScale(props.data.trackWidth, boxWidth())),
-	);
+	/** Time px per track unit: the panel's width, or the downward length. */
+	const scale = () =>
+		direction() === "down"
+			? LANE_DOWN_TRACK / (props.data.trackWidth || LANE_DOWN_TRACK)
+			: laneScale(props.data.trackWidth, boxWidth());
+	const data = createMemo(() => scaleLanes(stacked(), scale()));
 	const ghosts = createMemo(() => {
-		const k = laneScale(props.data.trackWidth, boxWidth());
+		const k = scale();
 		return map(
 			(g: LaneGhostSlot): LaneGhostSlot => ({
 				...g,
@@ -130,7 +144,7 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 				if (!r) return;
 				const box = document.querySelector(`.${boxClass}`);
 				if (!box) return;
-				const k = laneScale(props.data.trackWidth, boxWidth());
+				const k = scale();
 				const prev = history().prev;
 				const prevData = prev ? scaleLanes(stackLanes(prev), k) : undefined;
 				const from: ReadonlyMap<string, LaneRect> =
@@ -145,15 +159,38 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 			},
 		),
 	);
+	const down = createMemo(() =>
+		direction() === "down"
+			? laneDownLayout(
+					rows(),
+					["Unmatched", ...map((l: Lane) => l.name, data().lanes)],
+					boxWidth() || LANE_DOWN_WIDTH,
+				)
+			: undefined,
+	);
+	const size = () => {
+		const d = down();
+		return d
+			? {
+					width: boxWidth() || LANE_DOWN_WIDTH,
+					height: d.y0 + data().trackWidth + LANE_RIGHT,
+					margin: { top: 0, right: 0, bottom: 0, left: 0 },
+				}
+			: {
+					width: LANE_NAME_WIDTH + data().trackWidth + LANE_RIGHT,
+					height: height(),
+					margin: { top: 0, right: LANE_RIGHT, bottom: 0, left: LANE_NAME_WIDTH },
+				};
+	};
 	return (
 		<Chart
 			class={boxClass}
 			responsive
-			width={LANE_NAME_WIDTH + data().trackWidth + LANE_RIGHT}
-			height={height()}
+			width={size().width}
+			height={size().height}
 			xDomain={[0, data().trackWidth]}
 			yDomain={[0, height()]}
-			margin={{ top: 0, right: LANE_RIGHT, bottom: 0, left: LANE_NAME_WIDTH }}
+			margin={size().margin}
 		>
 			<defs>
 				<HatchPattern id={hatchId} color="var(--sui-danger)" />
@@ -169,6 +206,7 @@ export const LaneChart: Component<LaneChartProps> = (props) => {
 				previewKeys={props.previewKeys}
 				ghosts={ghosts()}
 				onHover={props.onHover}
+				down={down()}
 			/>
 		</Chart>
 	);

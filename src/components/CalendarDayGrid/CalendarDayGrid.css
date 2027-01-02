@@ -1,0 +1,353 @@
+/* ============================================
+   CalendarDayGrid — Composed (Depth 2). One day as lanes by blocks. Every
+   paint is a theme token; the only numbers are unitless ratios, em sizes
+   relative to the control font size, and the 5% progress steps that
+   `data-progress` (0..20, see progressStep) maps to a fill height, so the
+   component sets no inline style. Monochrome by default (diddit 4675): the
+   current block's label, border, fill and now line read --sui-tone-accent*,
+   which rests on the text greys and is the accent only under
+   data-sui-color="on" (an ancestor, or the `colored` prop).
+   ============================================ */
+
+.sui-cal-day-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sui-space-1);
+  font-family: var(--sui-font-family);
+  font-size: var(--sui-control-font-size, 0.875rem);
+  color: var(--sui-text-primary);
+  /* The tree trunk: the block labels hang off it with a tick each. */
+  margin-left: var(--sui-space-2);
+  padding-left: var(--sui-space-2);
+  border-left: var(--sui-space-px) solid var(--sui-border-bright);
+  /* Its own inline-size container for the narrow form below. */
+  container-type: inline-size;
+}
+
+/* tone="now": the current block's accent is the theme's single "now" colour
+   (--sui-now, hud.css; Peter's mock, diddit 4678) whatever the colour
+   opt-in says; everything else stays grey. */
+.sui-cal-day-grid[data-tone="now"],
+.sui-cal-day-grid__legend[data-tone="now"] {
+  --sui-tone-accent: var(--sui-now, var(--sui-accent));
+  --sui-tone-accent-dim: var(--sui-now-dim, var(--sui-accent-dim));
+  --sui-tone-accent-wash: rgba(var(--sui-now-rgb, var(--sui-accent-rgb)), 0.14);
+}
+
+/* The lane row on its own (an accordion's lead): the same label column and
+   inset as a grid, no trunk, no gap below. */
+.sui-cal-day-grid--heads {
+  border-left-color: transparent;
+  gap: 0;
+}
+
+.sui-cal-day-grid__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sui-space-1);
+}
+
+.sui-cal-day-grid__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sui-space-1);
+}
+
+/* The label column: fixed width in ch so every row lines up. The ch is the
+   grid's own (control-size, sans) font: the block keeps that size so the
+   column (12ch, "Afternoon" bold is about 10.5) fits the name, and only the hours span goes
+   mono and small (diddit 4678: at 9ch of the 0.75em mono the name spilled
+   into the first cell). */
+.sui-cal-day-grid__label {
+  flex: none;
+  width: 12ch;
+  min-width: 0;
+}
+
+/* The heads row keeps the grid's font size so its empty label is the same
+   10ch as the block labels and the names sit over their cells; the size
+   drop is on the names themselves. */
+.sui-cal-day-grid__heads {
+  font-weight: 600;
+  color: var(--sui-text-secondary);
+}
+.sui-cal-day-grid__head {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: var(--sui-space-0-5) var(--sui-space-1-5);
+  font-size: 0.9em;
+}
+
+/* Block label: name over hours, a tick to the trunk, accent when current. */
+.sui-cal-day-grid__block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sui-space-0-5);
+  padding-left: var(--sui-space-1-5);
+  line-height: 1.3;
+  color: var(--sui-text-muted);
+}
+.sui-cal-day-grid__block b {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sui-text-secondary);
+}
+.sui-cal-day-grid__block span {
+  font-family: var(--sui-font-mono);
+  font-size: 0.75em;
+}
+.sui-cal-day-grid__block::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--sui-space-2) - var(--sui-space-px));
+  top: 50%;
+  width: var(--sui-space-2);
+  border-top: var(--sui-space-px) solid var(--sui-border-bright);
+}
+.sui-cal-day-grid__block[data-state="current"] b {
+  color: var(--sui-tone-accent);
+}
+.sui-cal-day-grid__block[data-state="past"] b {
+  color: var(--sui-text-muted);
+  font-weight: 500;
+}
+
+/* Cells. The states share one shape; each adds its own signal (shade,
+   border + weight + fill, hatch + reason text), never a colour alone. */
+.sui-cal-day-grid__cell {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: calc(var(--sui-dense-row-min-h) + var(--sui-space-3));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--sui-space-0-5);
+  padding: var(--sui-space-1) var(--sui-space-1-5);
+  border: var(--sui-space-px) solid transparent;
+  border-radius: var(--sui-radius-sm);
+  background: var(--sui-bg-secondary);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+}
+.sui-cal-day-grid__what {
+  font-size: 0.85em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+/* The tag is a label, not a headline: a small uppercase mono "• STAX" over
+   the words, the dot kept, the pill chrome dropped (the mock, diddit 4678). */
+.sui-cal-day-grid__cell .sui-client-tag {
+  font-size: 0.7em;
+  gap: var(--sui-space-1);
+}
+.sui-cal-day-grid__cell .sui-client-tag .sui-tag-pill {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--sui-font-mono);
+  font-size: inherit;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Past: shaded. */
+.sui-cal-day-grid__cell[data-state="past"] {
+  background: var(--sui-bg-primary);
+  opacity: 0.55;
+}
+
+/* Current: bright and bold, an accent border, a fill from the top down to
+   now, and the now line. The fill is `--sui-cal-now`, set by data-progress. */
+.sui-cal-day-grid__cell[data-state="current"] {
+  --sui-cal-now: 0%;
+  background: linear-gradient(
+    to bottom,
+    var(--sui-tone-accent-wash) var(--sui-cal-now),
+    var(--sui-bg-elevated) var(--sui-cal-now)
+  );
+  border-color: var(--sui-tone-accent);
+  cursor: pointer;
+  transition: background var(--sui-duration-reveal) var(--sui-ease);
+}
+.sui-cal-day-grid__cell[data-state="current"] .sui-cal-day-grid__what {
+  font-weight: 650;
+  font-size: 0.9em;
+}
+.sui-cal-day-grid__cell[data-state="current"]:hover {
+  border-color: var(--sui-tone-accent-dim);
+}
+.sui-cal-day-grid__cell[data-state="current"]:focus-visible {
+  outline: var(--sui-space-0-5) solid var(--sui-border-focus);
+  outline-offset: var(--sui-space-0-5);
+}
+.sui-cal-day-grid__cell[data-state="current"][aria-pressed="true"] {
+  box-shadow: 0 0 0 var(--sui-space-0-5) var(--sui-tone-accent-dim);
+}
+
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="0"] { --sui-cal-now: 0%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="1"] { --sui-cal-now: 5%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="2"] { --sui-cal-now: 10%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="3"] { --sui-cal-now: 15%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="4"] { --sui-cal-now: 20%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="5"] { --sui-cal-now: 25%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="6"] { --sui-cal-now: 30%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="7"] { --sui-cal-now: 35%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="8"] { --sui-cal-now: 40%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="9"] { --sui-cal-now: 45%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="10"] { --sui-cal-now: 50%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="11"] { --sui-cal-now: 55%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="12"] { --sui-cal-now: 60%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="13"] { --sui-cal-now: 65%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="14"] { --sui-cal-now: 70%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="15"] { --sui-cal-now: 75%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="16"] { --sui-cal-now: 80%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="17"] { --sui-cal-now: 85%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="18"] { --sui-cal-now: 90%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="19"] { --sui-cal-now: 95%; }
+:is(.sui-cal-day-grid__cell, .sui-cal-day-stack__card)[data-progress="20"] { --sui-cal-now: 100%; }
+
+/* N/A: hatched, dashed, the reason as small caps text in the middle. */
+.sui-cal-day-grid__cell[data-state="n/a"] {
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-1-5),
+    var(--sui-bg-secondary) var(--sui-space-1-5) var(--sui-space-2)
+  );
+  border: var(--sui-space-px) dashed var(--sui-border-bright);
+  color: var(--sui-text-muted);
+}
+.sui-cal-day-grid__reason {
+  font-family: var(--sui-font-mono);
+  font-size: 0.7em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* The now line: on the current block's label and on every current cell. */
+.sui-cal-day-grid__now {
+  position: absolute;
+  left: calc(-1 * var(--sui-space-0-5));
+  right: calc(-1 * var(--sui-space-0-5));
+  top: 0;
+  height: var(--sui-space-0-5);
+  background: var(--sui-tone-accent);
+  border-radius: var(--sui-space-0-5);
+  pointer-events: none;
+}
+.sui-cal-day-grid__block .sui-cal-day-grid__now {
+  left: 0;
+  right: var(--sui-space-1);
+}
+
+/* The legend's swatches: the cell paints at swatch size, so Past, Now and
+   Not available read exactly as the cells do. */
+.sui-cal-day-grid__legend {
+  font-size: var(--sui-control-font-size, 0.875rem);
+}
+.sui-cal-day-grid__swatch {
+  display: inline-block;
+  flex: none;
+  width: var(--sui-legend-swatch-size, var(--sui-space-3));
+  height: var(--sui-legend-swatch-size, var(--sui-space-3));
+  border: var(--sui-space-px) solid var(--sui-border);
+  border-radius: var(--sui-radius-sm);
+  background: var(--sui-bg-secondary);
+}
+.sui-cal-day-grid__swatch[data-state="past"] {
+  background: var(--sui-bg-primary);
+  opacity: 0.55;
+}
+.sui-cal-day-grid__swatch[data-state="current"] {
+  border-color: var(--sui-tone-accent);
+  background: var(--sui-tone-accent-wash);
+}
+.sui-cal-day-grid__swatch[data-state="n/a"] {
+  border-style: dashed;
+  border-color: var(--sui-border-bright);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-0-5),
+    var(--sui-bg-secondary) var(--sui-space-0-5) var(--sui-space-1)
+  );
+}
+
+/* The legend on a phone (diddit 4713): flat rectangles, hatching and no
+   outline for Not available, the accent for Now. */
+.sui-cal-day-grid__legend--compact {
+  --sui-tone-accent: var(--sui-now, var(--sui-accent));
+}
+.sui-cal-day-grid__legend--compact .sui-cal-day-grid__swatch {
+  width: var(--sui-space-3);
+  height: var(--sui-space-2);
+  border-radius: var(--sui-space-0-5);
+  border-color: transparent;
+  background: var(--sui-bg-elevated);
+  opacity: 1;
+}
+.sui-cal-day-grid__legend--compact .sui-cal-day-grid__swatch[data-state="current"] {
+  border-color: var(--sui-tone-accent);
+  background: none;
+}
+.sui-cal-day-grid__legend--compact .sui-cal-day-grid__swatch[data-state="n/a"] {
+  border-color: var(--sui-border);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 var(--sui-space-0-5),
+    var(--sui-text-muted) var(--sui-space-0-5) calc(var(--sui-space-0-5) + var(--sui-space-px))
+  );
+}
+
+/* Narrow form (diddit 4678). Under 420px of grid width three lanes beside a
+   12ch label leave about 70px per cell, which folds words mid-letter and clips
+   the tag. So: the heads row goes, each block's label becomes a line of its
+   own ("Morning 9–12"), and the lanes stack as full-width rows, each led by
+   the lane's name (from data-lane) so the cell still says whose it is. The
+   same 420px floor as a phone column's width; the desktop column never hits it. */
+@container (max-width: 420px) {
+  .sui-cal-day-grid__heads {
+    display: none;
+  }
+  .sui-cal-day-grid__row {
+    flex-wrap: wrap;
+  }
+  .sui-cal-day-grid__label {
+    flex: 1 1 100%;
+    width: auto;
+  }
+  .sui-cal-day-grid__block {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--sui-space-1-5);
+    justify-content: flex-start;
+  }
+  .sui-cal-day-grid__cell {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sui-space-1) var(--sui-space-1-5);
+    min-height: var(--sui-dense-row-min-h);
+    margin-left: var(--sui-space-1-5);
+  }
+  .sui-cal-day-grid__cell::before {
+    content: attr(data-lane);
+    flex: none;
+    min-width: 5ch;
+    font-weight: 600;
+    font-size: 0.85em;
+    color: var(--sui-text-secondary);
+  }
+  .sui-cal-day-grid__cell[data-state="n/a"] {
+    justify-content: flex-start;
+  }
+}

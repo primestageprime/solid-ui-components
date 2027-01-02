@@ -25,6 +25,9 @@
 import { For, createMemo } from "solid-js";
 import { map } from "../../fn";
 import { useChart } from "./context";
+import { placeDownLabels } from "./downLabels";
+import { toLayer } from "./orientation";
+import { ScreenLayer } from "./ScreenLayer";
 import {
   LABEL_ROW_HEIGHT,
   type ChartLabel,
@@ -76,25 +79,29 @@ export interface ChartLabelsProps<T> {
  */
 export function ChartLabels<T>(props: ChartLabelsProps<T>) {
   const ctx = useChart();
+  const down = () => ctx.plot().direction === "down";
+  /** Plot pixels as the drawing's own: turned to screen axes when time runs down. */
+  const place = (x: number, y: number) =>
+    down() ? toLayer(x, y, ctx.innerHeight()) : { x, y };
   const candidates = createMemo<readonly ChartLabel[]>(() =>
     map((d: T, i: number) => {
-      const py = ctx.yScale()(props.y(d, i));
+      const at = place(ctx.xScale()(props.x(d, i)), ctx.yScale()(props.y(d, i)));
       return {
         id: props.id(d, i),
         text: props.text(d, i),
         width: props.width(d, i),
         height: LABEL_ROW_HEIGHT,
         placement: props.placement?.(d, i) ?? "auto",
-        x: ctx.xScale()(props.x(d, i)),
-        y: py,
-        endY: py,
+        x: at.x,
+        y: at.y,
+        endY: at.y,
       };
     }, props.data),
   );
   const polylines = createMemo<readonly Polyline[]>(() =>
     map(
       (line: readonly LabelPoint[]) =>
-        map((p: LabelPoint) => ({ x: ctx.xScale()(p.x), y: ctx.yScale()(p.y) }), line),
+        map((p: LabelPoint) => place(ctx.xScale()(p.x), ctx.yScale()(p.y)), line),
       props.polylines ?? [],
     ),
   );
@@ -102,9 +109,21 @@ export function ChartLabels<T>(props: ChartLabelsProps<T>) {
     const plot: PlotRect = {
       left: 0,
       top: 0,
-      right: ctx.innerWidth(),
-      bottom: ctx.innerHeight(),
+      right: down() ? ctx.innerHeight() : ctx.innerWidth(),
+      bottom: down() ? ctx.innerWidth() : ctx.innerHeight(),
     };
+    if (down()) {
+      // A bracket stands past the plot's end of time: the end captions clear it.
+      const placed = placeDownLabels(candidates(), plot, polylines());
+      const inset = props.rightInset ?? 0;
+      return map(
+        (label) =>
+          label.placed.zone === "below" && inset !== 0
+            ? { ...label, placed: { ...label.placed, y: label.placed.y + inset } }
+            : label,
+        drawnLabels(candidates(), placed),
+      );
+    }
     const reserved = reserveLabelSpace(candidates());
     const space = { ...reserved, rightGutter: Math.max(reserved.rightGutter, props.gutterWidth ?? 0) };
     const inset = props.rightInset ?? 0;
@@ -118,6 +137,7 @@ export function ChartLabels<T>(props: ChartLabelsProps<T>) {
   });
 
   return (
+    <ScreenLayer>
     <g class={`sui-chart__labels${props.class ? ` ${props.class}` : ""}`}>
       <For each={drawn()}>
         {(label) => (
@@ -132,5 +152,6 @@ export function ChartLabels<T>(props: ChartLabelsProps<T>) {
         )}
       </For>
     </g>
+    </ScreenLayer>
   );
 }

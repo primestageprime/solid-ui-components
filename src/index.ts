@@ -77,6 +77,8 @@ export * from "./components/GroupBracket";
 export * from "./components/RecentStarred";
 export * from "./components/Cell";
 export * from "./components/Button";
+export * from "./components/ThemePicker";
+export * from "./components/TimeDirectionDefault";
 export * from "./components/HotkeyButton";
 export * from "./components/Fab";
 export * from "./components/Card";
@@ -108,6 +110,9 @@ export * from "./components/TreeTable";
 // Data-last functional utilities + typed pipe: namespaced (mirrors `fields`).
 // Self-contained, liftable-to-own-package module — see src/fn/README.md.
 export * as fn from "./fn";
+// The animation algebra: namespaced, because its verbs (create, sort, remove)
+// are too common for the root. See src/motion/README.md.
+export * as motion from "./motion";
 // Fields-as-functions table system: namespaced (columnHelpers still owns the
 // bare intCol/textCol/... names until step ③ swaps them out of the barrel).
 export * as fields from "./components/Table/fields";
@@ -137,6 +142,9 @@ export * from "./components/Modal";
 export * from "./components/BottomSheet";
 export * from "./components/Tabs";
 export * from "./components/TabbedCard";
+export * from "./components/SegmentedTabs";
+export * from "./components/Accordion";
+export * from "./components/ReplyComposer";
 export * from "./components/TabbedSidePanel";
 export * from "./components/ButtonGroup";
 export * from "./components/List";
@@ -306,11 +314,17 @@ export * from "./components/DnDHierarchySortBar";
 export * from "./components/ScrubChart";
 export * from "./components/CashflowScrubChart";
 export * from "./components/ActualForecastChart";
+export * from "./components/GhostLineChart";
 export * from "./components/WorkProgressCard";
+export * from "./components/TaskStatusRow";
 export * from "./components/SplitQueueList";
 export * from "./components/BucketQueue";
 export * from "./components/GroupedBucketQueue";
 export * from "./components/SortableList";
+export * from "./components/RankedTable";
+export * from "./components/CountFilter";
+export * from "./components/WeekBoard";
+export * from "./components/AssigneeToggle";
 export * from "./components/ServiceHealthDot";
 export * from "./components/MutableList";
 // ActionList family — the ActionList Depth-3 list and its Depth-2 row. The
@@ -419,6 +433,9 @@ export * from "./components/MonthBadgeTable";
 export * from "./components/AssetCard";
 export * from "./components/DivisionCard";
 export * from "./components/ProfitLossBar";
+export * from "./components/CalendarDayGrid";
+export * from "./components/CountGroup";
+export * from "./components/ActivityChip";
 
 // Choreography — compose + sequence animation effects across components
 // (collapse/expand/fadeIn/fadeOut/slideDown/rollUp/glowIn/settleIn, step/
@@ -456,11 +473,13 @@ export {
   persistTheme,
 } from "./themes/loader";
 export type { ThemeId, ThemeEntry } from "./themes/manifest";
+export { STOCK_THEMES } from "./themes/stock";
+export type { StockTheme } from "./themes/stock";
 // The treatment contract: how a theme draws its surfaces (treatment.ts). A tool
 // that writes a theme file (a consumer's theme tuner) states LEGACY_TREATMENT.
 export {
   LEGACY_TREATMENT,
-  M3_TREATMENT,
+  m3Treatment,
   TREATMENT_TOKENS,
 } from "./themes/treatment";
 export type { Treatment, TreatmentToken } from "./themes/treatment";
@@ -483,6 +502,7 @@ export * from "./components/OutcomeCards";
 export * from "./components/ChoiceCards";
 export * from "./components/CashflowCompareCard";
 export * from "./components/FilterBox";
+export * from "./components/TableSift";
 export * from "./components/ChoiceStacks";
 export * from "./components/DatedChoiceCards";
 export * from "./components/CategoryMark";
@@ -517,3 +537,17 @@ export * from "./components/ProjectionBench";
 export * from "./components/KeepClearPopover";
 export * from "./components/MonthlyProfitLossChart";
 export * from "./components/LetterReport";
+// Colour opt-in: monochrome by default, `data-sui-color="on"` for a subtree (diddit #4675).
+export { SUI_COLOR_ATTR, colorOptIn, documentColor, setDocumentColor } from "./themes/colorOptIn";
+export type { ColorOptInAttrs } from "./themes/colorOptIn";
+export * from "./components/ModeLine";
+export * from "./components/GestureVocabulary";
+export * from "./components/PhraseText";
+export * from "./components/FillVessel";
+export * from "./components/TargetShareBar";
+export * from "./components/SkeletonLine";
+export * from "./components/LoadingSection";
+export * from "./components/RowSkeleton";
+export * from "./components/TableSkeleton";
+export * from "./components/CardSkeleton";
+export * from "./components/PageSkeleton";

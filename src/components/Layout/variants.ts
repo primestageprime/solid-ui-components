@@ -345,6 +345,14 @@ export const TallStripScaleTrackStack: Component<StackDataProps> = createStack({
  *  also lets a button keep its own width. */
 export const PlainBox: Component<BoxDataProps> = createBox({});
 
+/** YieldingBox — an item of a row that is as wide as its content while the row
+ *  has room, and gives way when it has none, down to 96px. The content must cut
+ *  itself short, as a title with an ellipsis does. For the name in a page's bar,
+ *  beside controls that keep their width. */
+export const YieldingBox: Component<BoxDataProps> = createBox({
+  style: { flex: "0 1 auto", "min-width": "96px" },
+});
+
 // ShownSlotBox / HiddenSlotBox — the two states of a slot that a hover
 // reveals (MutationDial `countAction`): the same box, visible or
 // `visibility: hidden`, so revealing it moves nothing, and a hidden one is
@@ -927,6 +935,15 @@ export const WrappedClusterRow: Component<RowDataProps> = createRow({
 
 // Box variants — named by flex-child behavior
 export const ActionSlot: Component<BoxDataProps> = createBox({ shrink: false });
+
+/** StickyFooterBox — sticks to the bottom of its SCROLL container
+ *  (`position: sticky; bottom: 0`): the HUD reply composer under a scrolling
+ *  item body (diddit #4632). Opaque on the secondary background so the body
+ *  slides under it. Distinct from `PinnedFooterBox`, which is the fixed foot
+ *  of a flex column and does not scroll with anything. */
+export const StickyFooterBox: Component<BoxDataProps> = createBox({
+  pin: "bottom",
+});
 // GrowBox — the "growing column": fills remaining space (flex-grow:1, basis 0)
 // AND may shrink past its content (min-width:0). The min-width:0 is the load-
 // bearing part — without it a flex child refuses to shrink below its content
@@ -1949,10 +1966,15 @@ export const PageStatusDetailBox: Component<BoxDataProps> = createBox({
   },
 });
 
-// ── ConnectionBar: pinned to the bottom of the window, over everything ─────
+// ── ConnectionBar: pinned to the foot of the window, over everything ───────
 // Above a toast's "Dismiss all" button (10000). It takes no room while empty.
+// `--sui-window-foot` is the room a `ModeLine` takes there; the layer sits on it.
 export const WindowFootBox: Component<BoxDataProps> = createBox({
-  style: { position: "fixed", inset: "auto 0 0 0", "z-index": "10001" },
+  style: {
+    position: "fixed",
+    inset: "auto 0 var(--sui-window-foot, 0px) 0",
+    "z-index": "10001",
+  },
 });
 /** The line inside a bar at the window's foot, clear of a phone's home
  *  indicator and of its rounded sides. */
@@ -1963,7 +1985,7 @@ export const WindowFootRow: Component<RowDataProps> = createRow({
   wrap: true,
   style: {
     padding:
-      "8px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))",
+      "8px max(16px, env(safe-area-inset-right)) max(8px, calc(env(safe-area-inset-bottom, 0px) - var(--sui-window-foot, 0px))) max(16px, env(safe-area-inset-left))",
   },
 });
 
@@ -1978,4 +2000,13 @@ export const DialogFootStack: Component<StackDataProps> = createStack({
  *  or goes moves nothing (`NameDialog`). */
 export const FieldMessageBox: Component<BoxDataProps> = createBox({
   style: { "min-height": "1.25rem" },
+});
+
+/** A wrapping row, centred, whose items stand on one floor: drawings of
+ *  different heights with their names under them (`FillVessel` buckets). */
+export const BottomWrapRow: Component<RowDataProps> = createRow({
+  gap: "sm",
+  align: "end",
+  justify: "center",
+  wrap: true,
 });

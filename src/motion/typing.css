@@ -1,0 +1,7 @@
+/* Letters not typed yet: still laid out, not painted. */
+::highlight(sui-motion-typing) {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  text-decoration-color: transparent;
+}

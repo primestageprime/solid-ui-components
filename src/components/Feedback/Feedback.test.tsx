@@ -42,6 +42,17 @@ describe("AlertBox variants", () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it("a long description scrolls inside, and what the alert holds beside it does not", () => {
+    const { getByText } = render(() => (
+      <InfoAlert title="Heads up" description={"It changed. ".repeat(500)}>
+        <button type="button">OK</button>
+      </InfoAlert>
+    ));
+    expect(getByText(/^It changed/).classList).toContain("sui-clamped-text");
+    expect(getByText("OK").closest(".sui-clamped-text")).toBeNull();
+    expect(getByText("Heads up").closest(".sui-clamped-text")).toBeNull();
+  });
+
   it("createAlertBox merges call-site props over baked defaults", () => {
     const Custom = createAlertBox({ variant: "success", title: "Baked" });
     const { getByText } = render(() => <Custom description="live" />);

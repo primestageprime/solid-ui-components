@@ -183,3 +183,17 @@ describe("a member that stands apart", () => {
     });
   });
 });
+
+describe("lockedInsets on charts running down", () => {
+  it("gives every member the widest inset at each end", () => {
+    const out = lockedInsets([
+      // Tops that overlap by accident (read at two scroll positions).
+      { natural: { left: 56, right: 8 }, origin: 100, width: 480, stacked: true },
+      { natural: { left: 40, right: 30 }, origin: 400, width: 480, stacked: true },
+    ]);
+    expect(out).toEqual([
+      { left: 56, right: 30 },
+      { left: 56, right: 30 },
+    ]);
+  });
+});

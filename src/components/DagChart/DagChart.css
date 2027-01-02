@@ -41,7 +41,7 @@
 .sui-dag__edge-label {
   fill: var(--sui-text-primary);
   font-size: 11px;
-  font-family: var(--sui-mono, ui-monospace, monospace);
+  font-family: ui-monospace, monospace;
   pointer-events: none;
   user-select: none;
 }

@@ -29,6 +29,9 @@
 // chart's slot ids. The model is model.ts; `observeProgressFlags` prints the
 // same picture as text.
 // ============================================
+import { directedHeight } from "../Chart/orientation";
+import { useTimeDirection } from "../../internal/layout/useTimeDirection";
+import type { TimeDirection } from "../../internal/layout/timeDirection";
 import { type Component, Index, Show, createMemo } from "solid-js";
 import { AreaSeries, Chart, ChartTooltip, Grid, LineSeries, PinMarkers, ReferenceLine, ShapeGlyph, XAxis, YAxis } from "../Chart";
 import { type Id, type Pin, slotId } from "../Chart";
@@ -77,6 +80,9 @@ const Y_HEADROOM = 1.1;
 const Y_TITLE = "Planned minutes earned";
 
 export interface ProgressFlagsProps {
+  /** Which way time runs. Unset: down on a phone (640px and under), right
+   *  otherwise (the layout law). */
+  direction?: TimeDirection;
   /** The frame's title: the topic, the scenario, whatever the reader calls it. */
   readonly title: string;
   readonly trace: ProgressTrace;
@@ -120,6 +126,7 @@ const tickEvery = (spanMs: number): number =>
   find((m: number) => spanMs / (m * MIN_MS) <= TICK_TARGET, TICK_CHOICES) ?? FALLBACK_TICK_MIN;
 
 export const ProgressFlags: Component<ProgressFlagsProps> = (props) => {
+  const direction = useTimeDirection(() => props.direction);
   const t0 = () => startOf(props.trace);
   const end = () => props.asOf ?? endOf(props.trace);
   const estimate = createMemo(() => estimateLine(props.trace));
@@ -152,8 +159,9 @@ export const ProgressFlags: Component<ProgressFlagsProps> = (props) => {
   return (
     <ContentAutoGrowChartFrame title={props.title} yTitle={Y_TITLE} onYAxisPress={marks.reset}>
       <Chart
+        direction={direction()}
         width={CHART_WIDTH}
-        height={CHART_HEIGHT}
+        height={directedHeight(CHART_HEIGHT, direction())}
         xDomain={[new Date(t0()), new Date(xEnd())]}
         yDomain={yDomain()}
         margin={{ top: LANE + 12, right: 16, bottom: 34, left: 52 }}

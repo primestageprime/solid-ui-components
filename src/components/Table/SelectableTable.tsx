@@ -4,7 +4,8 @@
 // SelectableTable — Depth 2 (zero CSS)
 // Tags: shows:table, does:multi-select, does:bulk, does:sort, data:table, role:panel
 // Composes Button (Atomic/Depth 1).
-// Table + checkbox selection + action bar.
+// Table + checkbox selection + action bar. Over 100
+// rows it draws only those near the visible part.
 // NOTE: CSS removed — inherits Table.css via
 // BaseTable's shared stylesheet.
 //
@@ -27,7 +28,14 @@ import {
   tableContainerStyle,
 } from "./types";
 import { Button } from "../Button/Button";
-import { map, filter } from "../../fn";
+import { map, filter, join } from "../../fn";
+import { cardLabel, cardRole, stacksToCards, titleColumn } from "./cards";
+import {
+  TableColumnWidths,
+  TableGapRow,
+  createTableWindow,
+} from "./createTableWindow";
+import "./cards.css";
 import {
   Column,
   ClusterRow,
@@ -67,6 +75,16 @@ export function SelectableTable<T extends TableRow>(
 
   const { selected, setSelected } = local.selectionStore;
 
+  // One read for every reader: a `data={rows.map(...)}` prop makes new rows each time.
+  const data = createMemo(() => local.data);
+  const rowWindow = createTableWindow<T>({
+    rows: data,
+    idOf: (row) => local.getRowId(row),
+    headerRows: () => 1,
+    holdWidths: () => true,
+    columnsKey: () => join(",", map((c) => c.id, local.columns)),
+  });
+
   // Every modifier here is the same class toggle BaseTable applies, against the
   // same Table.css rules — these tables share one stylesheet, so a flag that
   // means "denser" on one must mean it on the other. Until 2026-08-04 the four
@@ -81,6 +99,10 @@ export function SelectableTable<T extends TableRow>(
     if (local.striped) classList.push("hud-table--striped");
     if (local.hoverable) classList.push("hud-table--hoverable");
     if (local.compact) classList.push("hud-table--compact");
+    // the checkbox column counts: it is drawn
+    if (stacksToCards(local.columns.length + 1))
+      classList.push("hud-table--cards");
+    if (rowWindow.windowed()) classList.push("hud-table--windowed");
     if (local.class) classList.push(local.class);
     return classList.join(" ");
   };
@@ -235,9 +257,17 @@ export function SelectableTable<T extends TableRow>(
         </Show>
 
         <Show when={local.data.length > 0}>
-          <table class="hud-table__table">
+          <table
+            ref={rowWindow.ref}
+            class="hud-table__table"
+            aria-rowcount={rowWindow.rowCount()}
+          >
+            <TableColumnWidths widths={rowWindow.widths()} />
             <thead class="hud-table__head">
-              <tr class="hud-table__row">
+              <tr
+                class="hud-table__row"
+                aria-rowindex={rowWindow.headerIndex(0)}
+              >
                 <th class="hud-table__header-cell hud-table__header-cell--checkbox">
                   <label class="hud-table__checkbox">
                     <input
@@ -269,53 +299,73 @@ export function SelectableTable<T extends TableRow>(
                 </For>
               </tr>
             </thead>
-            <tbody class="hud-table__body">
-              <For each={local.data}>
-                {(row, rowIndex) => (
-                  <tr
-                    class={`hud-table__row ${isRowSelected(row) ? "hud-table__row--selected" : ""} ${local.getRowClass?.(row, rowIndex()) || ""}`}
-                    onClick={(e) => handleRowClick(row, rowIndex(), e)}
-                    style={clickableCursor(!!local.onRowClick)}
-                  >
-                    <td class="hud-table__cell hud-table__cell--checkbox">
-                      <label
-                        class="hud-table__checkbox"
-                        onMouseDown={(e) => {
-                          // Intercept before checkbox toggles — capture shiftKey and handle selection ourselves
-                          e.preventDefault();
-                          toggleRow(row, rowIndex(), e.shiftKey);
-                        }}
-                        // Space on the focused box. The key can't change the box natively, because the click below is cancelled.
-                        onKeyDown={(e) => {
-                          if (e.key !== " ") return;
-                          e.preventDefault();
-                          if (!e.repeat) toggleRow(row, rowIndex(), e.shiftKey);
-                        }}
-                        // The press or the key has set the box. The click that follows would flip it back.
-                        onClick={(e) => e.preventDefault()}
+            <tbody class="hud-table__body" {...rowWindow.body}>
+              <For each={rowWindow.drawn()}>
+                {(row, drawnAt) => {
+                  const rowIndex = createMemo(() =>
+                    rowWindow.indexOf(row, drawnAt()),
+                  );
+                  return (
+                    <>
+                      <TableGapRow
+                        height={rowWindow.gapBefore(drawnAt())}
+                        columns={local.columns.length + 1}
+                      />
+                      <tr
+                        data-row-key={rowWindow.keyFor(row)}
+                        aria-rowindex={rowWindow.rowIndexFor(rowIndex())}
+                        data-stripe={rowWindow.stripe(rowIndex())}
+                        class={`hud-table__row ${isRowSelected(row) ? "hud-table__row--selected" : ""} ${local.getRowClass?.(row, rowIndex()) || ""}`}
+                        onClick={(e) => handleRowClick(row, rowIndex(), e)}
+                        style={clickableCursor(!!local.onRowClick)}
                       >
-                        <input
-                          type="checkbox"
-                          checked={isRowSelected(row)}
-                          onChange={() => {
-                            /* handled by mousedown and keydown on label */
-                          }}
-                        />
-                        <span class="hud-table__checkbox-indicator" />
-                      </label>
-                    </td>
-                    <For each={local.columns}>
-                      {(column) => (
-                        <td
-                          class="hud-table__cell"
-                          style={{ "text-align": column.align || "left" }}
-                        >
-                          {getCellValue(row, column)}
+                        <td class="hud-table__cell hud-table__cell--checkbox">
+                          <label
+                            class="hud-table__checkbox"
+                            onMouseDown={(e) => {
+                              // Intercept before checkbox toggles — capture shiftKey and handle selection ourselves
+                              e.preventDefault();
+                              toggleRow(row, rowIndex(), e.shiftKey);
+                            }}
+                            // Space on the focused box. The key can't change the box natively, because the click below is cancelled.
+                            onKeyDown={(e) => {
+                              if (e.key !== " ") return;
+                              e.preventDefault();
+                              if (!e.repeat)
+                                toggleRow(row, rowIndex(), e.shiftKey);
+                            }}
+                            // The press or the key has set the box. The click that follows would flip it back.
+                            onClick={(e) => e.preventDefault()}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={isRowSelected(row)}
+                              onChange={() => {
+                                /* handled by mousedown and keydown on label */
+                              }}
+                            />
+                            <span class="hud-table__checkbox-indicator" />
+                          </label>
                         </td>
-                      )}
-                    </For>
-                  </tr>
-                )}
+                        <For each={local.columns}>
+                          {(column) => (
+                            <td
+                              class="hud-table__cell"
+                              style={{ "text-align": column.align || "left" }}
+                              data-label={cardLabel(column)}
+                              data-card={cardRole(
+                                column,
+                                titleColumn(local.columns),
+                              )}
+                            >
+                              {getCellValue(row, column)}
+                            </td>
+                          )}
+                        </For>
+                      </tr>
+                    </>
+                  );
+                }}
               </For>
             </tbody>
           </table>

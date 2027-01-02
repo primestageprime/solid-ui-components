@@ -1,0 +1,23 @@
+/* ============================================
+   ActivityChip — a bordered pill: glyph + sparkline (diddit topic 4925).
+   Everything rides currentColor, so the state sets the ink once.
+   ============================================ */
+.sui-activity-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: var(--sui-text-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.sui-activity-chip[data-state="idle"] {
+  opacity: 0.55;
+}
+.sui-activity-chip[data-state="stale"] {
+  color: var(--sui-text-muted);
+}
