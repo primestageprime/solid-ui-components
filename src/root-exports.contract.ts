@@ -98,6 +98,18 @@ const _rootFunctions = [
   sui.monthlyCells,
   sui.hourlyCells,
   sui.isSameCalendarDay,
+  // Loading skeletons (roundtuit #1040) — every app's page fill uses these
+  sui.LoadingSection,
+  sui.FillLoadingSection,
+  sui.TableSkeleton,
+  sui.FieldTableSkeleton,
+  sui.CardSkeleton,
+  sui.RowSkeleton,
+  sui.PageSkeleton,
+  sui.FillSkeletonLine,
+  sui.MediumSkeletonLine,
+  sui.ShortSkeletonLine,
+  sui.SkeletonCover,
   // NotificationCenter + prefab actions
   sui.NotificationCenter,
   sui.CountBadge,
