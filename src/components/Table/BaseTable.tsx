@@ -4,7 +4,8 @@
 // BaseTable — Atomic (Depth 1)
 // Tags: shows:table, does:sort, does:scroll, data:table, role:panel
 // Owns CSS (Table.css), no component imports.
-// Sortable table with sticky header, striped rows.
+// Sortable table with sticky header, striped rows. Over 100 rows it draws only
+// the rows near the visible part (createTableWindow).
 // Supports optional column groups (colspan headers).
 // ============================================
 import {
@@ -33,6 +34,11 @@ import {
 } from "./types";
 import { warnBareDateAccessor } from "./bareAccessorWarning";
 import { SortButton } from "./SortButton";
+import {
+  TableColumnWidths,
+  TableGapRow,
+  createTableWindow,
+} from "./createTableWindow";
 import { cardLabel, cardRole, stacksToCards, titleColumn } from "./cards";
 import "./Table.css";
 import "./cards.css";
@@ -142,7 +148,8 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
     else setOwnSort(next);
   };
 
-  const sortedData = () => {
+  // A memo: a long table reads this on each scroll.
+  const sortedData = createMemo(() => {
     // A controlling caller hands rows over already in order.
     if (controlled()) return local.data;
     const col = sortColumn();
@@ -179,7 +186,10 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
       const diff = sortKey(aVal) - sortKey(bVal);
       return dir === "asc" ? diff : -diff;
     });
-  };
+  });
+
+  const idOf = (row: T): string | undefined =>
+    local.rowId?.(row) ?? (row as { id?: string }).id;
 
   const columnGroups = createMemo(() => computeColumnGroups(local.columns));
 
@@ -200,11 +210,21 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
     if (local.flush) classList.push("hud-table--flush");
     if (stacksToCards(local.columns.length + (local.rowActions ? 1 : 0)))
       classList.push("hud-table--cards");
+    if (rowWindow.windowed()) classList.push("hud-table--windowed");
     if (local.class) classList.push(local.class);
     return classList.join(" ");
   };
 
   const title = createMemo(() => titleColumn(local.columns));
+
+  const cellCount = () => local.columns.length + (local.rowActions ? 1 : 0);
+
+  const rowWindow = createTableWindow<T>({
+    rows: sortedData,
+    idOf,
+    headerRows: () => (columnGroups() ? 2 : 1),
+    holdWidths: () => !local.fixedLayout,
+  });
 
   /** Shared body-cell style — width clamp + alignment. */
   const cellStyle = (column: TableColumn<T>): JSX.CSSProperties => {
@@ -322,9 +342,7 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
 
   return (
     <Dynamic component={rootComponent()} class={classes()} {...others}>
-      <Show when={local.data.length === 0 && !action()}>
-        {emptyMessage()}
-      </Show>
+      <Show when={local.data.length === 0 && !action()}>{emptyMessage()}</Show>
 
       <Show when={local.data.length > 0 || action()}>
         {/* Inner scroll region. Owns the scroll container so the sticky <thead>
@@ -335,13 +353,21 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
           class="hud-table__scroll"
           style={tableContainerStyle(local.maxHeight)}
         >
-          <table class="hud-table__table">
+          <table
+            ref={rowWindow.ref}
+            class="hud-table__table"
+            aria-rowcount={rowWindow.rowCount()}
+          >
+            <TableColumnWidths widths={rowWindow.widths()} />
             <Show
               when={columnGroups()}
               fallback={
                 /* Single-row header — no groups */
                 <thead class="hud-table__head">
-                  <tr class="hud-table__row">
+                  <tr
+                    class="hud-table__row"
+                    aria-rowindex={rowWindow.headerIndex(0)}
+                  >
                     <For each={local.columns}>
                       {(column) => renderColumnTh(column)}
                     </For>
@@ -358,7 +384,10 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                 /* Two-row grouped header */
                 <thead class="hud-table__head">
                   {/* Row 1: group spans + ungrouped with rowspan=2 */}
-                  <tr class="hud-table__row">
+                  <tr
+                    class="hud-table__row"
+                    aria-rowindex={rowWindow.headerIndex(0)}
+                  >
                     <For each={groups()}>
                       {(span) => (
                         <Show
@@ -392,7 +421,10 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                     </Show>
                   </tr>
                   {/* Row 2: sub-column headers for grouped columns only */}
-                  <tr class="hud-table__row">
+                  <tr
+                    class="hud-table__row"
+                    aria-rowindex={rowWindow.headerIndex(1)}
+                  >
                     <For each={local.columns}>
                       {(column) => (
                         <Show when={column.group}>
@@ -410,9 +442,11 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
             <tbody
               class="hud-table__body"
               onMouseLeave={() => local.onRowHover?.(null, -1)}
+              {...rowWindow.body}
             >
-              <For each={sortedData()}>
-                {(row, rowIndex) => {
+              <For each={rowWindow.drawn()}>
+                {(row, drawnAt) => {
+                  const rowIndex = () => rowWindow.indexOf(drawnAt());
                   // Per-row tail-collapse: index of the column from which the row
                   // collapses into one spanning cell, or -1 for normal rendering
                   // (no spanRow, returned null, or an unknown fromColumnId).
@@ -426,94 +460,108 @@ export function BaseTable<T extends TableRow>(props: BaseTableProps<T>) {
                   // Read live: a row can outlive the data it was drawn from.
                   const drag = createMemo(() => local.rowDrag?.(row));
                   const drop = createMemo(() => local.rowDrop?.(row));
-                  const id = (): string | undefined =>
-                    local.rowId?.(row) ?? (row as { id?: string }).id;
+                  const id = (): string | undefined => idOf(row);
                   const selected = (): boolean =>
                     local.selectedId != null && local.selectedId === id();
                   return (
-                    <tr
-                      class={`hud-table__row ${local.getRowClass?.(row, rowIndex()) || ""}`}
-                      classList={{
-                        "hud-table__row--highlighted":
-                          local.highlighted?.(row, rowIndex()) ?? false,
-                        "hud-table__row--selected": selected(),
-                      }}
-                      aria-selected={
-                        local.selectedId === undefined ? undefined : selected()
-                      }
-                      onClick={() => {
-                        local.onSelect?.(id() as string);
-                        local.onRowClick?.(row, rowIndex());
-                      }}
-                      onMouseEnter={() => local.onRowHover?.(row, rowIndex())}
-                      draggable={drag() ? true : undefined}
-                      onDragStart={(e) => drag()?.onDragStart(e)}
-                      onDragEnd={(e) => drag()?.onDragEnd(e)}
-                      data-drop={drop()?.state()}
-                      onDragOver={(e) => drop()?.onDragOver(e)}
-                      onDragLeave={(e) => drop()?.onDragLeave(e)}
-                      onDrop={(e) => drop()?.onDrop(e)}
-                      style={clickableCursor(!!local.onRowClick || !!local.onSelect)}
-                    >
-                      <Show
-                        when={spanFromIndex() >= 0}
-                        fallback={
-                          <>
-                            <For each={local.columns}>
-                              {(column) => (
-                                <td
-                                  class="hud-table__cell"
-                                  style={cellStyle(column)}
-                                  data-label={cardLabel(column)}
-                                  data-card={cardRole(column, title())}
-                                >
-                                  {cellContent(row, column)}
-                                </td>
-                              )}
-                            </For>
-                            <Show when={local.rowActions}>
-                              {(rowActions) => (
-                                // biome-ignore lint/a11y/useKeyWithClickEvents: onClick only stops mouse-click propagation to the row; it triggers no action, so no keyboard equivalent applies (keyboard activation fires on the inner buttons directly)
-                                <td
-                                  class="hud-table__cell hud-table__actions-cell"
-                                  data-card="actions"
-                                  onClick={(e) => e.stopPropagation()}
-                                >
-                                  <div class="hud-table__actions-content sui-delete-mark">
-                                    {rowActions()(row, rowIndex())}
-                                  </div>
-                                </td>
-                              )}
-                            </Show>
-                          </>
+                    <>
+                      <TableGapRow
+                        height={rowWindow.gapBefore(drawnAt())}
+                        columns={cellCount()}
+                      />
+                      <tr
+                        data-row-key={rowWindow.keyFor(row)}
+                        aria-rowindex={rowWindow.rowIndexFor(drawnAt())}
+                        class={`hud-table__row ${local.getRowClass?.(row, rowIndex()) || ""}`}
+                        classList={{
+                          "hud-table__row--stripe": rowWindow.striped(
+                            drawnAt(),
+                          ),
+                          "hud-table__row--highlighted":
+                            local.highlighted?.(row, rowIndex()) ?? false,
+                          "hud-table__row--selected": selected(),
+                        }}
+                        aria-selected={
+                          local.selectedId === undefined
+                            ? undefined
+                            : selected()
                         }
+                        onClick={() => {
+                          local.onSelect?.(id() as string);
+                          local.onRowClick?.(row, rowIndex());
+                        }}
+                        onMouseEnter={() => local.onRowHover?.(row, rowIndex())}
+                        draggable={drag() ? true : undefined}
+                        onDragStart={(e) => drag()?.onDragStart(e)}
+                        onDragEnd={(e) => drag()?.onDragEnd(e)}
+                        data-drop={drop()?.state()}
+                        onDragOver={(e) => drop()?.onDragOver(e)}
+                        onDragLeave={(e) => drop()?.onDragLeave(e)}
+                        onDrop={(e) => drop()?.onDrop(e)}
+                        style={clickableCursor(
+                          !!local.onRowClick || !!local.onSelect,
+                        )}
                       >
-                        {/* Leading columns before the span render normally… */}
-                        <For each={local.columns.slice(0, spanFromIndex())}>
-                          {(column) => (
-                            <td
-                              class="hud-table__cell"
-                              style={cellStyle(column)}
-                              data-label={cardLabel(column)}
-                              data-card={cardRole(column, title())}
-                            >
-                              {cellContent(row, column)}
-                            </td>
-                          )}
-                        </For>
-                        {/* …then one cell spans the rest (+ the actions column). */}
-                        <td
-                          class="hud-table__cell hud-table__cell--span"
-                          colspan={
-                            local.columns.length -
-                            spanFromIndex() +
-                            (local.rowActions ? 1 : 0)
+                        <Show
+                          when={spanFromIndex() >= 0}
+                          fallback={
+                            <>
+                              <For each={local.columns}>
+                                {(column) => (
+                                  <td
+                                    class="hud-table__cell"
+                                    style={cellStyle(column)}
+                                    data-label={cardLabel(column)}
+                                    data-card={cardRole(column, title())}
+                                  >
+                                    {cellContent(row, column)}
+                                  </td>
+                                )}
+                              </For>
+                              <Show when={local.rowActions}>
+                                {(rowActions) => (
+                                  // biome-ignore lint/a11y/useKeyWithClickEvents: onClick only stops mouse-click propagation to the row; it triggers no action, so no keyboard equivalent applies (keyboard activation fires on the inner buttons directly)
+                                  <td
+                                    class="hud-table__cell hud-table__actions-cell"
+                                    data-card="actions"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
+                                    <div class="hud-table__actions-content sui-delete-mark">
+                                      {rowActions()(row, rowIndex())}
+                                    </div>
+                                  </td>
+                                )}
+                              </Show>
+                            </>
                           }
                         >
-                          {local.spanRow!(row, rowIndex())!.content}
-                        </td>
-                      </Show>
-                    </tr>
+                          {/* Leading columns before the span render normally… */}
+                          <For each={local.columns.slice(0, spanFromIndex())}>
+                            {(column) => (
+                              <td
+                                class="hud-table__cell"
+                                style={cellStyle(column)}
+                                data-label={cardLabel(column)}
+                                data-card={cardRole(column, title())}
+                              >
+                                {cellContent(row, column)}
+                              </td>
+                            )}
+                          </For>
+                          {/* …then one cell spans the rest (+ the actions column). */}
+                          <td
+                            class="hud-table__cell hud-table__cell--span"
+                            colspan={
+                              local.columns.length -
+                              spanFromIndex() +
+                              (local.rowActions ? 1 : 0)
+                            }
+                          >
+                            {local.spanRow!(row, rowIndex())!.content}
+                          </td>
+                        </Show>
+                      </tr>
+                    </>
                   );
                 }}
               </For>

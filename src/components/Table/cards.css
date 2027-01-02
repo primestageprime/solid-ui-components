@@ -53,6 +53,13 @@
     border-bottom: 1px solid var(--sui-table-rule, rgba(var(--sui-accent-rgb), 0.25));
   }
 
+  /* The rows a long table has not drawn: a block of their height. */
+  .hud-table--cards .hud-table__gap,
+  .hud-table--cards .hud-table__gap > td {
+    display: block;
+    width: 100%;
+  }
+
   .hud-table--cards .hud-table__body .hud-table__row:last-child {
     border-bottom: none;
   }

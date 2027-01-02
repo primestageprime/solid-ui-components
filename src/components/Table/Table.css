@@ -319,8 +319,10 @@
   gap: 4px;
 }
 
-/* Striped variant */
-.hud-table--striped .hud-table__row:nth-child(even) {
+/* Striped variant. A long table draws only some rows, so it stripes by each
+   row's place in the data, not by its place on the page. */
+.hud-table--striped:not(.hud-table--windowed) .hud-table__row:nth-child(even),
+.hud-table--striped .hud-table__row--stripe {
   background-color: rgba(var(--sui-accent-rgb), 0.02);
 }
 
@@ -337,6 +339,11 @@
 .hud-table__virtual-spacer-cell {
   padding: 0;
   border: none;
+}
+
+/* The browser must not anchor its scroll on a gap: its height is an estimate. */
+.hud-table__gap {
+  overflow-anchor: none;
 }
 
 /* Column Group Headers (two-row thead) */

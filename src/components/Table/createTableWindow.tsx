@@ -1,0 +1,240 @@
+// Table — a long table draws only the rows near the visible part. This binds the
+// shared row window (internal/rowWindow) to a <table>: the gaps are spacer rows,
+// since a <tr> takes no margin. A table of DRAW_ALL_UP_TO rows or fewer is drawn
+// as before, with none of the attributes below.
+import {
+  type Accessor,
+  For,
+  type JSX,
+  Show,
+  createEffect,
+  createMemo,
+  createSignal,
+  on,
+  onCleanup,
+  untrack,
+} from "solid-js";
+import { map } from "../../fn";
+import { observeSize } from "../../internal/dom/observeSize";
+import {
+  DRAW_ALL_UP_TO,
+  type RowDom,
+  createRowWindow,
+} from "../../internal/rowWindow/createRowWindow";
+
+const BODY = "body";
+const ROW_KEY = "data-row-key";
+
+const bodyRows = (table: Element) => [
+  ...table.querySelectorAll<HTMLTableRowElement>(
+    `:scope > tbody > tr[${ROW_KEY}]`,
+  ),
+];
+
+const TABLE_ROW_DOM: RowDom = {
+  bodies: (table) =>
+    map(
+      (el: HTMLElement) => [BODY, el] as const,
+      [...table.querySelectorAll<HTMLElement>(":scope > tbody")],
+    ),
+  rows: (table) =>
+    map(
+      (el: HTMLTableRowElement) =>
+        [el.getAttribute(ROW_KEY) as string, el as HTMLElement] as const,
+      bodyRows(table),
+    ),
+  heightOf: (row) => row.getBoundingClientRect().height,
+};
+
+/** The <tr> of this <tbody> that holds the event's target. */
+const ownRowKey = (e: Event): string | undefined => {
+  const body = e.currentTarget as Element;
+  let el = e.target as Element | null;
+  while (el && el.parentElement !== body) el = el.parentElement;
+  return el?.getAttribute(ROW_KEY) ?? undefined;
+};
+
+/** The wider of each column, or the new widths when the columns changed. */
+export const widest = (
+  held: readonly number[],
+  seen: readonly number[],
+): readonly number[] => {
+  if (held.length !== seen.length) return seen;
+  const next = seen.map((width, i) => Math.max(width, held[i] as number));
+  return next.every((width, i) => width === held[i]) ? held : next;
+};
+
+export function createTableWindow<T extends object>(deps: {
+  /** Every row, in the order shown. */
+  rows: Accessor<readonly T[]>;
+  /** A row's own id, when it has one. */
+  idOf: (row: T) => unknown;
+  /** The rows in <thead>: two under column groups. */
+  headerRows: Accessor<number>;
+  /** Hold column widths across a scroll. Off for a fixed layout. */
+  holdWidths: Accessor<boolean>;
+}) {
+  const [table, setTable] = createSignal<HTMLTableElement>();
+
+  let serial = 0;
+  const serials = new WeakMap<object, string>();
+  const keyOf = (row: T): string => {
+    const id = deps.idOf(row);
+    if (id != null) return String(id);
+    const known = serials.get(row);
+    if (known !== undefined) return known;
+    const next = `row-${++serial}`;
+    serials.set(row, next);
+    return next;
+  };
+
+  const rowKeys = createMemo<readonly string[]>(() =>
+    deps.rows().length > DRAW_ALL_UP_TO ? map(keyOf, [...deps.rows()]) : [],
+  );
+
+  // Drawn wherever they are: the row that holds focus and its neighbours, so a
+  // scroll drops no focus and Tab still moves one row; the row being dragged,
+  // so its drag can end; and the last row, which Shift+Tab enters by.
+  const [focused, setFocused] = createSignal<string>();
+  const [dragged, setDragged] = createSignal<string>();
+  const pinned = createMemo<ReadonlySet<string>>(() => {
+    const keys = rowKeys();
+    const key = focused();
+    const at = key === undefined ? -1 : keys.indexOf(key);
+    const near = at < 0 ? [] : keys.slice(Math.max(0, at - 1), at + 2);
+    return new Set(
+      [...near, dragged(), keys.at(-1)].filter(
+        (k): k is string => k !== undefined,
+      ),
+    );
+  });
+
+  // Column widths follow the widest cells seen, so they do not move as other
+  // rows are drawn. A new width for the table's box measures them afresh.
+  const [widths, setWidths] = createSignal<readonly number[]>([]);
+  const holdWidths = () => {
+    const el = table();
+    if (!el || !deps.holdWidths()) return;
+    const row = bodyRows(el).find((r) =>
+      [...r.cells].every((c) => c.colSpan === 1),
+    );
+    if (!row) return;
+    const seen = map(
+      (c: HTMLTableCellElement) => c.offsetWidth,
+      [...row.cells],
+    );
+    setWidths((held) => widest(held, seen));
+  };
+
+  const rowWindow = createRowWindow({
+    root: table,
+    dom: TABLE_ROW_DOM,
+    beforeMove: holdWidths,
+    leaves: createMemo(() =>
+      rowKeys().length ? [{ key: BODY, rowKeys: rowKeys() }] : [],
+    ),
+    pinned,
+  });
+
+  createEffect(() => {
+    const box = table()?.parentElement;
+    if (!box || !rowWindow.windowed()) return;
+    let width = box.clientWidth;
+    onCleanup(
+      observeSize(box, () => {
+        if (box.clientWidth === width) return;
+        width = box.clientWidth;
+        setWidths([]);
+      }),
+    );
+  });
+  createEffect(
+    on(
+      [() => deps.holdWidths(), () => rowWindow.windowed()],
+      () => untrack(widths).length && setWidths([]),
+      { defer: true },
+    ),
+  );
+
+  const slots = () => rowWindow.slotsIn(BODY);
+  const drawn = createMemo<readonly T[]>(() => {
+    if (!rowWindow.windowed()) return deps.rows();
+    const rows = deps.rows();
+    // A slot can outlive its row for the moment the list is getting shorter.
+    return slots().flatMap((s) => {
+      const row = rows[s.index];
+      return row === undefined ? [] : [row];
+    });
+  });
+
+  /** A drawn row's place among all the rows. */
+  const indexOf = (drawnAt: number): number =>
+    rowWindow.windowed() ? (slots()[drawnAt]?.index ?? drawnAt) : drawnAt;
+  const when = <V,>(value: () => V): V | undefined =>
+    rowWindow.windowed() ? value() : undefined;
+
+  return {
+    ref: setTable,
+    windowed: rowWindow.windowed,
+    drawn,
+    indexOf,
+    gapBefore: (drawnAt: number): number =>
+      when(() => slots()[drawnAt]?.gapBefore) ?? 0,
+    keyFor: (row: T): string | undefined => when(() => keyOf(row)),
+    /** `aria-rowcount` on the <table>: every row, drawn or not. */
+    rowCount: (): number | undefined =>
+      when(() => deps.headerRows() + deps.rows().length),
+    /** `aria-rowindex` on a body <tr>. */
+    rowIndexFor: (drawnAt: number): number | undefined =>
+      when(() => deps.headerRows() + indexOf(drawnAt) + 1),
+    /** `aria-rowindex` on the header <tr> at this depth, from 0. */
+    headerIndex: (depth: number): number | undefined => when(() => depth + 1),
+    /** Striping by place in the data: the drawn rows' own order moves. */
+    striped: (drawnAt: number): boolean =>
+      rowWindow.windowed() && indexOf(drawnAt) % 2 === 1,
+    widths,
+    body: {
+      onFocusIn: (e: FocusEvent) => setFocused(ownRowKey(e)),
+      onFocusOut: (e: FocusEvent) => {
+        const body = e.currentTarget as Element;
+        if (!body.contains(e.relatedTarget as Node | null))
+          setFocused(undefined);
+      },
+      onDragStart: (e: DragEvent) => setDragged(ownRowKey(e)),
+      onDragEnd: () => setDragged(undefined),
+    },
+  };
+}
+
+/** The held column widths, as the <colgroup> of a long table. */
+export function TableColumnWidths(props: {
+  widths: readonly number[];
+}): JSX.Element {
+  return (
+    <Show when={props.widths.length}>
+      <colgroup>
+        <For each={props.widths}>
+          {(width) => <col style={{ width: `${width}px` }} />}
+        </For>
+      </colgroup>
+    </Show>
+  );
+}
+
+/** The height of the rows not drawn above the next one. */
+export function TableGapRow(props: {
+  height: number;
+  columns: number;
+}): JSX.Element {
+  return (
+    <Show when={props.height > 0}>
+      <tr class="hud-table__gap" aria-hidden="true">
+        <td
+          class="hud-table__virtual-spacer-cell"
+          colSpan={props.columns}
+          style={{ height: `${props.height}px` }}
+        />
+      </tr>
+    </Show>
+  );
+}

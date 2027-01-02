@@ -87,8 +87,8 @@ A list of more than 100 open rows draws only the rows near the visible part,
 plus one view more on each side. No prop turns this on. It works when the queue
 scrolls, when a box around it scrolls, and when the page scrolls.
 
-- `./rowWindow.ts` is pure: row heights and the visible span in, the rows to
-  draw and the gaps between them out. `./createRowWindow.ts` reads the page.
+- `internal/rowWindow/rowWindow.ts` (shared with the data tables) is pure: row heights and the visible span in, the rows to
+  draw and the gaps between them out. `createRowWindow.ts` beside it reads the page.
 - Rows can differ in height. A row not measured yet counts as the mean height,
   so the scrollbar of a list with wrapped names settles as the user scrolls.
 - The first row of each group, the tab stop, the row that holds focus and

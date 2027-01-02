@@ -1,4 +1,4 @@
-// GroupedBucketQueue — which rows to draw, as PURE data. No SolidJS, no DOM:
+// The row window — which rows to draw, as PURE data. No SolidJS, no DOM:
 // ./createRowWindow reads the page and feeds this module numbers.
 //
 // A long list draws only the rows near the visible part. A drawn row carries
@@ -72,6 +72,30 @@ export const windowRows = ({
   const last = rows.at(-1);
   return last ? [...rows.slice(0, -1), { ...last, gapAfter: gap }] : rows;
 };
+
+const sameSlot = (a: RowSlot, b: RowSlot | undefined): boolean =>
+  b != null &&
+  a.index === b.index &&
+  a.gapBefore === b.gapBefore &&
+  a.gapAfter === b.gapAfter;
+
+/** True when both draw the same rows, with the same gaps, in the same leaves. */
+export const sameSlots = (
+  a: ReadonlyMap<string, readonly RowSlot[]>,
+  b: ReadonlyMap<string, readonly RowSlot[]>,
+): boolean =>
+  a.size === b.size &&
+  every(
+    ([key, slots]) => {
+      const other = b.get(key);
+      return (
+        other != null &&
+        other.length === slots.length &&
+        slots.every((slot, i) => sameSlot(slot, other[i]))
+      );
+    },
+    [...a],
+  );
 
 /** One look at the page. */
 export interface Reading {
