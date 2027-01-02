@@ -239,6 +239,12 @@ import { GestureVocabularyShowcase } from "./showcases/gesture-vocabulary";
 import { ModeLineShowcase } from "./showcases/mode-line";
 import { TargetShareBarShowcase } from "./showcases/target-share-bar";
 import { FillVesselShowcase } from "./showcases/fill-vessel";
+import { PageSkeletonShowcase } from "./showcases/page-skeleton";
+import { CardSkeletonShowcase } from "./showcases/card-skeleton";
+import { TableSkeletonShowcase } from "./showcases/table-skeleton";
+import { RowSkeletonShowcase } from "./showcases/row-skeleton";
+import { LoadingSectionShowcase } from "./showcases/loading-section";
+import { SkeletonLineShowcase } from "./showcases/skeleton-line";
 import { LetterReportShowcase } from "./showcases/letter-report";
 import { MonthlyProfitLossChartShowcase } from "./showcases/monthly-profit-loss-chart";
 import { KeepClearPopoverShowcase } from "./showcases/keep-clear-popover";
@@ -2381,6 +2387,42 @@ const items: Item[] = [
     label: "TargetShareBar",
     component: TargetShareBarShowcase,
     tags: ["depth:1"],
+  },
+  {
+    id: "skeleton-line",
+    label: "SkeletonLine",
+    component: SkeletonLineShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "loading-section",
+    label: "LoadingSection",
+    component: LoadingSectionShowcase,
+    tags: ["depth:1"],
+  },
+  {
+    id: "row-skeleton",
+    label: "RowSkeleton",
+    component: RowSkeletonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "table-skeleton",
+    label: "TableSkeleton",
+    component: TableSkeletonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "card-skeleton",
+    label: "CardSkeleton",
+    component: CardSkeletonShowcase,
+    tags: ["depth:2"],
+  },
+  {
+    id: "page-skeleton",
+    label: "PageSkeleton",
+    component: PageSkeletonShowcase,
+    tags: ["depth:3"],
   },
   // Generated component entries (npm run new:component) — appended above this line.
   {

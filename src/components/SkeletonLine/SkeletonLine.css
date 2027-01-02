@@ -1,0 +1,58 @@
+/* SkeletonLine — one bar on a line of text. Its sizes are in em, so it follows
+   the font of the part that holds it. An empty inline-block stands on the
+   baseline, and it is lower than a letter, so it never makes the line taller. */
+.sui-skeleton-line {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* The cover draws its bar over the middle of the sample. It is a block, as a
+   table cell is, so the sample's lines are as high in it as in the cell itself.
+   An inline box would have no width around a renderer that draws a block. */
+.sui-skeleton-cover {
+  display: block;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.sui-skeleton-cover--center {
+  margin-inline: auto;
+}
+.sui-skeleton-cover--right {
+  margin-inline-start: auto;
+}
+.sui-skeleton-cover__sample {
+  visibility: hidden;
+}
+.sui-skeleton-cover::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 0.35em);
+}
+
+.sui-skeleton-line,
+.sui-skeleton-cover::after {
+  height: 0.7em;
+  border-radius: calc(4px * var(--sui-corner-scale, 1));
+  background: rgba(var(--sui-accent-rgb), 0.18);
+  /* A wait, not a motion: unseen for the first second, then there at once. Its
+     room is there from the start. With no script there is no timer to clean up. */
+  animation: sui-skeleton-wait 1ms 1s backwards;
+}
+
+.sui-skeleton-line--fill {
+  width: 100%;
+}
+.sui-skeleton-line--medium {
+  width: 10em;
+}
+.sui-skeleton-line--short {
+  width: 4em;
+}
+
+@keyframes sui-skeleton-wait {
+  from {
+    opacity: 0;
+  }
+}

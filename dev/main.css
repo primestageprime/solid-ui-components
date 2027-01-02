@@ -3815,3 +3815,8 @@ th:has(.tf-th-center) .hud-table__header-content {
   max-width: 640px;
   padding: 16px;
 }
+
+/* LoadingSection showcase: a panel of a stated height, for FillLoadingSection. */
+.loading-section-fill-demo {
+  height: 240px;
+}

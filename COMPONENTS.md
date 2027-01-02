@@ -3699,3 +3699,24 @@ A printed document of fixed US Letter pages, the same in every theme. Use for: a
 
 ## TargetShareBar
 - **TargetShareBar** — Atomic (Depth 1). A share of a whole as a bar as wide as its container, with a mark at the share it should be. Key props: `label` (its accessible name), `actual` and `target?`, both in percent of the whole (no `target`: no mark). The scale is fixed at 0 to 100%, so bars under each other compare. The mark shows on the fill, on the empty track and at both ends. Use **`AccentTargetShareBar`** (from `createTargetShareBar`, which bakes `ink`). Use for: actual share against a target share, a bullet bar, an allocation against its goal. For the parts of a total use `ShareBarList`, for targets over time `TargetBarChart`.
+## LoadingSection
+- **LoadingSection** — Atomic (Depth 1). One section of a page that fills when its own data arrives: a skeleton until then, and the content after. Key props: `label` (for a screen reader), `data` (`undefined` until it arrives; `null`, `0` and `[]` are answers), `skeleton`, and `children`, a function that gets the data. Pass a resource as `data={orders()}`: it does not suspend the page around it, and a refetch leaves the old content up. The skeleton keeps its room after the swap, so the section never gets shorter. It grows only when the content is taller, so give the skeleton the number of rows you expect. After the swap the skeleton is still in the DOM, unseen: in a test, find text by role. **FillLoadingSection** takes the room its parent gives, for a panel that scrolls inside itself. Factory `createLoadingSection`. Use for: load a page step by step, show a skeleton while loading, swap a skeleton for content with no layout jump. Not `PageStatus`, which says in words that a page is slow or has failed.
+
+```tsx
+<LoadingSection
+  label="Orders"
+  data={orders()}
+  skeleton={<TableSkeleton table={DenseTable} columns={columns} rows={8} sample={SAMPLE} />}
+>
+  {(rows) => <DenseTable columns={columns} data={rows()} />}
+</LoadingSection>
+```
+
+## Loading skeletons
+Every bar holds its room at once, is unseen for the first second and then appears, so data that arrives sooner never makes it flash. Frames, card surfaces and table headers are there from the start.
+- **TableSkeleton** — Composite (Depth 2). A table while its rows load: the real table and headers, and a made-up row drawn by the real cells under bars, so heights and widths are the table's own. Key props: `columns` (the same as the content's), `rows` (how many you expect), `sample` (the made-up row, never seen), `table` (the same table, e.g. `DenseTable`; default `BaseTable`).
+- **FieldTableSkeleton** — Composite (Depth 3). `TableSkeleton` for a `FieldTable`. Key props: `fields`, `registry` and `maxRows` (the same as the content's), `rows`, `sample`.
+- **CardSkeleton** — Composite (Depth 2). A card while its data loads: a title and `lines` of text.
+- **RowSkeleton** — Composite (Depth 2). One list row while its data loads: a name and a figure. Put as many as you expect in the list's own container.
+- **PageSkeleton** — Composite (Depth 3). A page whose code is still on its way: a title (`title`, if you know it), a row of cards and a table. It is the `fallback` of a lazy route. Once the page is there, each of its sections takes a `LoadingSection`.
+- **SkeletonLine** — Atomic (Depth 1). The bar itself, as tall as the text that holds it: `<TextTitle><MediumSkeletonLine /></TextTitle>`. Curried by length: **FillSkeletonLine** (the whole line), **MediumSkeletonLine** (a name), **ShortSkeletonLine** (a figure). Factory `createSkeletonLine`. **SkeletonCover** puts a bar over unseen sample content, for a part whose height comes from what it draws (a pill, a table cell). Use for: the skeleton of a card or row with a shape of its own. Not `Placeholder`, a labelled box for a part nobody has built yet.
